@@ -56,7 +56,6 @@ extern define spirit_shared(
     third_region: Region = RR_NONE, third_condition: Condition = false) -> Bool
 extern define spirit_certain_access(reg: Region) -> Bool
 
-extern define can_use(item: Item) -> Bool
 extern define can_plant_bean(reg: Region, bean: Item) -> Bool
 extern define bottle_count() -> Int
 extern define ocarina_buttons() -> Int
