@@ -1,0 +1,14 @@
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_CIRCLE_ROCK_1: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_2: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_3: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_4: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_5: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_6: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_7: can_break_rocks()
+        RC_ZD_CIRCLE_ROCK_8: can_break_rocks()
+    }
+}

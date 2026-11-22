@@ -6,3 +6,15 @@ extend region RR_HAUNTED_WASTELAND {
         RC_HW_POE_ALTAR:                  can_read()
     }
 }
+
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_SHOP_RECTANGLE_SIGN:           can_read()
+        RC_ZD_ENTRANCE_RECTANGLE_SIGN:       can_read()
+        RC_ZD_KING_ZORA_PATH_ARROW_SIGN:     can_read()
+        RC_ZD_NEAR_KING_ZORA_RECTANGLE_SIGN: can_read()
+        RC_ZD_NEAR_KING_ZORA_ARROW_SIGN:     can_read()
+    }
+}

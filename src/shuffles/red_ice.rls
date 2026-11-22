@@ -1,0 +1,14 @@
+# overworld/zoras_domain
+
+extend region RR_ZORAS_DOMAIN {
+    locations {
+        RC_ZD_KING_ZORA_RED_ICE: is_adult() and flag(LOGIC_KING_ZORA_THAWED)
+        RC_ZD_ZORA_SHOP_RED_ICE: is_adult() and blue_fire()
+    }
+}
+
+extend region RR_ZD_BEHIND_KING_ZORA {
+    locations {
+        RC_ZD_KING_ZORA_RED_ICE: is_adult() and flag(LOGIC_KING_ZORA_THAWED)
+    }
+}
