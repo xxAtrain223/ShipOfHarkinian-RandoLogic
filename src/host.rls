@@ -75,7 +75,7 @@ extern define trial_skipped(trial: Trial) -> Bool
 
 extern define can_build_rainbow_bridge() -> Bool
 extern define can_trigger_lacs() -> Bool
+extern define can_trigger_gbk() -> Bool
+extern define can_trigger_ganons_soul() -> Bool
+extern define can_trigger_wincon() -> Bool
 extern define small_keys(scene: Scene, requiredAmount: Int) -> Bool
-
-extern define required_triforce_pieces() -> Int
-extern define collected_triforce_pieces() -> Int

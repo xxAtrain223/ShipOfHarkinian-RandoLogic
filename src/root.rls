@@ -3,16 +3,28 @@ region RR_ROOT {
     scene: SCENE_ID_MAX
     timePasses: TimePasses.No
     areas: [RA_LINKS_POCKET]
-    
+
+    events {
+        LOGIC_KAKARIKO_GATE_OPEN:                  setting(RSK_STARTING_ZELDAS_LETTER)
+        LOGIC_TH_COULD_FREE_1_TORCH_CARPENTER:     setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE
+        LOGIC_TH_COULD_FREE_DOUBLE_CELL_CARPENTER: setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE or setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FAST
+        LOGIC_TH_COULD_FREE_DEAD_END_CARPENTER:    setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE or setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FAST
+        LOGIC_TH_COULD_FREE_SLOPE_CARPENTER:       setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE or setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FAST
+        LOGIC_TH_RESCUED_ALL_CARPENTERS:           setting(RSK_GERUDO_FORTRESS) is RO_GF_CARPENTERS_FREE
+        LOGIC_FREED_EPONA:                         setting(RSK_SKIP_EPONA_RACE)
+        LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD:        setting(RSK_FOREST) is RO_CLOSED_FOREST_OFF
+        LOGIC_MET_ZELDA:                           starts_with_unshuffled_zeldas_letter()
+        LOGIC_MALON_RETURNED_FROM_CASTLE:          skips_talon_at_castle()
+        LOGIC_TALON_RETURNED_FROM_CASTLE:         skips_talon_at_castle()
+    }
+
     locations {
-        RC_LINKS_POCKET:       always
-        RC_TRIFORCE_COMPLETED: collected_triforce_pieces() >= required_triforce_pieces()
-
-        RC_SARIA_SONG_HINT:  can_use(RG_SARIAS_SONG)
-        RC_SONG_FROM_IMPA:   setting(RSK_SKIP_CHILD_ZELDA)
-        RC_HC_MALON_EGG:     setting(RSK_SKIP_CHILD_ZELDA)
-        RC_HC_ZELDAS_LETTER: setting(RSK_SKIP_CHILD_ZELDA)
-
+        RC_LINKS_POCKET:      always
+        RC_GANONS_BOSS_KEY:   can_trigger_gbk()
+        RC_GANON_SOUL:        can_trigger_ganons_soul()
+        RC_WINCON:            can_trigger_wincon()
+        RC_HC_MALON_EGG:      skips_talon_at_castle()
+        RC_HC_ZELDAS_LETTER: starts_with_unshuffled_zeldas_letter()
         RC_TOT_MASTER_SWORD: setting(RSK_SELECTED_STARTING_AGE) is RO_AGE_ADULT
     }
 

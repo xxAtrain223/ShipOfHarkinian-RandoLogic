@@ -1,9 +1,3 @@
-extend region RR_ROOT {
-    events {
-        LOGIC_FREED_EPONA: setting(RSK_SKIP_EPONA_RACE)
-    }
-}
-
 region RR_LON_LON_RANCH {
     name: "Lon Lon Ranch"
     scene: SCENE_LON_LON_RANCH

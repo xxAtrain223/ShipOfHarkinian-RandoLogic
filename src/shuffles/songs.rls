@@ -90,3 +90,11 @@ extend region RR_TOT_BEYOND_DOOR_OF_TIME {
         RC_SHEIK_AT_TEMPLE:  has(RG_FOREST_MEDALLION) and is_adult()
     }
 }
+
+# root
+
+extend region RR_ROOT {
+    locations {
+        RC_SONG_FROM_IMPA: starts_with_unshuffled_zeldas_letter()
+    }
+}

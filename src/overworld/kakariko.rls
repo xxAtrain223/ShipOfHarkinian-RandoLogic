@@ -1,9 +1,3 @@
-extend region RR_ROOT {
-    events {
-        LOGIC_KAKARIKO_GATE_OPEN: setting(RSK_KAK_GATE) is RO_KAK_GATE_OPEN
-    }
-}
-
 region RR_KAKARIKO_VILLAGE {
     name: "Kakariko Village"
     scene: SCENE_KAKARIKO_VILLAGE

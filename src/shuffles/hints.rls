@@ -295,3 +295,11 @@ extend region RR_ZR_OPEN_GROTTO {
         RC_ZR_OPEN_GROTTO_GOSSIP_STONE: always
     }
 }
+
+# root
+
+extend region RR_ROOT {
+    locations {
+        RC_SARIA_SONG_HINT: can_use(RG_SARIAS_SONG)
+    }
+}

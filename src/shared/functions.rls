@@ -6,7 +6,6 @@ define has_projectile(age: HasProjectileAge):
 	(age is Either and (can_use(RG_FAIRY_SLINGSHOT) or can_use(RG_BOOMERANG) or can_use(RG_HOOKSHOT) or can_use(RG_FAIRY_BOW)))
 
 define has_boss_soul(item: Item):
-	not setting(RSK_SHUFFLE_BOSS_SOULS) or
 	match item {
 		RG_GOHMA_SOUL or
 		RG_KING_DODONGO_SOUL or
@@ -15,13 +14,19 @@ define has_boss_soul(item: Item):
 		RG_VOLVAGIA_SOUL or
 		RG_MORPHA_SOUL or
 		RG_BONGO_BONGO_SOUL or
-		RG_TWINROVA_SOUL: has(item)
-		RG_GANON_SOUL: setting(RSK_SHUFFLE_BOSS_SOULS) is not RO_BOSS_SOULS_ON_PLUS_GANON or has(RG_GANON_SOUL)
+		RG_TWINROVA_SOUL: not setting(RSK_SHUFFLE_BOSS_SOULS) or has(item)
+		RG_GANON_SOUL: setting(RSK_GANONS_SOUL) is RO_GANONS_SOUL_STARTWITH or has(item)
 		_: never
 	}
 
 define can_open_overworld_door(key: Item):
 	not setting(RSK_LOCK_OVERWORLD_DOORS) or has(RG_SKELETON_KEY) or has(key)
+
+define starts_with_unshuffled_zeldas_letter():
+	setting(RSK_STARTING_ZELDAS_LETTER) and not setting(RSK_SHUFFLE_ZELDAS_LETTER)
+
+define skips_talon_at_castle():
+	setting(RSK_SHUFFLE_WEIRD_EGG) is RO_WEIRD_EGG_SKIP_TALON
 
 define can_ground_jump(hasBombflower: Bool = false):
 	trick(RT_GROUND_JUMP) and can_standing_shield() and (can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))
@@ -33,6 +38,25 @@ define can_ground_jumpslash(hasBombflower: Bool = false):
 define can_middair_ground_jump(hasBombflower: Bool = false):
 	trick(RT_GROUND_JUMP_HARD) and can_standing_shield() and can_use(RG_HOVER_BOOTS) and
 	(can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_megajump(needsBunny: Bool = false, hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and
+	(bunny_hood() or (not needsBunny and trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_HOVER_BOOTS))) and
+	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_bunny_mega_jumpslash(hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and bunny_hovers() and can_jumpslash() and
+	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
+
+define can_megadive(fallDamage: Bool = true, hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and (has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET))) and
+	(effective_health() > 16 or can_use(RG_NAYRUS_LOVE) or
+	(effective_health() > 8 and (fallDamage or can_use(RG_BOTTLE_WITH_FAIRY))))
+
+define can_midair_damage_boost(hasBombflower: Bool = false):
+	trick(RT_DAMAGE_BOOST_SIMPLE) and can_jumpslash() and take_damage(false) and
+	(can_use(RG_BOMBCHU_5) or
+	(can_standing_shield() and (can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))))
 
 define can_open_underwater_chest():
 	trick(RT_OPEN_UNDERWATER_CHEST) and can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and has(RG_OPEN_CHEST)
@@ -64,14 +88,19 @@ define can_hammer_recoil_hover(needShield: Bool):
 	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_MEGATON_HAMMER) and
 	(not needShield or can_standing_shield())
 
+define can_bomb_recoil_hover():
+	trick(RT_DAMAGE_BOOST_SIMPLE) and trick(RT_HOVER_BOOST_SIMPLE) and
+	can_use(RG_HOVER_BOOTS) and has_explosives() and take_damage(false)
+
 define water_3f_central_to_high_emblem():
-	(is_adult() and (can_use(RG_HOVER_BOOTS) or
-	(trick(RT_DAMAGE_BOOST_SIMPLE) and can_use(RG_BOMB_BAG) and take_damage()))) or
-	can_middair_ground_jump() or (flag(LOGIC_WATER_SCARECROW) and can_use(RG_HOOKSHOT))
+	(is_adult() and can_use(RG_HOVER_BOOTS)) or can_middair_ground_jump() or can_megajump() or
+	((is_adult() or bunny_hood()) and trick(RT_WATER_HIGH_EMBLEM_JUMP)) or
+	((is_mq() or flag(LOGIC_WATER_SCARECROW)) and can_use(RG_HOOKSHOT))
 
 define water_rising_target_to_3f_central():
-	can_use(RG_LONGSHOT) or
-	(trick(RT_HOVER_BOOST_SIMPLE) and trick(RT_DAMAGE_BOOST_SIMPLE) and has_explosives() and can_use(RG_HOVER_BOOTS))
+	can_use(RG_LONGSHOT) or can_hammer_recoil_hover(false) or
+	(trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_HOVER_BOOTS) and
+	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and has_explosives()) or can_megajump(true)
 
 
 # Water level has 7 events that govern it's logic.
@@ -193,7 +222,13 @@ define can_break_crates():
 define can_break_small_crates():
 	can_jumpslash() or has_explosives() or has(RG_POWER_BRACELET)
 
+define can_break_rocks():
+	blast_or_smash() or has(RG_POWER_BRACELET)
+
 define can_bonk_trees():
+	always
+
+define can_read():
 	always
 
 define has_explosives():
@@ -222,8 +257,8 @@ define call_gossip_fairy_except_suns():
 define call_gossip_fairy():
 	call_gossip_fairy_except_suns() or can_use(RG_SUNS_SONG)
 
-define take_damage():
-	can_use(RG_BOTTLE_WITH_FAIRY) or effective_health() != 1 or can_use(RG_NAYRUS_LOVE)
+define take_damage(allowFairy: Bool = true):
+	(allowFairy and can_use(RG_BOTTLE_WITH_FAIRY)) or effective_health() > 8 or can_use(RG_NAYRUS_LOVE)
 
 define can_open_bomb_grotto():
 	blast_or_smash() and (has(RG_STONE_OF_AGONY) or trick(RT_GROTTOS_WITHOUT_AGONY))
@@ -249,6 +284,12 @@ define has_fire_source_with_torch():
 
 define sunlight_arrows():
 	setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS)
+
+define bunny_hood():
+	setting(RSK_BUNNY_HOOD) and can_use(RG_BUNNY_HOOD)
+
+define bunny_hovers():
+	can_use(RG_HOVER_BOOTS) and bunny_hood()
 
 define trade_quest_step(rg: Item):
 	not setting(RSK_SHUFFLE_ADULT_TRADE) and
@@ -379,8 +420,8 @@ define can_use(item: Item):
 		RG_MAGIC_SINGLE:  true # AmmoCanDrop or (has_bottle() and flag(LOGIC_BUY_MAGIC_POTION))
 		RG_DINS_FIRE or
 		RG_FARORES_WIND or
-		RG_NAYRUS_LOVE or
 		RG_LENS_OF_TRUTH: can_use(RG_MAGIC_SINGLE)
+		RG_NAYRUS_LOVE: not setting(RSK_NAYRUS_LOVE_USES) and can_use(RG_MAGIC_SINGLE)
 		RG_FIRE_ARROWS or
 		RG_ICE_ARROWS or
 		RG_LIGHT_ARROWS:  can_use(RG_MAGIC_SINGLE) and can_use(RG_FAIRY_BOW)
@@ -397,6 +438,7 @@ define can_use(item: Item):
 		RG_ZORA_TUNIC:       is_adult() # or ZoraTunicAsChild
 		RG_MIRROR_SHIELD:    is_adult() # or MirrorShieldAsChild
 		RG_MASTER_SWORD:     is_adult() # or MasterSwordAsChild
+		RG_PROGRESSIVE_GORONSWORD or
 		RG_GIANTS_KNIFE or
 		RG_BIGGORON_SWORD:   is_adult() # or BiggoronSwordAsChild
 		RG_SILVER_GAUNTLETS or
@@ -432,7 +474,8 @@ define can_use(item: Item):
 		RG_RUTOS_LETTER:           is_child()
 		RG_MAGIC_BEAN:             is_child()
 		RG_SKULL_MASK or
-		RG_MASK_OF_TRUTH:          is_child()
+		RG_MASK_OF_TRUTH or
+		RG_BUNNY_HOOD:             is_child() or setting(RSK_MASKS_AS_ADULT)
 
 		# Songs
 		RG_ZELDAS_LULLABY or
