@@ -1,0 +1,8 @@
+# overworld/haunted_wasteland
+
+extend region RR_HAUNTED_WASTELAND {
+    locations {
+        RC_HW_CARPET_SALESMAN_ARROW_SIGN: can_read()
+        RC_HW_POE_ALTAR:                  can_read()
+    }
+}
