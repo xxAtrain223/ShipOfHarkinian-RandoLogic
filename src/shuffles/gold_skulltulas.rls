@@ -753,7 +753,10 @@ extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
 
 extend region RR_GANONS_CASTLE_GROUNDS {
     locations {
-        RC_OGC_GS: can_jumpslash_except_hammer() or can_use_projectile() or (can_shield() and can_use(RG_MEGATON_HAMMER)) or can_use(RG_DINS_FIRE)
+        RC_OGC_GS: hookshot_or_boomerang() or
+                    ((can_jumpslash_except_hammer() or can_use_projectile() or
+                      (can_shield() and can_use(RG_MEGATON_HAMMER)) or can_use(RG_DINS_FIRE)) and
+                     trick(RT_VOIDOUT_COLLECTION) and can_void())
     }
 }
 

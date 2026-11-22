@@ -1,3 +1,11 @@
+# overworld/castle_grounds
+
+extend region RR_HC_PAST_GATE {
+    locations {
+        RC_HC_DEAD_END_RECTANGLE_SIGN: can_read()
+    }
+}
+
 # overworld/gerudo_fortress
 
 extend region RR_GF_OUTSKIRTS {

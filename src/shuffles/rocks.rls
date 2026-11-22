@@ -1,3 +1,26 @@
+# overworld/castle_grounds
+
+extend region RR_HC_GATE {
+    locations {
+        RC_HC_ROCK_1: can_break_rocks()
+        RC_HC_ROCK_2: can_break_rocks()
+        RC_HC_ROCK_3: can_break_rocks()
+    }
+}
+
+extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
+    locations {
+        RC_HC_STORMS_GROTTO_ROCK_1: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_2: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_3: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_4: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_5: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_6: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_7: can_break_rocks()
+        RC_HC_STORMS_GROTTO_ROCK_8: can_break_rocks()
+    }
+}
+
 # overworld/desert_colossus
 
 extend region RR_DESERT_COLOSSUS {

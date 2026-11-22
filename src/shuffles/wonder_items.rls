@@ -1,3 +1,36 @@
+# overworld/castle_grounds
+
+define can_collect_castle_moat_torch():
+    can_use(RG_FAIRY_SLINGSHOT) and
+    (has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
+
+define can_collect_castle_moat_rupee():
+    has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+
+extend region RR_HC_MOAT {
+    locations {
+        RC_HC_WONDER_LEFT_TORCH:  can_collect_castle_moat_torch()
+        RC_HC_WONDER_RIGHT_TORCH: can_collect_castle_moat_torch()
+        RC_HC_WONDER_MOAT_1:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_2:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_3:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_4:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_5:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_6:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_7:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_8:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_9:      can_collect_castle_moat_rupee()
+        RC_HC_WONDER_MOAT_10:     can_collect_castle_moat_rupee()
+    }
+}
+
+extend region RR_HC_GARDEN {
+    locations {
+        RC_HC_WONDER_COURTYARD_RIGHT_WINDOW: can_use(RG_FAIRY_SLINGSHOT)
+        RC_HC_WONDER_COURTYARD_LEFT_WINDOW:  can_use(RG_FAIRY_SLINGSHOT)
+    }
+}
+
 # overworld/desert_colossus
 
 extend region RR_DESERT_COLOSSUS {
