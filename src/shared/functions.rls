@@ -48,6 +48,9 @@ define can_bunny_mega_jumpslash(hasBombflower: Bool = false):
 	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and bunny_hovers() and can_jumpslash() and
 	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
 
+define can_jump_from_spirit_hand_to_arch():
+	(can_jumpslash() and can_megajump(true) and effective_health() > 24) or can_bunny_mega_jumpslash()
+
 define can_megadive(fallDamage: Bool = true, hasBombflower: Bool = false):
 	trick(RT_DAMAGE_BOOST_SIMPLE) and (has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET))) and
 	(effective_health() > 16 or can_use(RG_NAYRUS_LOVE) or

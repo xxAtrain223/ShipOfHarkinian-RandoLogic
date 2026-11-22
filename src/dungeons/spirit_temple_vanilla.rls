@@ -345,6 +345,7 @@ region RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND {
     exits {
         RR_SPIRIT_TEMPLE_RIGHT_HAND_EXIT: always
         RR_DESERT_COLOSSUS:               spirit_certain_access(RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND)
+        RR_DESERT_COLOSSUS_ARCH:          can_jump_from_spirit_hand_to_arch()
     }
 }
 
@@ -481,6 +482,7 @@ region RR_SPIRIT_TEMPLE_OUTER_LEFT_HAND {
         RR_SPIRIT_TEMPLE_LEFT_HAND_EXIT:   always
         RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND: can_use(RG_LONGSHOT)
         RR_DESERT_COLOSSUS:                always
+        RR_DESERT_COLOSSUS_ARCH:           can_jump_from_spirit_hand_to_arch()
     }
 }
 

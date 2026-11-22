@@ -1,3 +1,27 @@
+# overworld/desert_colossus
+
+extend region RR_DESERT_COLOSSUS {
+    locations {
+        RC_COLOSSUS_ROCK:            can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_1: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_2: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_3: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_4: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_5: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_6: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_7: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_1_ROCK_8: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_1: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_2: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_3: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_4: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_5: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_6: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_7: can_break_rocks()
+        RC_COLOSSUS_CIRCLE_2_ROCK_8: can_break_rocks()
+    }
+}
+
 # overworld/graveyard
 
 extend region RR_THE_GRAVEYARD {

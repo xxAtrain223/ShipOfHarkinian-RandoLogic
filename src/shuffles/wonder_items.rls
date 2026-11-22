@@ -1,3 +1,15 @@
+# overworld/desert_colossus
+
+extend region RR_DESERT_COLOSSUS {
+    locations {
+        RC_COLOSSUS_WONDER_OASIS_TREE_1:     (is_adult() and can_use(RG_FAIRY_BOW)) or (is_child() and can_use(RG_FAIRY_SLINGSHOT))
+        RC_COLOSSUS_WONDER_OASIS_TREE_2:     (is_adult() and can_use(RG_FAIRY_BOW)) or (is_child() and can_use(RG_FAIRY_SLINGSHOT))
+        RC_COLOSSUS_WONDER_OASIS_CHILD_TREE: is_child() and can_use(RG_FAIRY_SLINGSHOT)
+        RC_COLOSSUS_WONDER_GF_TREE_1:        (is_adult() and can_use(RG_FAIRY_BOW)) or (is_child() and can_use(RG_FAIRY_SLINGSHOT))
+        RC_COLOSSUS_WONDER_GF_TREE_2:        (is_adult() and can_use(RG_FAIRY_BOW)) or (is_child() and can_use(RG_FAIRY_SLINGSHOT))
+    }
+}
+
 # overworld/graveyard
 
 extend region RR_GRAVEYARD_DAMPES_GRAVE {

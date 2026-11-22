@@ -32,7 +32,7 @@ extend region RR_DMT_STORMS_GROTTO {
 
 extend region RR_COLOSSUS_GROTTO {
     locations {
-        RC_COLOSSUS_GROTTO_BEEHIVE: can_break_upper_beehives()
+        RC_COLOSSUS_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
     }
 }
 

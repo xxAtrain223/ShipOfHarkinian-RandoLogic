@@ -1,3 +1,11 @@
+# overworld/desert_colossus
+
+extend region RR_DESERT_COLOSSUS {
+    locations {
+        RC_COLOSSUS_SILVER_BOULDER: can_use(RG_SILVER_GAUNTLETS)
+    }
+}
+
 # overworld/zoras_fountain
 
 extend region RR_ZORAS_FOUNTAIN {
