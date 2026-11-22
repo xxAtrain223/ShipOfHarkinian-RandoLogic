@@ -18,3 +18,12 @@ extend region RR_ZORAS_DOMAIN {
         RC_ZD_NEAR_KING_ZORA_ARROW_SIGN:     can_read()
     }
 }
+
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_JABU_JABU_PLATFORM_RECTANGLE_SIGN: is_child() and can_read()
+        RC_ZF_ENTRANCE_ARROW_SIGN:               can_read()
+    }
+}

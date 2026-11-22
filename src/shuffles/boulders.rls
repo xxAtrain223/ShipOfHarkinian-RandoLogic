@@ -1,0 +1,9 @@
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_BOULDER:             blast_or_smash()
+        RC_ZF_SILVER_BOULDER:      can_use(RG_SILVER_GAUNTLETS)
+        RC_ZF_UNDERGROUND_BOULDER: can_use(RG_SILVER_GAUNTLETS) and blast_or_smash()
+    }
+}

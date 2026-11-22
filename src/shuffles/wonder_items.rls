@@ -24,3 +24,11 @@ extend region RR_SACRED_FOREST_MEADOW {
         RC_SFM_WONDER_MAZE_5: always
     }
 }
+
+# overworld/zoras_fountain
+
+extend region RR_ZORAS_FOUNTAIN {
+    locations {
+        RC_ZF_WONDER_ROCK: is_adult() and reach_scarecrow()
+    }
+}
