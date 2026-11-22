@@ -1,3 +1,12 @@
+# overworld/lon_lon_ranch
+
+extend region RR_LON_LON_RANCH {
+    locations {
+        RC_LLR_WONDER_BIG_FENCE:   is_adult() and can_use(RG_EPONAS_SONG) and (has(RG_CHILD_WALLET) or flag(LOGIC_FREED_EPONA))
+        RC_LLR_WONDER_SMALL_FENCE: is_adult() and can_use(RG_EPONAS_SONG) and (has(RG_CHILD_WALLET) or flag(LOGIC_FREED_EPONA))
+    }
+}
+
 # overworld/sacred_forest_meadow
 
 extend region RR_SFM_ENTRYWAY {

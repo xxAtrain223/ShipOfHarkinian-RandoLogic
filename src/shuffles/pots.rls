@@ -1385,9 +1385,9 @@ extend region RR_LON_LON_RANCH {
 
 extend region RR_LLR_TALONS_HOUSE {
     locations {
-        RC_LLR_TALONS_HOUSE_POT_1: has(RG_POWER_BRACELET) or can_use_sword() # TODO: can_break_pots() restricted
-        RC_LLR_TALONS_HOUSE_POT_2: has(RG_POWER_BRACELET) or can_use_sword() # TODO: can_break_pots() restricted
-        RC_LLR_TALONS_HOUSE_POT_3: has(RG_POWER_BRACELET) or can_use_sword() # TODO: can_break_pots() restricted
+        RC_LLR_TALONS_HOUSE_POT_1: can_break_pots()
+        RC_LLR_TALONS_HOUSE_POT_2: can_break_pots()
+        RC_LLR_TALONS_HOUSE_POT_3: can_break_pots()
     }
 }
 
