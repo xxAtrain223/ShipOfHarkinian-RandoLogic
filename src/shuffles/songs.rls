@@ -78,7 +78,7 @@ extend region RR_LON_LON_RANCH {
 
 extend region RR_SACRED_FOREST_MEADOW {
     locations {
-        RC_SONG_FROM_SARIA: is_child() and has(RG_ZELDAS_LETTER)
+        RC_SONG_FROM_SARIA: is_child() and flag(LOGIC_MET_ZELDA)
         RC_SHEIK_IN_FOREST: is_adult()
     }
 }

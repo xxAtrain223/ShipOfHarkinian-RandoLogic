@@ -1,0 +1,17 @@
+# overworld/sacred_forest_meadow
+
+extend region RR_SFM_ENTRYWAY {
+    locations {
+        RC_SFM_WONDER_ENTRANCE: always
+    }
+}
+
+extend region RR_SACRED_FOREST_MEADOW {
+    locations {
+        RC_SFM_WONDER_MAZE_1: always
+        RC_SFM_WONDER_MAZE_2: always
+        RC_SFM_WONDER_MAZE_3: always
+        RC_SFM_WONDER_MAZE_4: always
+        RC_SFM_WONDER_MAZE_5: always
+    }
+}

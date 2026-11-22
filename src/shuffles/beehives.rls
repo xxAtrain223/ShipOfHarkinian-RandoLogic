@@ -134,7 +134,7 @@ extend region RR_LW_SCRUBS_GROTTO {
 
 extend region RR_SFM_STORMS_GROTTO {
     locations {
-        RC_SFM_STORMS_GROTTO_BEEHIVE: can_break_upper_beehives()
+        RC_SFM_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
     }
 }
 

@@ -113,6 +113,10 @@ region RR_HC_GARDEN {
     name: "HC Garden"
     scene: SCENE_CASTLE_COURTYARD_ZELDA
 
+    events {
+        LOGIC_MET_ZELDA: has(RG_SPEAK_HYLIAN)
+    }
+
     locations {
         RC_HC_ZELDAS_LETTER: has(RG_SPEAK_HYLIAN)
     }
