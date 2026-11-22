@@ -223,13 +223,13 @@ region RR_GF_ABOVE_JAIL {
     scene: SCENE_GERUDOS_FORTRESS
 
     exits {
-        RR_GF_OUTSKIRTS:           always
-        RR_GF_NEAR_CHEST:          can_use(RG_LONGSHOT)
-        RR_GF_BELOW_CHEST:         take_damage()
-        RR_GF_JAIL_WINDOW:         can_use(RG_HOOKSHOT)
-        RR_TH_BREAK_ROOM_CORRIDOR: always
-        RR_GF_TOWER:               trick(RT_GF_ADULT_SKIP_WASTELAND_GATE) and is_adult() and can_use(RG_HOVER_BOOTS) and can_jumpslash() and has(RG_GERUDO_MEMBERSHIP_CARD)
-        RR_GF_OUTSIDE_GATE:        trick(RT_GF_ADULT_SKIP_WASTELAND_GATE) and is_adult() and can_use(RG_HOVER_BOOTS) and can_jumpslash()
+        RR_GF_OUTSKIRTS:                 always
+        RR_GF_NEAR_CHEST:                can_use(RG_LONGSHOT)
+        RR_GF_BELOW_CHEST:               take_damage()
+        RR_GF_JAIL_WINDOW:               can_use(RG_HOOKSHOT)
+        RR_TH_BREAK_ROOM_UPPER_CORRIDOR: always
+        RR_GF_TOWER:                     trick(RT_GF_ADULT_SKIP_WASTELAND_GATE) and is_adult() and can_use(RG_HOVER_BOOTS) and can_jumpslash() and has(RG_GERUDO_MEMBERSHIP_CARD)
+        RR_GF_OUTSIDE_GATE:              trick(RT_GF_ADULT_SKIP_WASTELAND_GATE) and is_adult() and can_use(RG_HOVER_BOOTS) and can_jumpslash()
     }
 }
 

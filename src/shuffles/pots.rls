@@ -1499,7 +1499,7 @@ extend region RR_TH_KITCHEN_MAIN {
 
 extend region RR_TH_KITCHEN_BY_CORRIDOR {
     locations {
-        RC_TH_KITCHEN_POT_1: can_use(RG_BOOMERANG)
+        RC_TH_KITCHEN_POT_1: can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_break_pots(ED_BOMB_THROW))
         RC_TH_KITCHEN_POT_2: can_use(RG_BOOMERANG)
     }
 }
@@ -1507,7 +1507,7 @@ extend region RR_TH_KITCHEN_BY_CORRIDOR {
 extend region RR_TH_KITCHEN_OPPOSITE_CORRIDOR {
     locations {
         RC_TH_KITCHEN_POT_1: can_use(RG_BOOMERANG)
-        RC_TH_KITCHEN_POT_2: can_use(RG_BOOMERANG)
+        RC_TH_KITCHEN_POT_2: can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_break_pots(ED_BOMB_THROW))
     }
 }
 

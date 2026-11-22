@@ -59,6 +59,72 @@ extend region RR_SACRED_FOREST_MEADOW {
     }
 }
 
+# overworld/thieves_hideout
+
+# In the kitchen, voiding out means getting caught by the guards.
+define can_collect_kitchen_soup_from_rafters():
+    trick(RT_VOIDOUT_COLLECTION) and
+    (bunny_hovers() or can_megajump() or can_hammer_recoil_hover(false) or can_bomb_recoil_hover())
+
+extend region RR_TH_1_TORCH_CELL {
+    locations {
+        RC_TH_WONDER_1_TORCH_1: can_use(RG_FAIRY_BOW)
+        RC_TH_WONDER_1_TORCH_2: can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_TH_DOUBLE_CELL {
+    locations {
+        RC_TH_WONDER_DOUBLE_JAIL_LOWER_EXIT: can_use(RG_FAIRY_BOW)
+        RC_TH_WONDER_DOUBLE_JAIL_UPPER_EXIT: can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_TH_DEAD_END_CELL {
+    locations {
+        RC_TH_WONDER_DEAD_END_SKULL_ENTRANCE:  can_use(RG_FAIRY_BOW)
+        RC_TH_WONDER_DEAD_END_SKULL_NEAR_JAIL: can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_TH_STEEP_SLOPE_CELL {
+    locations {
+        RC_TH_WONDER_STEEP_SLOPE_LOWER_EXIT: can_use(RG_FAIRY_BOW)
+        RC_TH_WONDER_STEEP_SLOPE_UPPER_EXIT: can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_TH_KITCHEN_MAIN {
+    locations {
+        RC_TH_WONDER_KITCHEN_SKULL: can_use(RG_FAIRY_BOW)
+        RC_TH_WONDER_KITCHEN_SOUP:  (take_damage() or is_adult() or can_use(RG_GORON_TUNIC)) and can_pass(RE_GERUDO_GUARD)
+    }
+}
+
+extend region RR_TH_KITCHEN_BY_CORRIDOR {
+    locations {
+        RC_TH_WONDER_KITCHEN_SOUP: can_collect_kitchen_soup_from_rafters()
+    }
+}
+
+extend region RR_TH_KITCHEN_OPPOSITE_CORRIDOR {
+    locations {
+        RC_TH_WONDER_KITCHEN_SOUP: can_collect_kitchen_soup_from_rafters()
+    }
+}
+
+extend region RR_TH_BREAK_ROOM_LOWER_CORRIDOR {
+    locations {
+        RC_TH_WONDER_BREAK_ROOM_BOTTOM_SKULL: can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_TH_BREAK_ROOM_UPPER_CORRIDOR {
+    locations {
+        RC_TH_WONDER_BREAK_ROOM_TOP_SKULL: can_use(RG_FAIRY_BOW)
+    }
+}
+
 # overworld/zoras_fountain
 
 extend region RR_ZORAS_FOUNTAIN {
