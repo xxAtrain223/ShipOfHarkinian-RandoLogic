@@ -12,12 +12,12 @@ region RR_TOT_ENTRANCE {
     }
 }
 
-region RR_TEMPLE_OF_TIME{
+region RR_TEMPLE_OF_TIME {
     name: "Temple of Time"
     scene: SCENE_TEMPLE_OF_TIME
 
     locations {
-        RC_TOT_LIGHT_ARROWS_CUTSCENE: is_adult() and can_trigger_lacs()
+        RC_TOT_LIGHT_ARROWS_CUTSCENE: is_adult() and has(RG_SHADOW_MEDALLION) and has(RG_SPIRIT_MEDALLION)
     }
 
     exits {

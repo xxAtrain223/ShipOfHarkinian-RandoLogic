@@ -7,6 +7,14 @@ extend region RR_HAUNTED_WASTELAND {
     }
 }
 
+# overworld/temple_of_time
+
+extend region RR_TEMPLE_OF_TIME {
+    locations {
+        RC_TOT_ALTAR: can_read()
+    }
+}
+
 # overworld/zoras_domain
 
 extend region RR_ZORAS_DOMAIN {

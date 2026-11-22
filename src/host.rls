@@ -74,7 +74,6 @@ extern define check_price(check: Location = RC_UNKNOWN_CHECK) -> Int
 extern define trial_skipped(trial: Trial) -> Bool
 
 extern define can_build_rainbow_bridge() -> Bool
-extern define can_trigger_lacs() -> Bool
 extern define can_trigger_gbk() -> Bool
 extern define can_trigger_ganons_soul() -> Bool
 extern define can_trigger_wincon() -> Bool
