@@ -200,8 +200,8 @@ define hookshot_or_boomerang():
 	can_use(RG_HOOKSHOT) or can_use(RG_BOOMERANG)
 
 define scarecrows_song():
-	(setting(RSK_SKIP_SCARECROWS_SONG) and has(RG_FAIRY_OCARINA) and ocarina_buttons() >= 2) or
-	(flag(LOGIC_CHILD_SCARECROW) and flag(LOGIC_ADULT_SCARECROW))
+	(has(RG_SCARECROWS_SONG) and has(RG_FAIRY_OCARINA) and ocarina_buttons() >= 2) or
+	(not setting(RSK_SHUFFLE_SCARECROWS_SONG) and flag(LOGIC_CHILD_SCARECROW) and flag(LOGIC_ADULT_SCARECROW))
 
 define blue_fire():
 	can_use(RG_BOTTLE_WITH_BLUE_FIRE) or (setting(RSK_BLUE_FIRE_ARROWS) and can_use(RG_ICE_ARROWS))

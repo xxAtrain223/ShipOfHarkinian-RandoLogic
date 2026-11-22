@@ -509,7 +509,7 @@ extend region RR_GF_NEAR_GROTTO {
 
 extend region RR_GF_ABOVE_JAIL {
     locations {
-        RC_GF_ABOVE_JAIL_CRATE: always
+        RC_GF_ABOVE_JAIL_CRATE: is_adult()
     }
 }
 
@@ -529,6 +529,14 @@ extend region RR_GF_HBA_RANGE {
         RC_GF_NORTH_TARGET_CHILD_CRATE: is_child() and blast_or_smash()
         RC_GF_SOUTH_TARGET_EAST_CRATE:  can_break_crates()
         RC_GF_SOUTH_TARGET_WEST_CRATE:  can_break_crates()
+    }
+}
+
+extend region RR_GF_OUTSIDE_GATE {
+    locations {
+        # Decoy crates are intentionally out of logic for both ages.
+        RC_GF_FAR_AWAY_CRATE_CHILD: never
+        RC_GF_FAR_AWAY_CRATE_ADULT: never
     }
 }
 

@@ -1,3 +1,30 @@
+# overworld/gerudo_fortress
+
+extend region RR_GF_OUTSKIRTS {
+    locations {
+        RC_GF_EAST_EXIT_ARROW_SIGN: can_read()
+    }
+}
+
+extend region RR_GF_OUTSIDE_GTG {
+    locations {
+        RC_GF_GTG_ENTRANCE_RECTANGLE_SIGN: is_adult() and can_read() and
+                                           (trick(RT_PASS_GUARDS_WITH_NOTHING) or has(RG_GERUDO_MEMBERSHIP_CARD))
+    }
+}
+
+extend region RR_GF_HBA_RANGE {
+    locations {
+        RC_GF_HBA_RECTANGLE_SIGN: is_adult() and can_read()
+    }
+}
+
+extend region RR_GF_OUTSIDE_GATE {
+    locations {
+        RC_GF_GATE_EXIT_RECTANGLE_SIGN: is_adult() and can_read()
+    }
+}
+
 # overworld/graveyard
 
 extend region RR_THE_GRAVEYARD {

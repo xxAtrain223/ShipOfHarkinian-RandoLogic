@@ -1503,7 +1503,7 @@ extend region RR_GV_FORTRESS_SIDE {
 
 extend region RR_GF_NEAR_CHEST {
     locations {
-        RC_GF_CHEST: has(RG_OPEN_CHEST)
+        RC_GF_CHEST: can_open_large_chest()
     }   
 }
 

@@ -10,6 +10,20 @@ extend region RR_DESERT_COLOSSUS {
     }
 }
 
+# overworld/gerudo_fortress
+
+extend region RR_GF_OUTSKIRTS {
+    locations {
+        RC_GF_WONDER_ENTRANCE_SIGN: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_GF_HBA_RANGE {
+    locations {
+        RC_GF_WONDER_ARCHERY_SIGN: can_use(RG_HOOKSHOT)
+    }
+}
+
 # overworld/graveyard
 
 extend region RR_GRAVEYARD_DAMPES_GRAVE {
