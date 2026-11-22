@@ -1,3 +1,25 @@
+# overworld/graveyard
+
+extend region RR_GRAVEYARD_DAMPES_GRAVE {
+    locations {
+        RC_GY_WONDER_DAMPE_RACE_1:  always
+        RC_GY_WONDER_DAMPE_RACE_2:  always
+        RC_GY_WONDER_DAMPE_RACE_3:  always
+        RC_GY_WONDER_DAMPE_RACE_4:  always
+        RC_GY_WONDER_DAMPE_RACE_5:  always
+        RC_GY_WONDER_DAMPE_RACE_6:  always
+        RC_GY_WONDER_DAMPE_RACE_7:  always
+        RC_GY_WONDER_DAMPE_RACE_8:  always
+        RC_GY_WONDER_DAMPE_RACE_9:  always
+        RC_GY_WONDER_DAMPE_RACE_10: always
+        RC_GY_WONDER_DAMPE_RACE_11: always
+        RC_GY_WONDER_DAMPE_RACE_12: always
+        RC_GY_WONDER_DAMPE_RACE_13: always
+        RC_GY_WONDER_DAMPE_RACE_14: always
+        RC_GY_WONDER_DAMPE_RACE_15: always
+    }
+}
+
 # overworld/lon_lon_ranch
 
 extend region RR_LON_LON_RANCH {

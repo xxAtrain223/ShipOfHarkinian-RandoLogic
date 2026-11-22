@@ -1528,7 +1528,7 @@ extend region RR_GRAVEYARD_SHIELD_GRAVE {
 
 extend region RR_GRAVEYARD_HEART_PIECE_GRAVE {
     locations {
-        RC_GRAVEYARD_HEART_PIECE_GRAVE_CHEST: can_use(RG_SUNS_SONG) and has(RG_OPEN_CHEST)
+        RC_GRAVEYARD_HEART_PIECE_GRAVE_CHEST: can_use(RG_SUNS_SONG) and can_open_large_chest()
     }
 }
 
@@ -1540,7 +1540,7 @@ extend region RR_GRAVEYARD_COMPOSERS_GRAVE {
 
 extend region RR_GRAVEYARD_DAMPES_GRAVE {
     locations {
-        RC_GRAVEYARD_HOOKSHOT_CHEST: has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST)
+        RC_GRAVEYARD_HOOKSHOT_CHEST: has(RG_SPEAK_HYLIAN) and can_open_large_chest()
     }
 }
 

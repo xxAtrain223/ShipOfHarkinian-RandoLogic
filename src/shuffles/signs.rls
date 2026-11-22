@@ -1,3 +1,15 @@
+# overworld/graveyard
+
+extend region RR_THE_GRAVEYARD {
+    locations {
+        RC_GY_ENTRANCE_RECTANGLE_SIGN:   can_read()
+        RC_GY_ENTRANCE_PLINTH:           can_read()
+        RC_GY_RIGHT_OF_ROYAL_TOMB_GRAVE: can_read()
+        RC_GY_LEFT_OF_ROYAL_TOMB_GRAVE:  can_read()
+        RC_GY_ROYAL_TOMB_GRAVE:          can_read() or can_use(RG_ZELDAS_LULLABY)
+    }
+}
+
 # overworld/haunted_wasteland
 
 extend region RR_HAUNTED_WASTELAND {

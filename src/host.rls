@@ -57,6 +57,8 @@ extern define spirit_shared(
 extern define spirit_certain_access(reg: Region) -> Bool
 
 extern define can_plant_bean(reg: Region, bean: Item) -> Bool
+extern define can_plant_bean_here(bean: Item) -> Bool
+extern define bean_planted(event: Event) -> Bool
 extern define bottle_count() -> Int
 extern define ocarina_buttons() -> Int
 extern define bombchus_enabled() -> Bool

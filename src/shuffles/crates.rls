@@ -544,7 +544,7 @@ extend region RR_GORON_CITY {
 
 extend region RR_THE_GRAVEYARD {
     locations {
-        RC_GRAVEYARD_CRATE: ((is_adult() and can_plant_bean(RR_THE_GRAVEYARD, RG_GRAVEYARD_BEAN_SOUL)) or can_use(RG_LONGSHOT)) and can_break_crates()
+        RC_GRAVEYARD_CRATE: ((is_adult() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN)) or can_use(RG_LONGSHOT)) and can_break_crates()
     }
 }
 

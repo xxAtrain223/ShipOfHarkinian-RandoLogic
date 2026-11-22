@@ -1,3 +1,11 @@
+# overworld/graveyard
+
+extend region RR_THE_GRAVEYARD {
+    locations {
+        RC_GY_NEAR_HUT_GRAVE_BUTTERFLY_FAIRY: is_child() and at_day() and can_use(RG_STICKS)
+    }
+}
+
 # overworld/zoras_fountain
 
 extend region RR_ZORAS_FOUNTAIN {
