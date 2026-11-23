@@ -141,6 +141,14 @@ extend region RR_THE_GRAVEYARD {
     }
 }
 
+# overworld/lake_hylia
+
+extend region RR_LH_FISHING_ISLAND {
+    locations {
+        RC_LH_ROCK: can_break_rocks()
+    }
+}
+
 # overworld/zoras_domain
 
 extend region RR_ZORAS_DOMAIN {

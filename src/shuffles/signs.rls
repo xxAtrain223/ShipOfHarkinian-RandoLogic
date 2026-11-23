@@ -100,6 +100,30 @@ extend region RR_HAUNTED_WASTELAND {
     }
 }
 
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_LAB_RECTANGLE_SIGN:    can_read()
+        RC_LH_NORTH_EXIT_ARROW_SIGN: can_read()
+        RC_LH_ISLAND_PEDESTAL:       can_read()
+        RC_LH_WATER_SWITCH_SIGN:     is_adult() and can_read()
+    }
+}
+
+extend region RR_LH_FISHING_ISLAND {
+    locations {
+        RC_LH_FISHING_SIGN:                     can_read()
+        RC_LH_FISHING_ISLAND_WATER_SWITCH_SIGN: is_adult() and can_read()
+    }
+}
+
+extend region RR_LH_FISHING_POND {
+    locations {
+        RC_LH_FISHING_POND_RECTANGLE_SIGN: can_read()
+    }
+}
+
 # overworld/temple_of_time
 
 extend region RR_TEMPLE_OF_TIME {

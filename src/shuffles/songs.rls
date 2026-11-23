@@ -66,6 +66,14 @@ extend region RR_KAK_WINDMILL_LOWER {
     }
 }
 
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_SCARECROWS_SONG: flag(LOGIC_CHILD_SCARECROW) and flag(LOGIC_ADULT_SCARECROW)
+    }
+}
+
 # overworld/lon_lon_ranch
 
 extend region RR_LON_LON_RANCH {

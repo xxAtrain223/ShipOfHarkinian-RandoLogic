@@ -605,9 +605,9 @@ extend region RR_KAKARIKO_VILLAGE {
 
 # overworld/lake_hylia
 
-extend region RR_LH_LAB {
+extend region RR_LH_LAB_UNDERWATER {
     locations {
-        RC_LH_LAB_CRATE: can_use(RG_IRON_BOOTS) and can_break_crates()
+        RC_LH_LAB_CRATE: can_break_crates()
     }
 }
 

@@ -33,6 +33,14 @@ extend region RR_THE_GRAVEYARD {
     }
 }
 
+# overworld/lake_hylia
+
+extend region RR_LAKE_HYLIA {
+    locations {
+        RC_LH_SCARECROW_BUTTERFLY_FAIRY: is_child() and can_use(RG_STICKS)
+    }
+}
+
 # overworld/zoras_fountain
 
 extend region RR_ZORAS_FOUNTAIN {

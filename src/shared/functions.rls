@@ -379,6 +379,9 @@ define gv_bean_sprout_fairy():
 define zr_bean_sprout_fairy():
 	is_child() and bean_planted(LOGIC_PLANT_ZORAS_RIVER_BEAN) and can_use(RG_SONG_OF_STORMS)
 
+define lh_bean_sprout_fairy():
+	is_child() and bean_planted(LOGIC_PLANT_LAKE_HYLIA_BEAN) and can_use(RG_SONG_OF_STORMS)
+
 define zr_collect_underwater_wonder():
 	is_child() and (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
 
