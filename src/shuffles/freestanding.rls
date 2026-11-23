@@ -697,10 +697,10 @@ extend region RR_ZF_LAKEBED {
 
 extend region RR_ZORAS_RIVER {
     locations {
-        RC_ZR_BENEATH_WATERFALL_LEFT_RUPEE:         is_adult() and (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
-        RC_ZR_BENEATH_WATERFALL_MIDDLE_LEFT_RUPEE:  is_adult() and (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
-        RC_ZR_BENEATH_WATERFALL_MIDDLE_RIGHT_RUPEE: is_adult() and (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
-        RC_ZR_BENEATH_WATERFALL_RIGHT_RUPEE:        is_adult() and (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG))
+        RC_ZR_BENEATH_WATERFALL_LEFT_RUPEE:         zr_collect_waterfall_rupee()
+        RC_ZR_BENEATH_WATERFALL_MIDDLE_LEFT_RUPEE:  zr_collect_waterfall_rupee()
+        RC_ZR_BENEATH_WATERFALL_MIDDLE_RIGHT_RUPEE: zr_collect_waterfall_rupee()
+        RC_ZR_BENEATH_WATERFALL_RIGHT_RUPEE:        zr_collect_waterfall_rupee()
     }
 }
 

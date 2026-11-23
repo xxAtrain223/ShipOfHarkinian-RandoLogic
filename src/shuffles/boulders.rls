@@ -167,3 +167,20 @@ extend region RR_ZORAS_FOUNTAIN {
         RC_ZF_UNDERGROUND_BOULDER: can_use(RG_SILVER_GAUNTLETS) and blast_or_smash()
     }
 }
+
+# overworld/zoras_river
+
+extend region RR_ZR_FRONT {
+    locations {
+        RC_ZR_BOULDER_1: is_child() and blast_or_smash()
+        RC_ZR_BOULDER_2: is_child() and blast_or_smash()
+        RC_ZR_BOULDER_3: is_child() and blast_or_smash()
+        RC_ZR_BOULDER_4: is_child() and blast_or_smash()
+    }
+}
+
+extend region RR_ZR_ATOP_LADDER {
+    locations {
+        RC_ZR_UPPER_CIRCLE_BOULDER: blast_or_smash()
+    }
+}

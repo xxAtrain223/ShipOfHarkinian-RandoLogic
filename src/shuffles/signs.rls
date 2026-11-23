@@ -128,3 +128,11 @@ extend region RR_ZORAS_FOUNTAIN {
         RC_ZF_ENTRANCE_ARROW_SIGN:               can_read()
     }
 }
+
+# overworld/zoras_river
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_SLEEPLESS_WATERFALL_PLAQUE: can_read()
+    }
+}

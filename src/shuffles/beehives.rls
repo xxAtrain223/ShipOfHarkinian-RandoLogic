@@ -164,6 +164,6 @@ extend region RR_ZR_OPEN_GROTTO {
 
 extend region RR_ZR_STORMS_GROTTO {
     locations {
-        RC_ZR_STORMS_GROTTO_BEEHIVE: can_break_upper_beehives()
+        RC_ZR_DEKU_SCRUB_GROTTO_BEEHIVE: can_break_upper_beehives()
     }
 }

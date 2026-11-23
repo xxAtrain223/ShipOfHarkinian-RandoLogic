@@ -155,3 +155,36 @@ extend region RR_ZORAS_DOMAIN {
         RC_ZD_CIRCLE_ROCK_8: can_break_rocks()
     }
 }
+
+# overworld/zoras_river
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_CIRCLE_ROCK_1:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_2:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_3:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_4:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_5:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_6:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_7:     can_break_rocks()
+        RC_ZR_CIRCLE_ROCK_8:     can_break_rocks()
+        RC_ZR_ROCK:              can_break_rocks()
+        RC_ZR_UNDERWATER_ROCK_1: zr_break_and_collect_underwater_rock()
+        RC_ZR_UNDERWATER_ROCK_2: zr_break_and_collect_underwater_rock()
+        RC_ZR_UNDERWATER_ROCK_3: zr_break_and_collect_underwater_rock()
+        RC_ZR_UNDERWATER_ROCK_4: zr_break_and_collect_underwater_rock()
+    }
+}
+
+extend region RR_ZR_ATOP_LADDER {
+    locations {
+        RC_ZR_UPPER_CIRCLE_ROCK_1: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_2: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_3: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_4: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_5: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_6: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_7: can_break_rocks()
+        RC_ZR_UPPER_CIRCLE_ROCK_8: can_break_rocks()
+    }
+}

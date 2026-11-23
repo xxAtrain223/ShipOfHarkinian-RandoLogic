@@ -40,3 +40,18 @@ extend region RR_ZORAS_FOUNTAIN {
         RC_ZF_LOG_BUTTERFLY_FAIRY: is_child() and at_day() and can_use(RG_STICKS)
     }
 }
+
+# overworld/zoras_river
+
+extend region RR_ZORAS_RIVER {
+    locations {
+        RC_ZR_NEAR_ROCK_CIRCLE_BUTTERFLY_FAIRY: is_child() and can_use(RG_STICKS)
+        RC_ZR_WATERFALL_BUTTERFLY_FAIRY:        is_child() and can_use(RG_STICKS)
+    }
+}
+
+extend region RR_ZR_OPEN_GROTTO {
+    locations {
+        RC_ZR_OPEN_GROTTO_BUTTERFLY_FAIRY: can_use(RG_STICKS)
+    }
+}
