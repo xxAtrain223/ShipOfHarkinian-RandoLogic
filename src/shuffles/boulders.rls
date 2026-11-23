@@ -53,6 +53,63 @@ extend region RR_DESERT_COLOSSUS {
     }
 }
 
+# overworld/goron_city
+
+extend region RR_GORON_CITY {
+    locations {
+        RC_GC_ENTRANCE_BOULDER_1:     blast_or_smash()
+        RC_GC_ENTRANCE_BOULDER_2:     blast_or_smash()
+        RC_GC_ENTRANCE_BOULDER_3:     blast_or_smash()
+        RC_GC_LW_BOULDER_1:           flag(LOGIC_GORON_CITY_WOODS_WARP_OPEN)
+        RC_GC_LW_BOULDER_2:           flag(LOGIC_GORON_CITY_WOODS_WARP_OPEN)
+        RC_GC_LW_BOULDER_3:           flag(LOGIC_GORON_CITY_WOODS_WARP_OPEN)
+        RC_GC_MAZE_SILVER_BOULDER_1:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_2:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_3:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_4:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_5:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_6:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_7:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_8:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_9:  can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_10: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_11: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_12: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_13: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_14: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_15: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_16: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_17: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_18: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_19: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_20: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_21: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_22: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_23: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_24: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_25: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_26: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_27: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_28: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_SILVER_BOULDER_29: can_use(RG_SILVER_GAUNTLETS)
+        RC_GC_MAZE_BOULDER_1:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_2:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_3:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_4:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_5:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_6:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_7:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_8:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_9:         blast_or_smash()
+        RC_GC_MAZE_BOULDER_10:        blast_or_smash()
+        RC_GC_MAZE_BRONZE_BOULDER_1:  can_use(RG_MEGATON_HAMMER)
+        RC_GC_MAZE_BRONZE_BOULDER_2:  can_use(RG_MEGATON_HAMMER)
+        RC_GC_MAZE_BRONZE_BOULDER_3:  can_use(RG_MEGATON_HAMMER)
+        RC_GC_MAZE_BRONZE_BOULDER_4:  can_use(RG_MEGATON_HAMMER)
+        RC_GC_MAZE_BRONZE_BOULDER_5:  can_use(RG_MEGATON_HAMMER)
+    }
+}
+
 # overworld/zoras_fountain
 
 extend region RR_ZORAS_FOUNTAIN {

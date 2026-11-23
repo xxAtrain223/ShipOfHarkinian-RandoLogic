@@ -54,6 +54,14 @@ extend region RR_GF_OUTSIDE_GATE {
     }
 }
 
+# overworld/goron_city
+
+extend region RR_GORON_CITY {
+    locations {
+        RC_GC_CHILD_ROLLING_GORON_RECTANGLE_SIGN: is_child() and can_read()
+    }
+}
+
 # overworld/graveyard
 
 extend region RR_THE_GRAVEYARD {

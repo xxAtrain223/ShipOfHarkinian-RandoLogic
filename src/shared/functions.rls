@@ -85,7 +85,7 @@ define can_detonate_bomb_flowers():
 
 define can_detonate_upright_bomb_flower():
 	can_detonate_bomb_flowers() or has(RG_GORONS_BRACELET) or
-	(trick(RT_BLUE_FIRE_MUD_WALLS) and can_use(RG_BOTTLE_WITH_BLUE_FIRE) and (effective_health() != 1 or can_use(RG_NAYRUS_LOVE)))
+	(trick(RT_BLUE_FIRE_MUD_WALLS) and can_use(RG_BOTTLE_WITH_BLUE_FIRE) and (effective_health() > 8 or can_use(RG_NAYRUS_LOVE)))
 
 define can_hammer_recoil_hover(needShield: Bool):
 	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_MEGATON_HAMMER) and
