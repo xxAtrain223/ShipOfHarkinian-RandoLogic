@@ -21,7 +21,7 @@ region RR_HYRULE_FIELD {
         RR_ZR_FRONT:               always
         RR_LON_LON_RANCH:          always
         RR_HF_SOUTHEAST_GROTTO:    any_age(blast_or_smash())
-        RR_HF_TO_LAKE_HYLIA:       can_climb_ladder() or summon_epona()
+        RR_HF_TO_LAKE_HYLIA:       can_climb_ladder() or summon_epona() or (is_adult() and (can_megajump(true) or can_bomb_recoil_hover()))
         RR_HF_OPEN_GROTTO:         always
         RR_HF_INSIDE_FENCE_GROTTO: can_open_bomb_grotto()
         RR_HF_COW_GROTTO:          (can_use(RG_MEGATON_HAMMER) or is_child()) and can_open_bomb_grotto()

@@ -158,6 +158,21 @@ extend region RR_GORON_CITY {
     }
 }
 
+# overworld/hyrule_field
+
+extend region RR_HYRULE_FIELD {
+    locations {
+        RC_HF_SILVER_BOULDER:    can_use(RG_SILVER_GAUNTLETS)
+        RC_HF_BOULDER_NORTH:     blast_or_smash()
+        RC_HF_BOULDER_BY_MARKET: blast_or_smash()
+        RC_HF_BOULDER_SOUTH:     blast_or_smash()
+        RC_HF_BRONZE_BOULDER_1:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_HF_BRONZE_BOULDER_2:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_HF_BRONZE_BOULDER_3:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_HF_BRONZE_BOULDER_4:  is_adult() and can_use(RG_MEGATON_HAMMER)
+    }
+}
+
 # overworld/kakariko
 
 extend region RR_KAK_HILL {

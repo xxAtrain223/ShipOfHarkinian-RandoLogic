@@ -141,6 +141,21 @@ extend region RR_THE_GRAVEYARD {
     }
 }
 
+# overworld/hyrule_field
+
+extend region RR_HYRULE_FIELD {
+    locations {
+        RC_HF_ROCK_1: can_break_rocks()
+        RC_HF_ROCK_2: can_break_rocks()
+        RC_HF_ROCK_3: can_break_rocks()
+        RC_HF_ROCK_4: can_break_rocks()
+        RC_HF_ROCK_5: can_break_rocks()
+        RC_HF_ROCK_6: can_break_rocks()
+        RC_HF_ROCK_7: can_break_rocks()
+        RC_HF_ROCK_8: can_break_rocks()
+    }
+}
+
 # overworld/kakariko
 
 extend region RR_KAKARIKO_VILLAGE {

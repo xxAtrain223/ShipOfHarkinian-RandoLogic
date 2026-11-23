@@ -100,6 +100,20 @@ extend region RR_HAUNTED_WASTELAND {
     }
 }
 
+# overworld/hyrule_field
+
+extend region RR_HYRULE_FIELD {
+    locations {
+        RC_HF_CASTLE_EXIT_ARROW_SIGN:     can_read()
+        RC_HF_WOODED_EXIT_ARROW_SIGN:     can_read()
+        RC_HF_ROCKY_PATH_EXIT_ARROW_SIGN: can_read()
+        RC_HF_FENCED_ARROW_SIGN:          can_read()
+        RC_HF_CENTER_EXIT_ARROW_SIGN:     can_read()
+        RC_HF_RIVER_EXIT_ARROW_SIGN:      can_read()
+        RC_HF_STAIRS_EXIT_ARROW_SIGN:     can_read()
+    }
+}
+
 # overworld/kakariko
 
 extend region RR_KAKARIKO_VILLAGE {

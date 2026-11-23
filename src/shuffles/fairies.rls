@@ -363,8 +363,9 @@ extend region RR_HYRULE_FIELD {
 
 extend region RR_HF_SOUTHEAST_GROTTO {
     locations {
-        RC_HF_SOUTHEAST_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
-        RC_HF_SOUTHEAST_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_HF_SOUTHEAST_GROTTO_GOSSIP_STONE_FAIRY:      call_gossip_fairy()
+        RC_HF_SOUTHEAST_GROTTO_GOSSIP_STONE_FAIRY_BIG:  can_use(RG_SONG_OF_STORMS)
+        RC_HF_SOUTHEAST_BOULDER_GROTTO_BUTTERFLY_FAIRY: can_use(RG_STICKS)
     }
 }
 
@@ -372,6 +373,7 @@ extend region RR_HF_OPEN_GROTTO {
     locations {
         RC_HF_OPEN_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
         RC_HF_OPEN_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_HF_OPEN_GROTTO_BUTTERFLY_FAIRY:        can_use(RG_STICKS)
     }
 }
 
@@ -392,6 +394,7 @@ extend region RR_HF_NEAR_MARKET_GROTTO {
     locations {
         RC_HF_NEAR_MARKET_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
         RC_HF_NEAR_MARKET_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_HF_NEAR_MARKET_GROTTO_BUTTERFLY_FAIRY:        can_use(RG_STICKS)
     }
 }
 
