@@ -1,16 +1,19 @@
+define can_call_dmt_bean_fairies():
+    is_child() and bean_planted(LOGIC_PLANT_DEATH_MOUNTAIN_TRAIL_BEAN) and
+    can_use(RG_SONG_OF_STORMS) and (has_explosives() or has(RG_GORONS_BRACELET))
+
 region RR_DEATH_MOUNTAIN_TRAIL {
     name: "Death Mountain Trail"
     scene: SCENE_DEATH_MOUNTAIN_TRAIL
 
     events {
-        LOGIC_FAIRY_ACCESS: is_child() and can_use(RG_MAGIC_BEAN) and has(RG_DEATH_MOUNTAIN_TRAIL_BEAN_SOUL) and
-                            can_use(RG_SONG_OF_STORMS) and (has_explosives() or has(RG_GORONS_BRACELET))
+        LOGIC_PLANT_DEATH_MOUNTAIN_TRAIL_BEAN: can_plant_bean_here(RG_DEATH_MOUNTAIN_TRAIL_BEAN_SOUL) and
+                                               (has_explosives() or has(RG_GORONS_BRACELET))
+        LOGIC_FAIRY_ACCESS:                    can_call_dmt_bean_fairies()
     }
 
     locations {
-        RC_DMT_FREESTANDING_POH: take_damage() or can_use(RG_HOVER_BOOTS) or
-                                 (is_adult() and can_plant_bean(RR_DEATH_MOUNTAIN_TRAIL, RG_DEATH_MOUNTAIN_TRAIL_BEAN_SOUL) and
-                                 (has_explosives() or has(RG_GORONS_BRACELET)))
+        RC_DMT_FREESTANDING_POH: is_adult() or take_damage() or can_use(RG_HOVER_BOOTS) or bunny_hood()
     }
 
     exits {
@@ -18,7 +21,7 @@ region RR_DEATH_MOUNTAIN_TRAIL {
         RR_GORON_CITY:               always
         RR_DEATH_MOUNTAIN_ROCKFALL:  any_age(blast_or_smash()) or
                                      (is_adult() and
-                                     ((can_plant_bean(RR_DEATH_MOUNTAIN_TRAIL, RG_DEATH_MOUNTAIN_TRAIL_BEAN_SOUL) and has(RG_GORONS_BRACELET)) or
+                                     ((bean_planted(LOGIC_PLANT_DEATH_MOUNTAIN_TRAIL_BEAN) and has(RG_GORONS_BRACELET)) or
                                      (can_use(RG_HOVER_BOOTS) and trick(RT_DMT_CLIMB_HOVERS))))
         RR_DODONGOS_CAVERN_ENTRYWAY: has_explosives() or has(RG_GORONS_BRACELET) or is_adult()
         RR_DMT_STORMS_GROTTO:        can_open_storms_grotto()

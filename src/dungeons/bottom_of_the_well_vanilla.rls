@@ -195,7 +195,7 @@ region RR_BOTW_B3_OOZE {
         # the boulder with bow, but this is a glitch. The exact range is just past the furthest away plank in
         # the green goo section
         RR_BOTW_B3_BOMB_FLOWERS:  any_age(blast_or_smash() or can_use(RG_DINS_FIRE) or (trick(RT_BOTW_BASEMENT) and can_use(RG_STICKS)) or
-                                          (trick(RT_DISTANT_BOULDER_COLLISION) and can_use(RG_FAIRY_BOW)))
+                                          (trick(RT_BOULDER_COLLISION) and can_use(RG_FAIRY_BOW)))
         RR_BOTW_B3_BLOCKED_GRASS: any_age(blast_or_smash())
         RR_BOTW_B3_CHEST_AREA:    any_age(blast_or_smash())
     }

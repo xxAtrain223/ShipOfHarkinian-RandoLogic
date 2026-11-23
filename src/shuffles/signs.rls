@@ -6,6 +6,27 @@ extend region RR_HC_PAST_GATE {
     }
 }
 
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_ABOVE_DODONGO_RECTANGLE_SIGN:     is_child() and can_read()
+        RC_DMT_ADULT_CENTER_EXIT_ARROW_SIGN:     is_adult() and can_read()
+        RC_DMT_CHILD_CENTER_EXIT_RECTANGLE_SIGN: is_child() and can_read()
+        RC_DMT_DODONGOS_CAVERN_RECTANGLE_SIGN:   can_read()
+        RC_DMT_CENTER_TRAIL_RECTANGLE_SIGN:      can_read()
+        RC_DMT_TO_UPPER_TRAIL_ARROW_SIGN:        can_read()
+        RC_DMT_TO_CENTER_EXIT_ARROW_SIGN:        can_read()
+        RC_DMT_LOWER_EXIT_ARROW_SIGN:            can_read()
+    }
+}
+
+extend region RR_DEATH_MOUNTAIN_SUMMIT {
+    locations {
+        RC_DMT_UPPER_EXIT_ARROW_SIGN: can_read()
+    }
+}
+
 # overworld/gerudo_fortress
 
 extend region RR_GF_OUTSKIRTS {

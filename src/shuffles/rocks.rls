@@ -21,6 +21,32 @@ extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
     }
 }
 
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_ROCK_1:        can_break_rocks()
+        RC_DMT_ROCK_2:        can_break_rocks()
+        RC_DMT_ROCK_3:        can_break_rocks()
+        RC_DMT_ROCK_4:        can_break_rocks()
+        RC_DMT_ROCK_5:        can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_1: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_2: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_3: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_4: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_5: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_6: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_7: can_break_rocks()
+        RC_DMT_CIRCLE_ROCK_8: can_break_rocks()
+    }
+}
+
+extend region RR_DEATH_MOUNTAIN_SUMMIT {
+    locations {
+        RC_DMT_SUMMIT_ROCK: is_child() and can_break_rocks()
+    }
+}
+
 # overworld/desert_colossus
 
 extend region RR_DESERT_COLOSSUS {

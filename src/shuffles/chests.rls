@@ -1481,7 +1481,8 @@ extend region RR_DMC_UPPER_GROTTO {
 
 extend region RR_DEATH_MOUNTAIN_TRAIL {
     locations {
-        RC_DMT_CHEST: (blast_or_smash() or (trick(RT_DMT_BOMBABLE) and is_child() and has(RG_GORONS_BRACELET))) and has(RG_OPEN_CHEST)
+        RC_DMT_CHEST: (blast_or_smash() or (is_child() and (trick(RT_DMT_BOMBABLE) or bunny_hood()) and has(RG_GORONS_BRACELET))) and
+                       has(RG_OPEN_CHEST)
     }
 }
 
@@ -1495,7 +1496,7 @@ extend region RR_DMT_STORMS_GROTTO {
 
 extend region RR_GV_FORTRESS_SIDE {
     locations {
-        RC_GV_CHEST: is_adult() and (can_use(RG_MEGATON_HAMMER) or (trick(RT_DISTANT_BOULDER_COLLISION) and can_use(RG_LONGSHOT))) and has(RG_OPEN_CHEST)
+        RC_GV_CHEST: is_adult() and (can_use(RG_MEGATON_HAMMER) or (trick(RT_BOULDER_COLLISION) and can_use(RG_LONGSHOT))) and has(RG_OPEN_CHEST)
     }
 }
 

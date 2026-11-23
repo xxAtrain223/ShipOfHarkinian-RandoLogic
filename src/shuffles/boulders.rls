@@ -18,6 +18,33 @@ extend region RR_GANONS_CASTLE_GROUNDS {
     }
 }
 
+# overworld/death_mountain_trail
+
+extend region RR_DEATH_MOUNTAIN_TRAIL {
+    locations {
+        RC_DMT_CHILD_BOULDER:     is_child() and blast_or_smash()
+        RC_DMT_BOULDER_1:         blast_or_smash()
+        RC_DMT_BOULDER_2:         blast_or_smash()
+        RC_DMT_BRONZE_BOULDER_1:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_2:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_3:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_4:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_5:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_6:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_7:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_11: is_adult() and can_use(RG_MEGATON_HAMMER)
+    }
+}
+
+extend region RR_DEATH_MOUNTAIN_ROCKFALL {
+    locations {
+        RC_DMT_BRONZE_BOULDER_8:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_9:  is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_BRONZE_BOULDER_10: is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_DMT_COW_BOULDER:       blast_or_smash()
+    }
+}
+
 # overworld/desert_colossus
 
 extend region RR_DESERT_COLOSSUS {
