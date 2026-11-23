@@ -104,6 +104,32 @@ extend region RR_GRAVEYARD_DAMPES_GRAVE {
     }
 }
 
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_WONDER_TRAINING_1:  is_child()
+        RC_KF_WONDER_TRAINING_2:  is_child()
+        RC_KF_WONDER_TRAINING_3:  is_child()
+        RC_KF_WONDER_SIGN:        is_child() and can_use_sword()
+        RC_KF_WONDER_PLATFORMS_1: is_child()
+        RC_KF_WONDER_PLATFORMS_2: is_child()
+    }
+}
+
+extend region RR_KF_BOULDER_LOOP {
+    locations {
+        RC_KF_WONDER_CRAWL_GRASS_1: is_child()
+        RC_KF_WONDER_CRAWL_GRASS_2: is_child()
+    }
+}
+
+extend region RR_KF_KOKIRI_SHOP {
+    locations {
+        RC_KF_WONDER_SHOP: always
+    }
+}
+
 # overworld/lon_lon_ranch
 
 extend region RR_LON_LON_RANCH {

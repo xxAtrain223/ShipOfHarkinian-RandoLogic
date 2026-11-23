@@ -100,6 +100,46 @@ extend region RR_HAUNTED_WASTELAND {
     }
 }
 
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_DEKU_TREE_RECTANGLE_SIGN:              can_read()
+        RC_KF_STEPPING_STONES_RECTANGLE_SIGN:        can_read()
+        RC_KF_LINKS_HOUSE_RECTANGLE_SIGN:            can_read()
+        RC_KF_FIRST_TRAINING_CENTER_RECTANGLE_SIGN:  is_child() and can_read()
+        RC_KF_SECOND_TRAINING_CENTER_RECTANGLE_SIGN: is_child() and can_read()
+        RC_KF_CRAWL_RECTANGLE_RECTANGLE_SIGN:        is_child() and can_read()
+        RC_KF_LOST_WOODS_RECTANGLE_SIGN:             can_read()
+        RC_KF_HOUSE_OF_TWINS_ARROW_SIGN:             can_read()
+        RC_KF_SHOP_ARROW_SIGN:                       can_read()
+        RC_KF_SARIAS_HOUSE_ARROW_SIGN:               can_read()
+        RC_KF_MIDOS_HOUSE_ARROW_SIGN:                can_read()
+        RC_KF_TRAINING_CENTER_ENTRANCE_ARROW_SIGN:   is_child() and can_read()
+        RC_KF_INNER_TRAINING_CENTER_ARROW_SIGN:      is_child() and can_read()
+        RC_KF_KNOW_IT_ALL_BROTHERS_HOUSE_ARROW_SIGN: can_read()
+    }
+}
+
+extend region RR_KF_OUTSIDE_LOST_WOODS {
+    locations {
+        RC_KF_LOST_WOODS_ARROW_SIGN: is_child() and can_read()
+    }
+}
+
+extend region RR_KF_BOULDER_LOOP {
+    locations {
+        RC_KF_AFTER_CRAWLSPACE_RECTANGLE_SIGN: is_child() and can_read()
+        RC_KF_BOULDER_MAZE_RECTANGLE_SIGN:     is_child() and can_read()
+    }
+}
+
+extend region RR_KF_LINKS_HOUSE {
+    locations {
+        RC_KF_LINKS_HOUSE_SIGN: can_read()
+    }
+}
+
 # overworld/lake_hylia
 
 extend region RR_LAKE_HYLIA {

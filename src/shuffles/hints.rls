@@ -162,6 +162,18 @@ extend region RR_KAK_OPEN_GROTTO {
 
 # overworld/kokiri_forest
 
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_MIDO_HINT: setting(RSK_FOREST) is not RO_CLOSED_FOREST_OFF and is_child() and has(RG_SPEAK_KOKIRI)
+    }
+}
+
+extend region RR_KF_MIDOS_HOUSE {
+    locations {
+        RC_MIDO_HINT: flag(LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD) and is_child() and has(RG_SPEAK_KOKIRI)
+    }
+}
+
 extend region RR_KF_OUTSIDE_DEKU_TREE {
     locations {
         RC_KF_DEKU_TREE_LEFT_GOSSIP_STONE:  always

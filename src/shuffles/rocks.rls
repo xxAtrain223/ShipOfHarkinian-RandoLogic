@@ -141,6 +141,25 @@ extend region RR_THE_GRAVEYARD {
     }
 }
 
+# overworld/kokiri_forest
+
+extend region RR_KOKIRI_FOREST {
+    locations {
+        RC_KF_CIRCLE_ROCK_1:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_2:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_3:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_4:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_5:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_6:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_7:              can_break_rocks()
+        RC_KF_CIRCLE_ROCK_8:              can_break_rocks()
+        RC_KF_ROCK_BY_SARIAS_HOUSE:       is_child() and can_break_rocks()
+        RC_KF_ROCK_BEHIND_SARIAS_HOUSE:   is_child() and can_break_rocks()
+        RC_KF_ROCK_BY_MIDOS_HOUSE:        is_child() and can_break_rocks()
+        RC_KF_ROCK_BY_KNOW_IT_ALLS_HOUSE: is_child() and can_break_rocks()
+    }
+}
+
 # overworld/lake_hylia
 
 extend region RR_LH_FISHING_ISLAND {

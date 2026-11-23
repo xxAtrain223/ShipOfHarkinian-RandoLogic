@@ -1591,7 +1591,7 @@ extend region RR_KAK_OPEN_GROTTO {
 
 extend region RR_KF_BOULDER_LOOP {
     locations {
-        RC_KF_KOKIRI_SWORD_CHEST: is_child() and has(RG_OPEN_CHEST)
+        RC_KF_KOKIRI_SWORD_CHEST: is_child() and can_open_large_chest()
     }
 }
 
