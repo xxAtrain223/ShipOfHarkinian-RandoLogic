@@ -21,6 +21,38 @@ extend region RR_HC_STORMS_GROTTO_BEHIND_WALLS {
     }
 }
 
+# overworld/death_mountain_crater
+
+extend region RR_DMC_ROCK_GROTTO {
+    locations {
+        RC_DMC_CIRCLE_ROCK_1: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_2: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_3: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_4: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_5: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_6: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_7: fire_timer() >= 8 and can_break_rocks()
+        RC_DMC_CIRCLE_ROCK_8: fire_timer() >= 8 and can_break_rocks()
+    }
+}
+
+extend region RR_DMC_CRACKED_WALL {
+    locations {
+        RC_DMC_GOSSIP_ROCK_1: is_child()
+        RC_DMC_GOSSIP_ROCK_2: is_child()
+    }
+}
+
+extend region RR_DMC_CENTRAL {
+    locations {
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_1: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_2: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_3: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_4: is_adult()
+        RC_DMC_ROCK_BY_FIRE_TEMPLE_5: is_adult()
+    }
+}
+
 # overworld/death_mountain_trail
 
 extend region RR_DEATH_MOUNTAIN_TRAIL {

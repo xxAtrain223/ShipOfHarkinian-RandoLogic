@@ -5,7 +5,7 @@ region RR_FIRE_TEMPLE_ENTRYWAY {
     exits {
         RR_FIRE_TEMPLE_FOYER:          is_vanilla()
         RR_FIRE_TEMPLE_MQ_FOYER_LOWER: is_mq()
-        RR_DMC_TEMPLE_EXIT:            always
+        RR_DMC_TEMPLE_ENTRY:           always
     }
 }
 

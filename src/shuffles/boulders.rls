@@ -18,6 +18,25 @@ extend region RR_GANONS_CASTLE_GROUNDS {
     }
 }
 
+# overworld/death_mountain_crater
+
+extend region RR_DMC_ROCK_GROTTO {
+    locations {
+        RC_DMC_BOULDER_1: fire_timer() >= 8 and blast_or_smash()
+        RC_DMC_BOULDER_2: fire_timer() >= 8 and blast_or_smash()
+        RC_DMC_BOULDER_3: fire_timer() >= 8 and blast_or_smash()
+    }
+}
+
+extend region RR_DMC_POTS {
+    locations {
+        RC_DMC_BRONZE_BOULDER_1:        can_use(RG_MEGATON_HAMMER)
+        RC_DMC_BRONZE_BOULDER_2:        can_use(RG_MEGATON_HAMMER)
+        RC_DMC_BRONZE_BOULDER_3:        can_use(RG_MEGATON_HAMMER)
+        RC_DMC_BRONZE_BOULDER_SHORTCUT: can_use(RG_MEGATON_HAMMER)
+    }
+}
+
 # overworld/death_mountain_trail
 
 extend region RR_DEATH_MOUNTAIN_TRAIL {

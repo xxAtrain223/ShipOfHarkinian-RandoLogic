@@ -31,6 +31,14 @@ extend region RR_HC_GARDEN {
     }
 }
 
+# overworld/death_mountain_crater
+
+extend region RR_DMC_CENTRAL {
+    locations {
+        RC_DMC_WONDER_BENEATH_BRIDGE_PLATFORM: is_adult() and (can_use(RG_LONGSHOT) or can_use(RG_HOVER_BOOTS) or can_megajump())
+    }
+}
+
 # overworld/desert_colossus
 
 extend region RR_DESERT_COLOSSUS {

@@ -6,6 +6,14 @@ extend region RR_HC_PAST_GATE {
     }
 }
 
+# overworld/death_mountain_crater
+
+extend region RR_DMC_POTS {
+    locations {
+        RC_DMC_BRIDGE_EXIT_ARROW_SIGN: can_read()
+    }
+}
+
 # overworld/death_mountain_trail
 
 extend region RR_DEATH_MOUNTAIN_TRAIL {

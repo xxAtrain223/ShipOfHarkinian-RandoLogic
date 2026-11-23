@@ -205,9 +205,9 @@ extend region RR_DMC_CRACKED_WALL {
 
 extend region RR_DMC_CENTRAL {
     locations {
-        RC_DMC_BEAN_SPROUT_FAIRY_1: is_child() and can_use(RG_MAGIC_BEAN) and has(RG_DEATH_MOUNTAIN_CRATER_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
-        RC_DMC_BEAN_SPROUT_FAIRY_2: is_child() and can_use(RG_MAGIC_BEAN) and has(RG_DEATH_MOUNTAIN_CRATER_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
-        RC_DMC_BEAN_SPROUT_FAIRY_3: is_child() and can_use(RG_MAGIC_BEAN) and has(RG_DEATH_MOUNTAIN_CRATER_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
+        RC_DMC_BEAN_SPROUT_FAIRY_1: dmc_bean_sprout_fairy()
+        RC_DMC_BEAN_SPROUT_FAIRY_2: dmc_bean_sprout_fairy()
+        RC_DMC_BEAN_SPROUT_FAIRY_3: dmc_bean_sprout_fairy()
     }
 }
 
