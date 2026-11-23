@@ -158,6 +158,21 @@ extend region RR_GORON_CITY {
     }
 }
 
+# overworld/lost_woods
+
+extend region RR_THE_LOST_WOODS {
+    locations {
+        RC_LW_BOULDER_BY_GORON_CITY: blast_or_smash()
+    }
+}
+
+extend region RR_LW_BEYOND_MIDO {
+    locations {
+        RC_LW_BOULDER_BY_SACRED_FOREST_MEADOW: blast_or_smash()
+        RC_LW_RUPEE_BOULDER:                   blast_or_smash()
+    }
+}
+
 # overworld/zoras_fountain
 
 extend region RR_ZORAS_FOUNTAIN {

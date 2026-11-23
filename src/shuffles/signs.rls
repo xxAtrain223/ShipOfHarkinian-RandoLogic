@@ -124,6 +124,14 @@ extend region RR_LH_FISHING_POND {
     }
 }
 
+# overworld/lost_woods
+
+extend region RR_DEKU_THEATER {
+    locations {
+        RC_LW_THEATER_RECTANGLE_SIGN: can_read()
+    }
+}
+
 # overworld/market
 
 extend region RR_MARKET_MASK_SHOP {

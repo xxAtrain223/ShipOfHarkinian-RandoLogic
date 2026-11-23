@@ -473,9 +473,9 @@ extend region RR_LAKE_HYLIA {
 
 extend region RR_THE_LOST_WOODS {
     locations {
-        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_1: is_child() and can_use(RG_MAGIC_BEAN) and has(RG_LOST_WOODS_BRIDGE_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
-        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_2: is_child() and can_use(RG_MAGIC_BEAN) and has(RG_LOST_WOODS_BRIDGE_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
-        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_3: is_child() and can_use(RG_MAGIC_BEAN) and has(RG_LOST_WOODS_BRIDGE_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
+        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_1: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_2: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_BRIDGE_FAIRY_3: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN)
         RC_LW_SHORTCUT_STORMS_FAIRY:           can_use(RG_SONG_OF_STORMS)
     }
 }
@@ -489,9 +489,10 @@ extend region RR_LW_UNDER_BRIDGE {
 
 extend region RR_LW_BEYOND_MIDO {
     locations {
-        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_1: is_child() and has(RG_MAGIC_BEAN) and has(RG_LOST_WOODS_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
-        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_2: is_child() and has(RG_MAGIC_BEAN) and has(RG_LOST_WOODS_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
-        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_3: is_child() and has(RG_MAGIC_BEAN) and has(RG_LOST_WOODS_BEAN_SOUL) and can_use(RG_SONG_OF_STORMS)
+        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_1: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_2: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN)
+        RC_LW_BEAN_SPROUT_NEAR_THEATER_FAIRY_3: lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN)
+        RC_LW_MEADOW_BUTTERFLY_FAIRY:           is_child() and can_use(RG_STICKS)
     }
 }
 
@@ -499,6 +500,7 @@ extend region RR_LW_NEAR_SHORTCUTS_GROTTO {
     locations {
         RC_LW_NEAR_SHORTCUTS_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
         RC_LW_NEAR_SHORTCUTS_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_LW_TUNNEL_GROTTO_BUTTERFLY_FAIRY:                can_use(RG_STICKS)
     }
 }
 

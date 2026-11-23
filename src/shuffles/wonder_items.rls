@@ -113,6 +113,16 @@ extend region RR_LON_LON_RANCH {
     }
 }
 
+# overworld/lost_woods
+
+extend region RR_THE_LOST_WOODS {
+    locations {
+        RC_LW_WONDER_BACK_SKULL_KIDS_GRASS_1: is_child()
+        RC_LW_WONDER_BACK_SKULL_KIDS_GRASS_2: is_child()
+        RC_LW_WONDER_FRONT_SKULL_KIDS_GRASS:  is_child()
+    }
+}
+
 # overworld/market
 
 extend region RR_THE_MARKET {

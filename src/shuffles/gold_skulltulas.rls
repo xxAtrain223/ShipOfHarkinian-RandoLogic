@@ -992,9 +992,11 @@ extend region RR_THE_LOST_WOODS {
 
 extend region RR_LW_BEYOND_MIDO {
     locations {
-        RC_LW_GS_ABOVE_THEATER:           is_adult() and ((can_plant_bean(RR_LW_BEYOND_MIDO, RG_LOST_WOODS_BEAN_SOUL) and can_get_drop(RE_GOLD_SKULLTULA))
-                                          or trick(RT_LW_GS_BEAN) and can_use(RG_HOOKSHOT) and (can_use(RG_LONGSHOT) or can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT)
-                                          or can_use(RG_BOMBCHU_5) or can_use(RG_DINS_FIRE))) and can_get_night_time_gs()
+        RC_LW_GS_ABOVE_THEATER:           is_adult() and
+                                          ((bean_planted(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN) and can_get_drop(RE_GOLD_SKULLTULA)) or
+                                           (trick(RT_LW_GS_BEAN) and can_use(RG_HOOKSHOT) and
+                                            (can_use(RG_LONGSHOT) or can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT) or
+                                             can_use(RG_BOMBCHU_5) or can_use(RG_DINS_FIRE)))) and can_get_night_time_gs()
         RC_LW_GS_BEAN_PATCH_NEAR_THEATER: can_spawn_soil_skull(RG_LOST_WOODS_BEAN_SOUL) and (can_get_drop(RE_GOLD_SKULLTULA) or (setting(RSK_SHUFFLE_SCRUBS) is RO_SCRUBS_OFF and can_reflect_nuts()))
     }
 }
