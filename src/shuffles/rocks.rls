@@ -103,6 +103,28 @@ extend region RR_DESERT_COLOSSUS {
     }
 }
 
+# overworld/gerudo_valley
+
+extend region RR_GERUDO_VALLEY {
+    locations {
+        RC_GV_ROCK_1:            can_break_rocks()
+        RC_GV_ROCK_2:            can_break_rocks()
+        RC_GV_ROCK_3:            can_break_rocks()
+        RC_GV_UNDERWATER_ROCK_1: gv_break_and_collect_underwater_rock()
+        RC_GV_UNDERWATER_ROCK_2: gv_break_and_collect_underwater_rock()
+        RC_GV_UNDERWATER_ROCK_3: gv_break_and_collect_underwater_rock()
+    }
+}
+
+extend region RR_GV_FORTRESS_SIDE {
+    locations {
+        RC_GV_ROCK_ACROSS_BRIDGE_1: is_adult() and can_break_rocks()
+        RC_GV_ROCK_ACROSS_BRIDGE_2: is_adult() and can_break_rocks()
+        RC_GV_ROCK_ACROSS_BRIDGE_3: is_adult() and can_break_rocks()
+        RC_GV_ROCK_ACROSS_BRIDGE_4: is_adult() and can_break_rocks()
+    }
+}
+
 # overworld/goron_city
 
 extend region RR_GORON_CITY {

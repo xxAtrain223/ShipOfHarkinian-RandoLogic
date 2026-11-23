@@ -51,6 +51,23 @@ extend region RR_DESERT_COLOSSUS {
     }
 }
 
+# overworld/gerudo_valley
+
+extend region RR_GV_UPPER_STREAM {
+    locations {
+        RC_GV_WONDER_LOWER_WATERFALL: is_adult() and (bean_planted(LOGIC_PLANT_GERUDO_VALLEY_BEAN) or
+                                      has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
+        RC_GV_WONDER_UPPER_WATERFALL: is_adult() and bean_planted(LOGIC_PLANT_GERUDO_VALLEY_BEAN)
+    }
+}
+
+extend region RR_GV_WATERFALL_ALCOVE {
+    locations {
+        RC_GV_WONDER_UPPER_WATERFALL: is_adult() and
+                                     (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
+    }
+}
+
 # overworld/gerudo_fortress
 
 extend region RR_GF_OUTSKIRTS {

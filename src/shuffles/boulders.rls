@@ -72,6 +72,35 @@ extend region RR_DESERT_COLOSSUS {
     }
 }
 
+# overworld/gerudo_valley
+
+extend region RR_GERUDO_VALLEY {
+    locations {
+        RC_GV_BOULDER_1:        is_adult() and blast_or_smash()
+        RC_GV_BOULDER_2:        is_adult() and blast_or_smash()
+        RC_GV_BRONZE_BOULDER_1: is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_GV_BRONZE_BOULDER_2: is_adult() and can_use(RG_MEGATON_HAMMER)
+    }
+}
+
+extend region RR_GV_GROTTO_LEDGE {
+    locations {
+        RC_GV_SILVER_BOULDER: can_use(RG_SILVER_GAUNTLETS)
+    }
+}
+
+extend region RR_GV_FORTRESS_SIDE {
+    locations {
+        RC_GV_BOULDER_ACROSS_BRIDGE:          is_adult() and blast_or_smash()
+        RC_GV_BRONZE_BOULDER_ACROSS_BRIDGE_1: is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_GV_BRONZE_BOULDER_ACROSS_BRIDGE_2: is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_GV_BRONZE_BOULDER_ACROSS_BRIDGE_3: is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_GV_BRONZE_BOULDER_ACROSS_BRIDGE_4: is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_GV_BRONZE_BOULDER_ACROSS_BRIDGE_5: is_adult() and can_use(RG_MEGATON_HAMMER)
+        RC_GV_BRONZE_BOULDER_ACROSS_BRIDGE_6: is_adult() and can_use(RG_MEGATON_HAMMER)
+    }
+}
+
 # overworld/goron_city
 
 extend region RR_GORON_CITY {

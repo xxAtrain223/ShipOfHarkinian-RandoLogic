@@ -373,6 +373,18 @@ define dmc_pad_to_far_platform():
 define dmc_bean_sprout_fairy():
 	is_child() and bean_planted(LOGIC_PLANT_DEATH_MOUNTAIN_CRATER_BEAN) and can_use(RG_SONG_OF_STORMS)
 
+define gv_bean_sprout_fairy():
+	is_child() and bean_planted(LOGIC_PLANT_GERUDO_VALLEY_BEAN) and can_use(RG_SONG_OF_STORMS)
+
+define gv_break_and_collect_underwater_rock():
+	(can_use(RG_BOMBCHU_5) or (can_use(RG_BOMB_BAG) and trick(RT_BOMB_DETONATION)) or (is_adult() and has(RG_POWER_BRACELET))) and
+	(is_adult() or has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG) or
+	(trick(RT_VOIDOUT_COLLECTION) and can_void() and has(RG_POWER_BRACELET)))
+
+define gv_collect_octorok_grotto_rupee(needsHovers: Bool):
+	has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG) or
+	(is_adult() and trick(RT_VOIDOUT_COLLECTION) and can_void() and (not needsHovers or can_use(RG_HOVER_BOOTS)))
+
 # `small_keys(scene, n ? a : b)` upstream; a rule can't be a ternary condition in the AP target,
 # so each branch is spelled out. `keys >= b` implies `keys >= a` whenever a < b, so this is equivalent.
 define spirit_explosive_key_logic():

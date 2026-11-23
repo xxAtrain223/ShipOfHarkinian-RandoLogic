@@ -35,6 +35,15 @@ extend region RR_DEATH_MOUNTAIN_SUMMIT {
     }
 }
 
+# overworld/gerudo_valley
+
+extend region RR_GERUDO_VALLEY {
+    locations {
+        RC_GV_BRIDGE_RECTANGLE_SIGN: can_read()
+        RC_GV_EAST_EXIT_ARROW_SIGN:  can_read()
+    }
+}
+
 # overworld/gerudo_fortress
 
 extend region RR_GF_OUTSKIRTS {

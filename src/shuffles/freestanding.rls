@@ -530,14 +530,14 @@ extend region RR_GV_CRATE_LEDGE {
 
 extend region RR_GV_OCTOROK_GROTTO {
     locations {
-        RC_GV_OCTOROK_GROTTO_FRONT_LEFT_BLUE_RUPEE:   has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_GV_OCTOROK_GROTTO_FRONT_RIGHT_BLUE_RUPEE:  has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_GV_OCTOROK_GROTTO_BACK_BLUE_RUPEE:         has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_GV_OCTOROK_GROTTO_FRONT_LEFT_GREEN_RUPEE:  has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_GV_OCTOROK_GROTTO_FRONT_RIGHT_GREEN_RUPEE: has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_GV_OCTOROK_GROTTO_BACK_LEFT_GREEN_RUPEE:   has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_GV_OCTOROK_GROTTO_BACK_RIGHT_GREEN_RUPEE:  has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_GV_OCTOROK_GROTTO_RED_RUPEE:               has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
+        RC_GV_OCTOROK_GROTTO_FRONT_LEFT_BLUE_RUPEE:   gv_collect_octorok_grotto_rupee(false)
+        RC_GV_OCTOROK_GROTTO_FRONT_RIGHT_BLUE_RUPEE:  gv_collect_octorok_grotto_rupee(false)
+        RC_GV_OCTOROK_GROTTO_BACK_BLUE_RUPEE:         gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_FRONT_LEFT_GREEN_RUPEE:  gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_FRONT_RIGHT_GREEN_RUPEE: gv_collect_octorok_grotto_rupee(false)
+        RC_GV_OCTOROK_GROTTO_BACK_LEFT_GREEN_RUPEE:   gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_BACK_RIGHT_GREEN_RUPEE:  gv_collect_octorok_grotto_rupee(true)
+        RC_GV_OCTOROK_GROTTO_RED_RUPEE:               gv_collect_octorok_grotto_rupee(true)
     }
 }
 
