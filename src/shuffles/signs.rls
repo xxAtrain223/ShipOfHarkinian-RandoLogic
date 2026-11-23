@@ -100,6 +100,23 @@ extend region RR_HAUNTED_WASTELAND {
     }
 }
 
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_GUARD_GATE_RECTANGLE_SIGN: is_child() and can_read()
+        RC_KAK_WELL_RECTANGLE_SIGN:       is_child() and can_read()
+        RC_KAK_SOUTHEAST_EXIT_ARROW_SIGN: can_read()
+        RC_KAK_FRONT_GATE_ARROW_SIGN:     can_read()
+    }
+}
+
+extend region RR_KAK_SHOOTING_GALLERY {
+    locations {
+        RC_KAK_SHOOTING_GALLERY_RECTANGLE_SIGN: is_adult() and can_read()
+    }
+}
+
 # overworld/kokiri_forest
 
 extend region RR_KOKIRI_FOREST {

@@ -104,6 +104,20 @@ extend region RR_GRAVEYARD_DAMPES_GRAVE {
     }
 }
 
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_WONDER_UNDER_CONSTRUCTION: is_child()
+    }
+}
+
+extend region RR_KAK_IMPAS_HOUSE {
+    locations {
+        RC_KAK_WONDER_ABOVE_COW: always
+    }
+}
+
 # overworld/kokiri_forest
 
 extend region RR_KOKIRI_FOREST {

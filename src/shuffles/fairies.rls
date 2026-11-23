@@ -410,10 +410,17 @@ extend region RR_HF_FAIRY_GROTTO {
 
 # overworld/kakariko
 
+extend region RR_KAK_WATCHTOWER {
+    locations {
+        RC_KAK_WATCHTOWER_BUTTERFLY_FAIRY: is_child() and at_day() and can_use(RG_STICKS)
+    }
+}
+
 extend region RR_KAK_OPEN_GROTTO {
     locations {
         RC_KAK_OPEN_GROTTO_GOSSIP_STONE_FAIRY:     call_gossip_fairy()
         RC_KAK_OPEN_GROTTO_GOSSIP_STONE_FAIRY_BIG: can_use(RG_SONG_OF_STORMS)
+        RC_KAK_OPEN_GROTTO_BUTTERFLY_FAIRY:        can_use(RG_STICKS)
     }
 }
 

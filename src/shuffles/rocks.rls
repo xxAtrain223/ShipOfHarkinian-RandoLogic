@@ -141,6 +141,15 @@ extend region RR_THE_GRAVEYARD {
     }
 }
 
+# overworld/kakariko
+
+extend region RR_KAKARIKO_VILLAGE {
+    locations {
+        RC_KAK_ROCK_1: can_break_rocks()
+        RC_KAK_ROCK_2: can_break_rocks()
+    }
+}
+
 # overworld/kokiri_forest
 
 extend region RR_KOKIRI_FOREST {

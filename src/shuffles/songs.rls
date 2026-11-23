@@ -62,7 +62,7 @@ extend region RR_KAKARIKO_VILLAGE {
 
 extend region RR_KAK_WINDMILL_LOWER {
     locations {
-        RC_SONG_FROM_WINDMILL:            is_adult() and has(RG_FAIRY_OCARINA)
+        RC_SONG_FROM_WINDMILL: is_adult() and can_use(RG_FAIRY_OCARINA)
     }
 }
 
