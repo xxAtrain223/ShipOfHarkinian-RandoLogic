@@ -113,6 +113,20 @@ extend region RR_LON_LON_RANCH {
     }
 }
 
+# overworld/market
+
+extend region RR_THE_MARKET {
+    locations {
+        RC_MKT_WONDER_DAY_1:   is_child() and at_day()
+        RC_MKT_WONDER_DAY_2:   is_child() and at_day()
+        RC_MKT_WONDER_DAY_3:   is_child() and at_day()
+        RC_MKT_WONDER_DAY_4:   is_child() and at_day()
+        RC_MKT_WONDER_DAY_5:   is_child() and at_day()
+        RC_MKT_WONDER_NIGHT_1: is_child() and at_night()
+        RC_MKT_WONDER_NIGHT_2: is_child() and at_night()
+    }
+}
+
 # overworld/sacred_forest_meadow
 
 extend region RR_SFM_ENTRYWAY {

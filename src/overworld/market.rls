@@ -13,13 +13,19 @@ region RR_THE_MARKET {
     name: "Market"
     scene: SCENE_MARKET_DAY
 
+    locations {
+        RC_MK_BEGGAR_BUGS:      is_child() and at_day() and can_use(RG_BOTTLE_WITH_BUGS)
+        RC_MK_BEGGAR_FISH:      is_child() and at_day() and can_use(RG_BOTTLE_WITH_FISH)
+        RC_MK_BEGGAR_BLUE_FIRE: is_child() and at_day() and can_use(RG_BOTTLE_WITH_BLUE_FIRE)
+    }
+
     exits {
         RR_MARKET_ENTRANCE:            always
         RR_TOT_ENTRANCE:               always
         RR_CASTLE_GROUNDS:             always
         RR_MARKET_BAZAAR:              is_child() and at_day() and can_open_overworld_door(RG_MARKET_BAZAAR_KEY)
         RR_MARKET_MASK_SHOP:           is_child() and at_day() and can_open_overworld_door(RG_MASK_SHOP_KEY)
-        RR_MARKET_SHOOTING_GALLERY:    is_child() and at_day()  and can_open_overworld_door(RG_MARKET_SHOOTING_GALLERY_KEY)
+        RR_MARKET_SHOOTING_GALLERY:    is_child() and at_day() and can_open_overworld_door(RG_MARKET_SHOOTING_GALLERY_KEY)
         RR_MARKET_BOMBCHU_BOWLING:     is_child() and can_open_overworld_door(RG_BOMBCHU_BOWLING_KEY)
         RR_MARKET_TREASURE_CHEST_GAME: is_child() and at_night() and can_open_overworld_door(RG_TREASURE_CHEST_GAME_BUILDING_KEY)
         RR_MARKET_POTION_SHOP:         is_child() and at_day() and can_open_overworld_door(RG_MARKET_POTION_SHOP_KEY)
@@ -123,17 +129,18 @@ region RR_MARKET_TREASURE_CHEST_GAME {
     scene: SCENE_TREASURE_BOX_SHOP
 
     locations {
-        RC_MARKET_TREASURE_CHEST_GAME_REWARD: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 6)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_1:  has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 1)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_1: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 1)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_2:  has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 2)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_2: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 2)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_3:  has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 3)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_3: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 3)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_4:  has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 4)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_4: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 4)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_5:  has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 5)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_5: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and has(RG_OPEN_CHEST) and ((can_use(RG_LENS_OF_TRUTH) and not setting(RSK_SHUFFLE_CHEST_MINIGAME)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_SINGLE_KEYS and small_keys(SCENE_TREASURE_BOX_SHOP, 5)) or (setting(RSK_SHUFFLE_CHEST_MINIGAME) is RO_CHEST_GAME_PACK and small_keys(SCENE_TREASURE_BOX_SHOP, 1)))
+        RC_MARKET_TREASURE_CHEST_GAME_SHOPKEEPER: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and setting(RSK_SHUFFLE_CHEST_MINIGAME)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_1:      can_open_treasure_chest_game_chest(1)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_1:     can_open_treasure_chest_game_chest(1)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_2:      can_open_treasure_chest_game_chest(2)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_2:     can_open_treasure_chest_game_chest(2)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_3:      can_open_treasure_chest_game_chest(3)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_3:     can_open_treasure_chest_game_chest(3)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_4:      can_open_treasure_chest_game_chest(4)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_4:     can_open_treasure_chest_game_chest(4)
+        RC_MARKET_TREASURE_CHEST_GAME_KEY_5:      can_open_treasure_chest_game_chest(5)
+        RC_MARKET_TREASURE_CHEST_GAME_ITEM_5:     can_open_treasure_chest_game_chest(5)
+        RC_MARKET_TREASURE_CHEST_GAME_REWARD:     can_open_treasure_chest_game_chest(6)
     }
 
     exits {

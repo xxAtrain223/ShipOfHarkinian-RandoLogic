@@ -124,6 +124,20 @@ extend region RR_LH_FISHING_POND {
     }
 }
 
+# overworld/market
+
+extend region RR_MARKET_MASK_SHOP {
+    locations {
+        RC_MK_MASK_SHOP_SIGN: can_read()
+    }
+}
+
+extend region RR_MARKET_SHOOTING_GALLERY {
+    locations {
+        RC_MK_SHOOTING_GALLERY_RECTANGLE_SIGN: is_child() and can_read()
+    }
+}
+
 # overworld/temple_of_time
 
 extend region RR_TEMPLE_OF_TIME {

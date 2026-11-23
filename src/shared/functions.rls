@@ -22,6 +22,11 @@ define has_boss_soul(item: Item):
 define can_open_overworld_door(key: Item):
 	not setting(RSK_LOCK_OVERWORLD_DOORS) or has(RG_SKELETON_KEY) or has(key)
 
+define can_open_treasure_chest_game_chest(requiredKeys: Int):
+	can_open_large_chest() and
+	((setting(RSK_SHUFFLE_CHEST_MINIGAME) and small_keys(SCENE_TREASURE_BOX_SHOP, requiredKeys)) or
+	(not setting(RSK_SHUFFLE_CHEST_MINIGAME) and has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and can_use(RG_LENS_OF_TRUTH)))
+
 define starts_with_unshuffled_zeldas_letter():
 	setting(RSK_STARTING_ZELDAS_LETTER) and not setting(RSK_SHUFFLE_ZELDAS_LETTER)
 
@@ -465,7 +470,7 @@ define wallet_capacity():
     has(RG_CHILD_WALLET) ? 99 : 0
 
 define can_use(item: Item):
-	has(item) and
+	has(item) and item_use_allowed(item) and
 	match item {
 		# Magic items
 		RG_MAGIC_SINGLE:  true # AmmoCanDrop or (has_bottle() and flag(LOGIC_BUY_MAGIC_POTION))
