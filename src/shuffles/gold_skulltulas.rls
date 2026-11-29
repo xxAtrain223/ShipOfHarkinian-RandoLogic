@@ -175,15 +175,13 @@ extend region RR_FIRE_TEMPLE_LOOP_5_TILE_ROOM {
 extend region RR_FIRE_TEMPLE_8_TILE_ROOM {
     locations {
         #it's also possible to use the like like trick to grab this as child, but there's no generic version of that yet
-        RC_FIRE_TEMPLE_GS_SONG_OF_TIME_ROOM: can_get_drop(RE_GOLD_SKULLTULA, is_adult() ? ED_CLOSE : ED_BOOMERANG) or
-                                             can_ground_jumpslash()
+        RC_FIRE_TEMPLE_GS_SONG_OF_TIME_ROOM: can_get_drop(RE_GOLD_SKULLTULA, is_adult() ? ED_CLOSE : ED_BOOMERANG) or can_ground_jumpslash()
     }
 }
 
 extend region RR_FIRE_TEMPLE_BOULDER_MAZE_LOWER {
     locations {
-        RC_FIRE_TEMPLE_GS_BOULDER_MAZE:          has_explosives() and (is_adult() or hookshot_or_boomerang() or 
-                                                 can_ground_jumpslash())
+        RC_FIRE_TEMPLE_GS_BOULDER_MAZE: has_explosives() and (is_adult() or hookshot_or_boomerang() or can_ground_jumpslash())
     }
 }
 
@@ -214,9 +212,9 @@ extend region RR_FIRE_TEMPLE_MQ_GS_GORON_CAGE {
 
 extend region RR_FIRE_TEMPLE_MQ_BURNING_BLOCK {
     locations {
-        #There's definitely ways to do this hammerless, but with one points on it's a trick
-        #you can just hook through the block while next to it to kill the skull and get the token
-        RC_FIRE_TEMPLE_MQ_GS_SKULL_ON_FIRE: can_use(RG_MEGATON_HAMMER) and can_use(RG_HOOKSHOT) and (has(RG_POWER_BRACELET) or trick(RT_VISIBLE_COLLISION))
+        RC_FIRE_TEMPLE_MQ_GS_SKULL_ON_FIRE: ((can_use(RG_MEGATON_HAMMER) and can_use(RG_HOOKSHOT)) or
+                                             (bunny_hood() and can_kill(RE_GOLD_SKULLTULA))) and
+                                            (has(RG_POWER_BRACELET) or trick(RT_VISIBLE_COLLISION))
     }
 }
 

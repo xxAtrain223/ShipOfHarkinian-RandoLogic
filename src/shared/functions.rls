@@ -114,8 +114,11 @@ define can_bomb_recoil_hover():
 	trick(RT_DAMAGE_BOOST_SIMPLE) and trick(RT_HOVER_BOOST_SIMPLE) and
 	can_use(RG_HOVER_BOOTS) and has_explosives() and take_damage(false)
 
+define can_hammer_or_bomb_recoil_hover():
+	can_hammer_recoil_hover(false) or can_bomb_recoil_hover()
+
 define can_sword_and_shield_recoil_hover():
-	can_hammer_recoil_hover(false) or can_bomb_recoil_hover() or
+	can_hammer_or_bomb_recoil_hover() or
 	(can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and can_jumpslash() and can_standing_shield())
 
 define water_3f_central_to_high_emblem():

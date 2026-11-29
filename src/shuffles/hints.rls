@@ -12,6 +12,14 @@ extend region RR_DODONGOS_CAVERN_MQ_GOSSIP_STONE {
     }
 }
 
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_BOSS_ENTRYWAY {
+    locations {
+        RC_FIRE_BOSS_KEY_HINT: always
+    }
+}
+
 # dungeons/forest_temple
 
 extend region RR_FOREST_TEMPLE_BOSS_ENTRYWAY {

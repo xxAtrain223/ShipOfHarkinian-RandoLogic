@@ -186,6 +186,13 @@ extend region RR_FIRE_TEMPLE_FIRE_WALL_CHASE {
     }
 }
 
+extend region RR_FIRE_TEMPLE_FIRE_WALL_SIDE_DOOR {
+    locations {
+        RC_FIRE_TEMPLE_FIRE_WALL_EAST_HEART: fire_timer() >= 8 and (can_use(RG_HOVER_BOOTS) or can_megajump())
+        RC_FIRE_TEMPLE_FIRE_WALL_WEST_HEART: fire_timer() >= 8 and (can_use(RG_HOVER_BOOTS) or can_megajump())
+    }
+}
+
 extend region RR_FIRE_TEMPLE_MQ_LAVA_GEYSER_GRATE {
     locations {
         RC_FIRE_TEMPLE_MQ_FIRE_PILLAR_LEFT_HEART:  always

@@ -92,7 +92,6 @@ extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_TARGET {
     }
 }
 
-#This region assumes tunic logic is handled on entry.
 extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_ROOM_UPPER {
     locations {
         RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_CRATE_3: can_break_crates()

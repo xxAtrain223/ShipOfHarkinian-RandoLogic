@@ -251,7 +251,6 @@ extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
 
 # dungeons/fire_temple
 
-#This region assumes tunic logic is handled on entry.
 extend region RR_FIRE_TEMPLE_NEAR_BOSS_UPPER {
     locations {
         RC_FIRE_TEMPLE_NEAR_BOSS_POT_1: can_break_pots()
@@ -309,8 +308,8 @@ extend region RR_FIRE_TEMPLE_MQ_LOOP_5_TILE_ROOM {
 
 extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_TARGET {
     locations {
-        RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_POT_1:   can_break_pots()
-        RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_POT_2:   can_break_pots()
+        RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_POT_1: can_break_pots()
+        RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_POT_2: can_break_pots()
     }
 }
 
@@ -319,7 +318,8 @@ extend region RR_FIRE_TEMPLE_MQ_BIG_LAVA_ROOM {
         #I'm currently assuming the oversight version of RT_FIRE_MQ_BK_CHEST for the fire timer logic
         RC_FIRE_TEMPLE_MQ_LAVA_ROOM_NORTH_POT: can_break_pots()
         RC_FIRE_TEMPLE_MQ_LAVA_ROOM_HIGH_POT:  can_break_pots()
-        RC_FIRE_TEMPLE_MQ_LAVA_ROOM_SOUTH_POT: fire_timer() >= 40 and (can_use(RG_HOOKSHOT) or trick(RT_FIRE_MQ_BLOCKED_CHEST)) and can_use(RG_BOOMERANG)
+        RC_FIRE_TEMPLE_MQ_LAVA_ROOM_SOUTH_POT: fire_timer() >= 40 and (can_use(RG_HOOKSHOT) or trick(RT_FIRE_MQ_BLOCKED_CHEST)) and
+                                               can_use(RG_BOOMERANG)
     }
 }
 
@@ -346,8 +346,8 @@ extend region RR_FIRE_TEMPLE_MQ_NARROW_PATH_ROOM {
 
 extend region RR_FIRE_TEMPLE_MQ_HIGH_TORCH_ROOM {
     locations {
-        RC_FIRE_TEMPLE_MQ_FLAME_WALL_POT_1:         can_break_pots() and fire_timer() >= 24
-        RC_FIRE_TEMPLE_MQ_FLAME_WALL_POT_2:         can_break_pots() and fire_timer() >= 24
+        RC_FIRE_TEMPLE_MQ_FLAME_WALL_POT_1: can_break_pots() and fire_timer() >= 24
+        RC_FIRE_TEMPLE_MQ_FLAME_WALL_POT_2: can_break_pots() and fire_timer() >= 24
     }
 }
 

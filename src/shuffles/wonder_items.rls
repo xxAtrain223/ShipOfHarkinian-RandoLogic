@@ -9,6 +9,68 @@ extend region RR_DEKU_TREE_MQ_BASEMENT_GRAVE_ROOM {
     }
 }
 
+# dungeons/fire_temple
+
+extend region RR_FIRE_TEMPLE_MQ_TORCH_FIREWALL_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_BOSS_KEY_ROOM_HOOKSHOT: can_use(RG_HOOKSHOT)
+        RC_FIRE_TEMPLE_MQ_WONDER_BOSS_KEY_ROOM_BOW:      hookshot_or_boomerang() and can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_SHORTCUT_ROOM_LOWER {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_SHORTCUT_ROOM_1: can_use(RG_MEGATON_HAMMER)
+        RC_FIRE_TEMPLE_MQ_WONDER_SHORTCUT_ROOM_2: can_use(RG_MEGATON_HAMMER)
+        RC_FIRE_TEMPLE_MQ_WONDER_SHORTCUT_ROOM_3: can_use(RG_MEGATON_HAMMER)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOWER_LIZALFOS_MAZE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_LIZALFOS_MAZE: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_TORCH_SLUG_CLIMB {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_EAST_TOWER_LARGE_FACE_1: can_use(RG_HOOKSHOT)
+        RC_FIRE_TEMPLE_MQ_WONDER_EAST_TOWER_LARGE_FACE_2: can_use(RG_HOOKSHOT)
+        RC_FIRE_TEMPLE_MQ_WONDER_EAST_TOWER_SMALL_FACE_1: can_use(RG_HOOKSHOT)
+        RC_FIRE_TEMPLE_MQ_WONDER_EAST_TOWER_SMALL_FACE_2: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_HIGH_TORCH_ROOM {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_TORCH_ROOM: can_use(RG_HOOKSHOT) and fire_timer() >= 16
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MIDDLE {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_FIRE_MAZE: can_use(RG_LONGSHOT) and can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_PAST_WALL {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_FIRE_MAZE: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_LOCKED_CLIMB_4F {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_AFTER_FLARE_DANCER: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_FIRE_TEMPLE_MQ_BASE_OF_COLLAPSING_STAIRS {
+    locations {
+        RC_FIRE_TEMPLE_MQ_WONDER_STAIRCASE: flag(LOGIC_FIRE_HIT_STAIRS) and can_use(RG_HOOKSHOT)
+    }
+}
+
 # dungeons/jabujabus_belly
 
 extend region RR_JABU_JABUS_BELLY_MQ_BEGINNING {
