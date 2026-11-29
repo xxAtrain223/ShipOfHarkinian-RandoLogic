@@ -101,7 +101,8 @@ extend region RR_DODONGOS_CAVERN_SE_ROOM {
 
 extend region RR_DODONGOS_CAVERN_STAIRS_LOWER {
     locations {
-        RC_DODONGOS_CAVERN_GS_VINES_ABOVE_STAIRS: trick(RT_DC_VINES_GS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT)
+        RC_DODONGOS_CAVERN_GS_ALCOVE_ABOVE_STAIRS: trick(RT_DC_ALCOVE_GS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT)
+        RC_DODONGOS_CAVERN_GS_VINES_ABOVE_STAIRS:  trick(RT_DC_VINES_GS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT)
     }
 }
 
@@ -145,13 +146,9 @@ extend region RR_DODONGOS_CAVERN_MQ_MAD_SCRUB_ROOM {
 
 extend region RR_DODONGOS_CAVERN_MQ_BEHIND_MOUTH {
     locations {
-        # This can be gotten with only str0 as adult by using 1 pot to kill the skull from the top of a nearby grave,
-        # then another to hit the switch to turn of the fire then running up the ledge to grab it. This assumes RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE access
-        # Alternatively, the grave can be pulled and roll jumped off of.
-        # This may be trickworthy, but it can only come up with doorsanity or decoupled boss door rando, making it too niche to be it's own trick
         RC_DODONGOS_CAVERN_MQ_GS_BACK_AREA: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
                                             (is_adult() and has(RG_POWER_BRACELET) and
-                                             (can_pass(RE_ARMOS) or can_use(RG_HOVER_BOOTS) or (trick(RT_UNINTUITIVE_JUMPS))))
+                                             (can_pass(RE_ARMOS) or can_use(RG_HOVER_BOOTS) or (trick(RT_UNINTUITIVE_JUMPS)) or bunny_hood()))
     }
 }
 

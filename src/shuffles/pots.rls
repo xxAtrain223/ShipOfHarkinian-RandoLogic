@@ -73,8 +73,6 @@ extend region RR_DODONGOS_CAVERN_SE_CORRIDOR {
         RC_DODONGOS_CAVERN_SIDE_ROOM_POT_2: can_break_pots()
         RC_DODONGOS_CAVERN_SIDE_ROOM_POT_3: can_break_pots()
         RC_DODONGOS_CAVERN_SIDE_ROOM_POT_4: can_break_pots()
-        RC_DODONGOS_CAVERN_SIDE_ROOM_POT_5: can_break_pots()
-        RC_DODONGOS_CAVERN_SIDE_ROOM_POT_6: can_break_pots()
     }
 }
 
@@ -227,8 +225,27 @@ extend region RR_DODONGOS_CAVERN_MQ_BACK_POE_ROOM {
 
 extend region RR_DODONGOS_CAVERN_MQ_BACK_SWITCH_GRAVE {
     locations {
-        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_NW_POT: can_break_pots()
-        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_NE_POT: can_break_pots()
+        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_NW_POT: can_break_pots() or has(RG_GORONS_BRACELET)
+        RC_DODONGOS_CAVERN_MQ_ARMOS_ROOM_NE_POT: can_break_pots() or has(RG_GORONS_BRACELET)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_NEAR_LOWER_LIZALFOS {
+    locations {
+        RC_DODONGOS_CAVERN_NEAR_LOWER_LIZALFOS_POT_1: can_break_pots()
+        RC_DODONGOS_CAVERN_NEAR_LOWER_LIZALFOS_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_ENTRANCE_SIDE_BRIDGE {
+    locations {
+        RC_DODONGOS_CAVERN_BLADE_POT_1: can_use(RG_BOOMERANG)
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_BLADE_POT_2: can_use(RG_BOOMERANG)
     }
 }
 

@@ -150,7 +150,7 @@ extend region RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_LOWER {
 
 extend region RR_DODONGOS_CAVERN_MQ_UPPER_LIZALFOS {
     locations {
-        RC_DODONGOS_CAVERN_MQ_LIZALFOS_ROOM_HEART: blast_or_smash()
+        RC_DODONGOS_CAVERN_MQ_LIZALFOS_ROOM_HEART: blast_or_smash() or bunny_hood() or trick(RT_UNINTUITIVE_JUMPS)
     }
 }
 

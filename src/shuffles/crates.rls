@@ -17,8 +17,8 @@ extend region RR_DEKU_TREE_MQ_SLINGSHOT_ROOM {
 
 extend region RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER {
     locations {
-        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_1: can_break_crates()
-        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_2: can_break_crates()
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_1: can_break_crates() or has(RG_GORONS_BRACELET)
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_2: can_break_crates() or has(RG_GORONS_BRACELET)
     }
 }
 
@@ -59,6 +59,13 @@ extend region RR_DODONGOS_CAVERN_MQ_POES_ROOM {
         RC_DODONGOS_CAVERN_MQ_POE_ROOM_CRATE_6: has(RG_GORONS_BRACELET) or can_break_crates()
         RC_DODONGOS_CAVERN_MQ_POE_ROOM_CRATE_7: has(RG_GORONS_BRACELET) or can_break_crates()
         RC_DODONGOS_CAVERN_MQ_POE_ROOM_CRATE_8: has(RG_GORONS_BRACELET) or can_break_crates()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_TWO_FIRES_FLOWER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_TWO_FLAMES_CRATE_1: has(RG_GORONS_BRACELET)
+        RC_DODONGOS_CAVERN_MQ_TWO_FLAMES_CRATE_2: has(RG_GORONS_BRACELET)
     }
 }
 

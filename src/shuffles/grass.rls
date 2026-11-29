@@ -247,8 +247,7 @@ extend region RR_DEKU_TREE_MQ_OUTSIDE_BOSS_ROOM {
 
 extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
     locations {
-        RC_DODONGOS_CAVERN_FIRST_BRIDGE_GRASS: can_cut_shrubs()
-        RC_DODONGOS_CAVERN_BLADE_GRASS:        can_cut_shrubs()
+        RC_DODONGOS_CAVERN_BLADE_GRASS: can_cut_shrubs()
     }
 }
 
@@ -286,7 +285,13 @@ extend region RR_DODONGOS_CAVERN_MQ_BACK_POE_ROOM {
     }
 }
 
-extend region RR_DODONGOS_CAVERN_MQ_BACK_SWITCH_GRAVE {
+extend region RR_DODONGOS_CAVERN_ENTRANCE_SIDE_BRIDGE {
+    locations {
+        RC_DODONGOS_CAVERN_FIRST_BRIDGE_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_BACK_BEHIND_FIRE {
     locations {
         RC_DODONGOS_CAVERN_MQ_ARMOS_GRASS: can_cut_shrubs()
     }

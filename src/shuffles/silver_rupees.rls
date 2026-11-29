@@ -1,0 +1,21 @@
+# dungeons/dodongos_cavern
+
+extend region RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_BEAMOS_SILVER:   always
+        RC_DODONGOS_CAVERN_MQ_1F_CRATE_SILVER: can_break_crates() or has(RG_GORONS_BRACELET) or (trick(RT_VISIBLE_COLLISION) and is_child())
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_STAIRS_UPPER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_LOWER_2F_CRATE_SILVER: can_break_crates() or (trick(RT_VISIBLE_COLLISION) and (is_child() or can_use(RG_HOOKSHOT)))
+        RC_DODONGOS_CAVERN_MQ_UPPER_2F_CRATE_SILVER: can_break_crates() or (trick(RT_VISIBLE_COLLISION) and is_child())
+    }
+}
+
+extend region RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_BIG_SKULLTULAS {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_VINES_SILVER: has(RG_CLIMB)
+    }
+}

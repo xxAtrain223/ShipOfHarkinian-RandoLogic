@@ -145,13 +145,13 @@ extend region RR_DEKU_TREE_MQ_BASEMENT_WATER_ROOM_BACK {
 
 extend region RR_DODONGOS_CAVERN_LOBBY {
     locations {
-        RC_DODONGOS_CAVERN_MAP_CHEST: (can_break_mud_walls() or has(RG_GORONS_BRACELET)) and has(RG_OPEN_CHEST)
+        RC_DODONGOS_CAVERN_MAP_CHEST: (can_break_mud_walls() or has(RG_GORONS_BRACELET)) and can_open_large_chest()
     }
 }
 
 extend region RR_DODONGOS_CAVERN_COMPASS_ROOM {
     locations {
-        RC_DODONGOS_CAVERN_COMPASS_CHEST: has(RG_OPEN_CHEST)
+        RC_DODONGOS_CAVERN_COMPASS_CHEST: can_open_large_chest()
     }
 }
 
@@ -163,7 +163,7 @@ extend region RR_DODONGOS_CAVERN_BOMB_ROOM_LOWER {
 
 extend region RR_DODONGOS_CAVERN_BOMB_ROOM_UPPER {
     locations {
-        RC_DODONGOS_CAVERN_BOMB_BAG_CHEST: has(RG_OPEN_CHEST)
+        RC_DODONGOS_CAVERN_BOMB_BAG_CHEST: can_open_large_chest()
     }
 }
 
@@ -181,19 +181,19 @@ extend region RR_DODONGOS_CAVERN_BOSS_ROOM {
 
 extend region RR_DODONGOS_CAVERN_MQ_LOBBY {
     locations {
-        RC_DODONGOS_CAVERN_MQ_MAP_CHEST: (can_break_mud_walls() or has(RG_GORONS_BRACELET)) and has(RG_OPEN_CHEST)
+        RC_DODONGOS_CAVERN_MQ_MAP_CHEST: (can_break_mud_walls() or has(RG_GORONS_BRACELET)) and can_open_large_chest()
     }
 }
 
 extend region RR_DODONGOS_CAVERN_MQ_OUTSIDE_POES_ROOM {
     locations {
-        RC_DODONGOS_CAVERN_MQ_BOMB_BAG_CHEST: has(RG_OPEN_CHEST)
+        RC_DODONGOS_CAVERN_MQ_BOMB_BAG_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_DODONGOS_CAVERN_MQ_DODONGO_ROOM {
     locations {
-        RC_DODONGOS_CAVERN_MQ_COMPASS_CHEST: (can_kill(RE_DODONGO) or (has(RG_GORONS_BRACELET) and can_climb_ladder())) and has(RG_OPEN_CHEST)
+        RC_DODONGOS_CAVERN_MQ_COMPASS_CHEST: (can_kill(RE_DODONGO) or (has(RG_GORONS_BRACELET) and can_climb_ladder())) and can_open_large_chest()
     }
 }
 
