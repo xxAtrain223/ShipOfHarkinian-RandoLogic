@@ -382,30 +382,31 @@ extend region RR_JABU_JABUS_BELLY_HOLES_BASEMENT {
 
 extend region RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_NORTH {
     locations {
-        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                                  ((can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) or flag(LOGIC_JABU_RUTO_IN_1F)) and
+                                                   (can_megajump() or (is_adult() and can_use(RG_HOVER_BOOTS))))
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_SOUTH {
     locations {
-        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                                  ((can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) or flag(LOGIC_JABU_RUTO_IN_1F)) and
+                                                   (can_megajump() or (is_adult() and can_use(RG_HOVER_BOOTS))))
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_WATER_SWITCH_ROOM_LEDGE {
     locations {
-        # this is for climbing back and forth to use pots (or ruto) to kill skull...
-        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: has(RG_POWER_BRACELET) and (has(RG_BRONZE_SCALE) or (is_adult() and can_use(RG_HOVER_BOOTS))) or
-                                                  # or killing the skull before climbing to grab the token
-                                                  can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)
+        RC_JABU_JABUS_BELLY_GS_WATER_SWITCH_ROOM: has(RG_POWER_BRACELET) and (has(RG_BRONZE_SCALE) or (is_adult() and can_use(RG_HOVER_BOOTS))) or can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_BIGOCTO_LEDGE {
     locations {
-        # Only adult can get the token without assistance
         RC_JABU_JABUS_BELLY_GS_LOBBY_BASEMENT_UPPER: is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH)
-        # You can get the LOWER skull token from here as adult with hovers backwalk and a backflip, but it's trickworthy and not relevant unless you can beat tentacles without rang
+        RC_JABU_JABUS_BELLY_GS_LOBBY_BASEMENT_LOWER: is_adult() and can_megajump(true) and
+                                                     can_kill(RE_GOLD_SKULLTULA, trick(RT_BOMB_DETONATION) ? ED_BOMB_THROW : ED_BOOMERANG)
     }
 }
 
@@ -415,39 +416,49 @@ extend region RR_JABU_JABUS_BELLY_NEAR_BOSS_ROOM {
     }
 }
 
-extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM {
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH {
     locations {
-        RC_JABU_JABUS_BELLY_MQ_GS_BOOMERANG_CHEST_ROOM: (can_use(RG_SONG_OF_TIME) and can_get_drop(RE_GOLD_SKULLTULA)) or (trick(RT_JABU_MQ_SOT_GS) and can_use(RG_BOOMERANG))
+        RC_JABU_JABUS_BELLY_MQ_GS_BOOMERANG_CHEST_ROOM: (can_use(RG_SONG_OF_TIME) and can_get_drop(RE_GOLD_SKULLTULA)) or
+                                                        (trick(RT_JABU_MQ_SOT_GS) and can_use(RG_BOOMERANG))
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_GS_BOOMERANG_CHEST_ROOM: (can_use(RG_SONG_OF_TIME) and can_get_drop(RE_GOLD_SKULLTULA)) or
+                                                        (trick(RT_JABU_MQ_SOT_GS) and can_use(RG_BOOMERANG))
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_MQ_FORK_NORTH_WEST {
     locations {
-        RC_JABU_JABUS_BELLY_MQ_GS_TAILPASARAN_ROOM: has_explosives() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+        RC_JABU_JABUS_BELLY_MQ_GS_TAILPASARAN_ROOM: any_age(blast_or_smash()) and
+                                                    (can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or can_use(RG_SONG_OF_TIME) or
+                                                     (is_adult() and can_megajump()))
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_MQ_INVISIBLE_KEESE_ROOM {
     locations {
-        RC_JABU_JABUS_BELLY_MQ_GS_INVISIBLE_ENEMIES_ROOM: # firstly, we can just use FAs to clear the web and then longshot the skull
-                                                          can_use(RG_FIRE_ARROWS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT) or
-                                                          # Otherwise, we have to cross the gap and kill the skull.
+        # Fire Arrows burn the web for a Longshot pickup; otherwise cross the gap.
+        # Killing the enemies raises the platform across ages, but adult cannot swim across from it.
+        RC_JABU_JABUS_BELLY_MQ_GS_INVISIBLE_ENEMIES_ROOM: can_use(RG_FIRE_ARROWS) and can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT) or
                                                           ((can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or (is_adult() and can_ground_jumpslash())) and
-                                                          # We can cheese the gap with hovers
-                                                           ((can_use(RG_HOVER_BOOTS) or
-                                                          # Otherwise we have to kill the enemies to raise the platform. This persists so we can do it as the other age.
+                                                           ((can_use(RG_HOVER_BOOTS) or can_megajump() or
                                                              any_age((trick(RT_LENS_JABU_MQ) or can_use(RG_LENS_OF_TRUTH)) and
                                                                      can_kill(RE_STINGER, ED_BOOMERANG, false, 2, false, true) and
-                                                                     # we can hit the keese farthest from the water with irons and hookshot, but we won't be able to see it while doing so
-                                                                     (can_kill(RE_KEESE, ED_LONGSHOT, false) or (trick(RT_LENS_JABU_MQ) and can_use(RG_HOOKSHOT) and can_use(RG_IRON_BOOTS)))))
-                                                          # If we kill the enemies, we then need to cross the water using the platform. Note that adult cannot do so while swimming because MQ jank.
-                                                            and ((is_child() and has(RG_BRONZE_SCALE)) or (is_adult() and can_use(RG_IRON_BOOTS)))))
+                                                                     (can_kill(RE_KEESE, ED_LONGSHOT, false) or
+                                                                      (trick(RT_LENS_JABU_MQ) and can_use(RG_HOOKSHOT) and can_use(RG_IRON_BOOTS))))) and
+                                                            ((is_child() and has(RG_BRONZE_SCALE)) or (is_adult() and can_use(RG_IRON_BOOTS)) or
+                                                             (bunny_hood() and can_jumpslash()))))
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
     locations {
-        RC_JABU_JABUS_BELLY_MQ_GS_NEAR_BOSS: (has(RG_CLIMB) and (can_use(RG_BOOMERANG) or (trick(RT_JABU_NEAR_BOSS_RANGED) and can_use(RG_HOOKSHOT)))) or (trick(RT_JABU_NEAR_BOSS_RANGED) and can_use(RG_LONGSHOT))
+        RC_JABU_JABUS_BELLY_MQ_GS_NEAR_BOSS: (has(RG_CLIMB) and (can_use(RG_BOOMERANG) or
+                                                                 (trick(RT_JABU_NEAR_BOSS_RANGED) and can_use(RG_HOOKSHOT)))) or
+                                             (trick(RT_JABU_NEAR_BOSS_RANGED) and can_use(RG_LONGSHOT))
     }
 }
 

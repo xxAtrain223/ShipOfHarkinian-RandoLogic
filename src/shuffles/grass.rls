@@ -321,9 +321,15 @@ extend region RR_JABU_JABUS_BELLY_MQ_HOLES_BASEMENT {
     }
 }
 
-extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM {
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH {
     locations {
         RC_JABU_JABUS_BELLY_MQ_BASEMENT_BOOMERANG_GRASS: can_cut_shrubs()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BASEMENT_BOOMERANG_GRASS: can_use(RG_BOOMERANG)
     }
 }
 

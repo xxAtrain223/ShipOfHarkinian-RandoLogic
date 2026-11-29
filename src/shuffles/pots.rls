@@ -676,24 +676,23 @@ extend region RR_ICE_CAVERN_MQ_COMPASS_ROOM {
 
 # dungeons/jabujabus_belly
 
-extend region RR_JABU_JABUS_BELLY_BOSS_ROOM {
+extend region RR_JABU_JABUS_BELLY_B1_JIGGLY {
     locations {
-        RC_JABU_JABUS_BELLY_BARINADE_POT_1: can_break_pots()
-        RC_JABU_JABUS_BELLY_BARINADE_POT_2: can_break_pots()
-        RC_JABU_JABUS_BELLY_BARINADE_POT_3: can_break_pots()
-        RC_JABU_JABUS_BELLY_BARINADE_POT_4: can_break_pots()
-        RC_JABU_JABUS_BELLY_BARINADE_POT_5: can_break_pots()
-        RC_JABU_JABUS_BELLY_BARINADE_POT_6: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_1: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_2: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_3: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_4: can_use(RG_BOOMERANG)
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_5: can_use(RG_BOOMERANG)
     }
 }
 
-extend region RR_JABU_JABUS_BELLY_B1_JIGGLY {
+extend region RR_JABU_JABUS_BELLY_B1_JIGGLY_POTS {
     locations {
-        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_1: can_use(RG_BOOMERANG) or (can_break_pots() and trick(RT_JABU_B1_CUBE_HOVER) and can_use(RG_HOVER_BOOTS))
-        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_2: can_use(RG_BOOMERANG) or (can_break_pots() and trick(RT_JABU_B1_CUBE_HOVER) and can_use(RG_HOVER_BOOTS))
-        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_3: can_use(RG_BOOMERANG) or (can_break_pots() and trick(RT_JABU_B1_CUBE_HOVER) and can_use(RG_HOVER_BOOTS))
-        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_4: can_use(RG_BOOMERANG) or (can_break_pots() and trick(RT_JABU_B1_CUBE_HOVER) and can_use(RG_HOVER_BOOTS))
-        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_5: can_use(RG_BOOMERANG) or (can_break_pots() and trick(RT_JABU_B1_CUBE_HOVER) and can_use(RG_HOVER_BOOTS))
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_2: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_3: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_4: can_break_pots()
+        RC_JABU_JABUS_BELLY_TWO_OCTOROK_POT_5: can_break_pots()
     }
 }
 
@@ -727,7 +726,7 @@ extend region RR_JABU_JABUS_BELLY_MQ_UNDERWATER_ALCOVE {
     }
 }
 
-extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM {
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_ALCOVE {
     locations {
         RC_JABU_JABUS_BELLY_MQ_TIME_BLOCK_POT_1: can_break_pots()
         RC_JABU_JABUS_BELLY_MQ_TIME_BLOCK_POT_2: can_break_pots()
@@ -744,6 +743,17 @@ extend region RR_JABU_JABUS_BELLY_MQ_FORK_NORTH_EAST {
 extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
     locations {
         RC_JABU_JABUS_BELLY_MQ_BEFORE_BOSS_POT_1: can_break_pots()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_BOSS_ROOM {
+    locations {
+        RC_JABU_JABUS_BELLY_BARINADE_POT_1: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_2: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_3: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_4: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_5: can_break_pots()
+        RC_JABU_JABUS_BELLY_BARINADE_POT_6: can_break_pots()
     }
 }
 

@@ -883,27 +883,27 @@ extend region RR_ICE_CAVERN_MQ_STALFOS_ROOM {
 
 extend region RR_JABU_JABUS_BELLY_FORK_WEST {
     locations {
-        RC_JABU_JABUS_BELLY_MAP_CHEST: flag(LOGIC_JABU_WEST_TENTACLE) and has(RG_OPEN_CHEST)
+        RC_JABU_JABUS_BELLY_MAP_CHEST: flag(LOGIC_JABU_WEST_TENTACLE) and can_open_large_chest()
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_FORK_NORTH_WEST {
     locations {
-        # ruto could theoretically clear this room, but it's hard because of the timer and she doesn't appear with you when you respawn after failing, which would force a savewarp
-        RC_JABU_JABUS_BELLY_COMPASS_CHEST: can_kill(RE_SHABOM, ED_CLOSE, false, 9) and has(RG_OPEN_CHEST)
+        # Ruto could clear the room, but she doesn't respawn with Link if the timer runs out.
+        RC_JABU_JABUS_BELLY_COMPASS_CHEST: can_kill(RE_SHABOM, ED_CLOSE, false, 9) and can_open_large_chest()
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_FORK_EAST {
     locations {
-        # We can kill the Stingers with ruto
-        RC_JABU_JABUS_BELLY_BOOMERANG_CHEST: (flag(LOGIC_JABU_RUTO_IN_1F) or can_kill(RE_STINGER, ED_CLOSE, true, 4)) and has(RG_OPEN_CHEST)
+        # Ruto can kill the Stingers.
+        RC_JABU_JABUS_BELLY_BOOMERANG_CHEST: (flag(LOGIC_JABU_RUTO_IN_1F) or can_kill(RE_STINGER, ED_CLOSE, true, 4)) and can_open_large_chest()
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_MQ_BEGINNING {
     locations {
-        RC_JABU_JABUS_BELLY_MQ_MAP_CHEST:             blast_or_smash() and has(RG_OPEN_CHEST)
+        RC_JABU_JABUS_BELLY_MQ_MAP_CHEST:             blast_or_smash() and can_open_large_chest()
         RC_JABU_JABUS_BELLY_MQ_FIRST_ROOM_SIDE_CHEST: can_use(RG_FAIRY_SLINGSHOT) and has(RG_OPEN_CHEST)
     }
 }
@@ -916,7 +916,9 @@ extend region RR_JABU_JABUS_BELLY_MQ_LIFT_ROOM {
 
 extend region RR_JABU_JABUS_BELLY_MQ_UNDERWATER_ALCOVE {
     locations {
-        RC_JABU_JABUS_BELLY_MQ_COMPASS_CHEST: (can_hit_switch(ED_HOOKSHOT, true) or (trick(RT_JABU_MQ_RANG_JUMP) and can_use(RG_BOOMERANG) and has(RG_BRONZE_SCALE))) and has(RG_OPEN_CHEST)
+        RC_JABU_JABUS_BELLY_MQ_COMPASS_CHEST: (can_hit_switch(ED_HOOKSHOT, true) or
+                                               (trick(RT_JABU_MQ_RANG_JUMP) and can_use(RG_BOOMERANG) and has(RG_BRONZE_SCALE))) and
+                                              can_open_large_chest()
     }
 }
 
@@ -927,16 +929,26 @@ extend region RR_JABU_JABUS_BELLY_MQ_HOLES_BASEMENT {
     }
 }
 
-extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM {
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH {
     locations {
         RC_JABU_JABUS_BELLY_MQ_BOOMERANG_ROOM_SMALL_CHEST: has(RG_OPEN_CHEST)
-        RC_JABU_JABUS_BELLY_MQ_BOOMERANG_CHEST:            (is_adult() or has(RG_CLIMB)) and can_kill(RE_LIZALFOS) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_ALCOVE {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BOOMERANG_CHEST: flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) and can_open_large_chest()
+    }
+}
+
+extend region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH {
+    locations {
+        RC_JABU_JABUS_BELLY_MQ_BOOMERANG_CHEST: (is_adult() or has(RG_CLIMB)) and can_kill(RE_LIZALFOS) and can_open_large_chest()
     }
 }
 
 extend region RR_JABU_JABUS_BELLY_MQ_FORK_NORTH_EAST {
     locations {
-        # Implies CanKillEnemy(RE_LIKE_LIKE)
         RC_JABU_JABUS_BELLY_MQ_FALLING_LIKE_LIKE_ROOM_CHEST: can_use(RG_FAIRY_SLINGSHOT) and has(RG_OPEN_CHEST)
     }
 }
