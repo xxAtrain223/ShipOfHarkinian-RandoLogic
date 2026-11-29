@@ -138,6 +138,117 @@ extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
     }
 }
 
+# dungeons/water_temple
+
+extend region RR_WATER_TEMPLE_MQ_BOSS_DOOR_RAMP {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_BEFORE_BOSS_1: can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_BEFORE_BOSS_2: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_SIDE_TOWER_2F {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_LONGSHOT_ROOM: can_use(RG_HOOKSHOT) and (water_level(WL_MID) or can_use(RG_IRON_BOOTS))
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_3_STALFOS_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_STALFOS_ROOM: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_TOWER_TARGET_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_LIZALFOS_ROOM: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_PILLAR_B1_FINAL {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_UNDER_PILLAR_ROOM: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_HIDDEN_SWITCH_2F {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_GS_STORAGE_ROOM: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_LIZALFOS_LOOP_A {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_LIZALFOS_HALLWAY: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_WATERFALL {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_RIGHT_1: can_use(RG_LONGSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_RIGHT_2: can_use(RG_LONGSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_RIGHT_3: can_use(RG_LONGSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_LEFT_1:  can_use(RG_LONGSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_LEFT_2:  can_use(RG_LONGSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_LEFT_3:  can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_WATERFALL_TOP {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_RIGHT_1: can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_RIGHT_2: can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_RIGHT_3: can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_LEFT_1:  can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_LEFT_2:  can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_HOOKSHOT_STAIRCASE_LEFT_3:  can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_GATED_PIT {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_AFTER_DARK_LINK: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_DRAGON_ROOM_BOTTOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_DRAGON_ROOM_LEFT_EYE:  can_use(RG_HOOKSHOT)
+        RC_WATER_TEMPLE_MQ_WONDER_DRAGON_ROOM_RIGHT_EYE: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_DRAGON_ROOM_ALCOVE {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_DRAGON_ROOM_PORTRAIT: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_TRIANGLE_TORCH_CAGE {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_TRIPLE_TORCHES: can_use(RG_HOOKSHOT) or can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_FREESTANDING_ROOM {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_FREESTANDING_ROOM: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_3_JETS_ROOM_SWITCH_SIDE {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_WATER_SPROUTS_1: always
+        RC_WATER_TEMPLE_MQ_WONDER_WATER_SPROUTS_2: can_hit_switch()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_3_JETS_ROOM_NO_SWITCH_SIDE {
+    locations {
+        RC_WATER_TEMPLE_MQ_WONDER_WATER_SPROUTS_2: is_adult() or bunny_hood()
+    }
+}
+
 # overworld/castle_grounds
 
 define can_collect_castle_moat_torch():

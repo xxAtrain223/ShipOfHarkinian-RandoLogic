@@ -367,7 +367,7 @@ extend region RR_WATER_TEMPLE_MQ_DRAGON_ROOM_ALCOVE {
         RC_WATER_TEMPLE_MQ_DRAGON_ROOM_TORCHES_SMALL_CRATE_1: can_break_small_crates()
         RC_WATER_TEMPLE_MQ_DRAGON_ROOM_TORCHES_SMALL_CRATE_2: can_break_small_crates()
         RC_WATER_TEMPLE_MQ_DRAGON_ROOM_TORCHES_SMALL_CRATE_3: can_break_small_crates()
-    } 
+    }
 }
 
 extend region RR_WATER_TEMPLE_MQ_DRAGON_ROOM_DOOR {
@@ -395,9 +395,9 @@ extend region RR_WATER_TEMPLE_MQ_BOSS_KEY_ROOM_PIT {
 extend region RR_WATER_TEMPLE_MQ_TRIANGLE_TORCH_ROOM {
     locations {
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_1: (can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()) or
-                                                                        (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
+                                                                (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_2: (can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()) or
-                                                                        (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
+                                                                (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_3: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_4: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_5: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
@@ -426,12 +426,39 @@ extend region RR_WATER_TEMPLE_MQ_CRATE_VORTEX_ROOM {
     locations {
         RC_WATER_TEMPLE_MQ_WHIRLPOOL_FRONT_CRATE_1:     can_break_crates()
         RC_WATER_TEMPLE_MQ_WHIRLPOOL_FRONT_CRATE_2:     can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_1: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_2: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_3: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_4: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_5: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_6: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_1: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE) or
+                                                         can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and is_adult() and bunny_hood()))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_2: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
+                                                          (is_adult() or can_use(RG_HOOKSHOT))) or has(RG_BRONZE_SCALE))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_3: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
+                                                          (is_adult() or can_use(RG_HOOKSHOT))) or has(RG_BRONZE_SCALE))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_4: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
+                                                          (is_adult() or can_use(RG_HOOKSHOT))) or has(RG_BRONZE_SCALE))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_5: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE) or
+                                                         can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and is_adult() and bunny_hood()))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_6: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE))
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_CRATE_VORTEX_BED_S {
+    locations {
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_1: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_5: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_6: always
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_CRATE_VORTEX_BED_N {
+    locations {
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_2: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_3: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_4: always
     }
 }
 
@@ -447,8 +474,8 @@ extend region RR_WATER_TEMPLE_MQ_FREESTANDING_ROOM {
 
 extend region RR_WATER_TEMPLE_MQ_DODONGO_ROOM {
     locations {
-        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_UPPER_CRATE: can_break_crates()
-        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_HALL_CRATE: can_break_crates()
+        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_UPPER_CRATE:   can_break_crates()
+        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_HALL_CRATE:    can_break_crates()
         RC_WATER_TEMPLE_MQ_DODONGO_ROOM_LOWER_CRATE_1: can_break_crates()
         RC_WATER_TEMPLE_MQ_DODONGO_ROOM_LOWER_CRATE_2: can_break_crates()
         RC_WATER_TEMPLE_MQ_DODONGO_ROOM_LOWER_CRATE_3: can_break_crates()

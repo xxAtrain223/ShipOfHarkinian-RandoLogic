@@ -1098,9 +1098,7 @@ extend region RR_WATER_TEMPLE_BLOCK_ROOM_TARGET {
 
 extend region RR_WATER_TEMPLE_BLOCK_ROOM {
     locations {
-        #we can always get the pots by shooting them from afar and diving for the item...
         RC_WATER_TEMPLE_BASEMENT_BLOCK_PUZZLE_POT_1: (can_break_pots(ED_LONGSHOT, true, true) and has(RG_BRONZE_SCALE)) or
-        #or we can use irons and hookshot the pot, hookshoting to the target door if needed to cross the gap
                                                      (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 8)
         RC_WATER_TEMPLE_BASEMENT_BLOCK_PUZZLE_POT_2: (can_break_pots(ED_LONGSHOT, true, true) and has(RG_BRONZE_SCALE)) or
                                                      (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 8)
@@ -1152,6 +1150,13 @@ extend region RR_WATER_TEMPLE_LIKE_LIKE_SPIKES {
     }
 }
 
+extend region RR_WATER_TEMPLE_RIVER_PLATFORM {
+    locations {
+        RC_WATER_TEMPLE_RIVER_POT_1: can_use(RG_BOOMERANG)
+        RC_WATER_TEMPLE_RIVER_POT_2: can_use(RG_BOOMERANG)
+    }
+}
+
 extend region RR_WATER_TEMPLE_RIVER_POTS {
     locations {
         RC_WATER_TEMPLE_RIVER_POT_1: can_break_pots()
@@ -1168,8 +1173,10 @@ extend region RR_WATER_TEMPLE_RISING_TARGET_LEDGE {
 
 extend region RR_WATER_TEMPLE_MQ_SIDE_TOWER_1F {
     locations {
-        RC_WATER_TEMPLE_MQ_LOWER_TORCHES_POT_1: (water_level(WL_LOW) and can_break_pots()) or (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
-        RC_WATER_TEMPLE_MQ_LOWER_TORCHES_POT_2: (water_level(WL_LOW) and can_break_pots()) or (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
+        RC_WATER_TEMPLE_MQ_LOWER_TORCHES_POT_1: (water_level(WL_LOW) and can_break_pots()) or
+                                                (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
+        RC_WATER_TEMPLE_MQ_LOWER_TORCHES_POT_2: (water_level(WL_LOW) and can_break_pots()) or
+                                                (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
     }
 }
 
@@ -1238,6 +1245,13 @@ extend region RR_WATER_TEMPLE_MQ_RIVER_POTS {
     locations {
         RC_WATER_TEMPLE_MQ_RIVER_POT_1: can_break_pots()
         RC_WATER_TEMPLE_MQ_RIVER_POT_2: can_break_pots()
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_RIVER_END {
+    locations {
+        RC_WATER_TEMPLE_MQ_RIVER_POT_1: can_use(RG_BOOMERANG)
+        RC_WATER_TEMPLE_MQ_RIVER_POT_2: can_use(RG_BOOMERANG)
     }
 }
 

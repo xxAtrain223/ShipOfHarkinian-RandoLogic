@@ -48,6 +48,20 @@ extend region RR_GANONS_CASTLE_MQ_MAIN {
     }
 }
 
+# dungeons/water_temple
+
+extend region RR_WATER_TEMPLE_TRAPPED_SLOPE {
+    locations {
+        RC_WATER_BOSS_KEY_HINT: always
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_BOSS_DOOR {
+    locations {
+        RC_WATER_BOSS_KEY_HINT: always
+    }
+}
+
 # overworld/castle_grounds
 
 extend region RR_HC_ABOVE_VINE {

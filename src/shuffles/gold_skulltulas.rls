@@ -654,17 +654,20 @@ extend region RR_WATER_TEMPLE_BOULDERS_SOUTH {
 extend region RR_WATER_TEMPLE_CANAL_ALCOVE {
     locations {
         RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
-        #child can also do a hovers backwalk backflip to reach the token after killing the skull
-                                                (((is_adult() and can_use(RG_HOVER_BOOTS)) or can_middair_ground_jump()) and
-        #killing with bombchu from here is hard due to the terrain, but adult can do it much easier from the river so it's only relevant for child
-                                                can_kill(RE_GOLD_SKULLTULA, has(RG_BRONZE_SCALE) and is_adult() ? ED_SHORT_JUMPSLASH : ED_BOOMERANG))
+                                                (((is_adult() and can_use(RG_HOVER_BOOTS)) or bunny_hovers() or
+                                                  can_middair_ground_jump() or can_megajump() or can_sword_and_shield_recoil_hover()) and
+                                                 (has(RG_BRONZE_SCALE) or (trick(RT_VOIDOUT_COLLECTION) and can_void())) and
+                                                 ((has(RG_BRONZE_SCALE) and
+                                                   (is_adult() or can_use(RG_HOVER_BOOTS) or bunny_hood())) ?
+                                                  can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) :
+                                                  can_kill(RE_GOLD_SKULLTULA, is_adult() ? ED_BOMB_THROW : ED_BOOMERANG)))
     }
 }
 
 extend region RR_WATER_TEMPLE_BOULDER_CANAL {
     locations {
-        RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: (is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)) or (can_use(RG_IRON_BOOTS) and 
-                can_use(RG_HOOKSHOT))
+        RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: (is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)) or
+                                                (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT))
     }
 }
 
@@ -676,8 +679,8 @@ extend region RR_WATER_TEMPLE_BEHIND_CANAL {
 
 extend region RR_WATER_TEMPLE_GS_CAGE {
     locations {
-        RC_WATER_TEMPLE_GS_BEHIND_GATE: (is_adult() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))) or 
-                can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or can_ground_jumpslash()
+        RC_WATER_TEMPLE_GS_BEHIND_GATE: (is_adult() and (has(RG_POWER_BRACELET) or can_kill(RE_GOLD_SKULLTULA))) or
+                                        can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or can_ground_jumpslash()
     }
 }
 
@@ -696,20 +699,21 @@ extend region RR_WATER_TEMPLE_PILLAR_H {
 extend region RR_WATER_TEMPLE_WATERFALL {
     locations {
         RC_WATER_TEMPLE_GS_FALLING_PLATFORM_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_LONGSHOT) or
-                (trick(RT_WATER_RANG_FALLING_PLATFORM_GS) and can_use(RG_BOOMERANG)) or
-                (trick(RT_WATER_HOOKSHOT_FALLING_PLATFORM_GS) and is_adult() and can_use(RG_HOOKSHOT))
+                                                  (trick(RT_WATER_RANG_FALLING_PLATFORM_GS) and can_use(RG_BOOMERANG)) or
+                                                  (trick(RT_WATER_HOOKSHOT_FALLING_PLATFORM_GS) and is_adult() and can_use(RG_HOOKSHOT))
     }
 }
 
 extend region RR_WATER_TEMPLE_RIVER {
     locations {
-        RC_WATER_TEMPLE_GS_RIVER: (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 16)
+        RC_WATER_TEMPLE_GS_RIVER: (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and water_timer() >= 8)
     }
 }
 
-extend region RR_WATER_TEMPLE_RIVER_POTS {
+extend region RR_WATER_TEMPLE_RIVER_PLATFORM {
     locations {
-        RC_WATER_TEMPLE_GS_RIVER: trick(RT_WATER_RIVER_GS) and can_use(RG_LONGSHOT)
+        RC_WATER_TEMPLE_GS_RIVER: trick(RT_WATER_RIVER_GS) and is_adult() and can_kill(RE_GOLD_SKULLTULA, ED_FAR) and
+                                  can_use(RG_LONGSHOT)
     }
 }
 
@@ -730,7 +734,8 @@ extend region RR_WATER_TEMPLE_MQ_LIZALFOS_CAGE {
 
 extend region RR_WATER_TEMPLE_MQ_RIVER_SKULL {
     locations {
-        RC_WATER_TEMPLE_MQ_GS_RIVER: can_use(RG_LONGSHOT) or (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT))
+        RC_WATER_TEMPLE_MQ_GS_RIVER: can_use(RG_LONGSHOT) or (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT)) or
+                                     (is_adult() and can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG))
     }
 }
 
