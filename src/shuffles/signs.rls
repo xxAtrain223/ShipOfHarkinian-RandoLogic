@@ -11,6 +11,32 @@ extend region RR_DODONGOS_CAVERN_MQ_MOUTH_SIDE_BRIDGE {
     }
 }
 
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_BEGINNING {
+    locations {
+        RC_SHADOW_TEMPLE_TRUTHSPINNER_RECTANGLE_SIGN: can_read()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_STONE_UMBRELLA {
+    locations {
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_RECTANGLE_SIGN: can_read()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_LOWER_PIT_RECTANGLE_SIGN: can_read()
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA {
+    locations {
+        RC_SHADOW_TEMPLE_FALLING_SPIKES_RECTANGLE_SIGN: can_read()
+    }
+}
+
 # overworld/castle_grounds
 
 extend region RR_HC_PAST_GATE {

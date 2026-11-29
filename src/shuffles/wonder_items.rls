@@ -138,6 +138,20 @@ extend region RR_JABU_JABUS_BELLY_MQ_NEAR_BOSS_ROOM {
     }
 }
 
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_THREE_SKULL_JARS {
+    locations {
+        RC_SHADOW_TEMPLE_WONDER_THREE_POTS: can_use(RG_FAIRY_BOW)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_THREE_SKULL_JARS {
+    locations {
+        RC_SHADOW_TEMPLE_MQ_WONDER_THREE_POTS: can_use(RG_FAIRY_BOW)
+    }
+}
+
 # dungeons/water_temple
 
 extend region RR_WATER_TEMPLE_MQ_BOSS_DOOR_RAMP {

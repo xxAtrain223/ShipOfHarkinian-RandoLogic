@@ -19,3 +19,170 @@ extend region RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_BIG_SKULLTULAS {
         RC_DODONGOS_CAVERN_MQ_VINES_SILVER: has(RG_CLIMB)
     }
 }
+
+# dungeons/shadow_temple
+
+extend region RR_SHADOW_TEMPLE_SPINNING_BLADES {
+    locations {
+        RC_SHADOW_N_UNDER_BLADE_SILVER:    always
+        RC_SHADOW_TALL_BLOCK_BLADE_SILVER: (is_adult() and (can_use(RG_HOVER_BOOTS) or can_ground_jump() or bunny_hood())) or
+                                           can_use(RG_HOOKSHOT) or (can_megajump() and effective_health() > 12)
+        RC_SHADOW_N_NOOK_BLADE_SILVER:     always
+        RC_SHADOW_W_NOOK_BLADE_SILVER:     always
+        RC_SHADOW_S_UNDER_BLADE_SILVER:    always
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_LOWER_HUGE_PIT {
+    locations {
+        RC_SHADOW_N_PIT_SILVER:      always
+        RC_SHADOW_S_PIT_SILVER:      always
+        RC_SHADOW_BEAMOS_PIT_SILVER: always
+        RC_SHADOW_E_PIT_SILVER:      always
+        RC_SHADOW_W_PIT_SILVER:      always
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_FLOOR_SPIKES_S_DOOR {
+    locations {
+        RC_SHADOW_W_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)
+        RC_SHADOW_E_TARGET_SPIKES_SILVER: can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_FLOOR_SPIKES_ROOM {
+    locations {
+        RC_SHADOW_E_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)
+        RC_SHADOW_FLOOR_SPIKES_SILVER:    always
+        RC_SHADOW_W_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_FLOOR_SPIKES_W_DOOR {
+    locations {
+        RC_SHADOW_W_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_SPIKES_CORNER_PLATFORM {
+    locations {
+        RC_SHADOW_PLATFORM_SPIKES_SILVER: always
+        RC_SHADOW_AIRBORNE_SPIKES_SILVER: trick(RT_LENS_SHADOW) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
+                                          can_use(RG_GORON_TUNIC) or take_damage()
+        RC_SHADOW_W_TARGET_SPIKES_SILVER: (bunny_hovers() and can_jumpslash()) or can_use(RG_HOOKSHOT) or
+                                          can_sword_and_shield_recoil_hover() or
+                                          (can_megajump(true) or (can_jumpslash() and can_megajump()))
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_SPIKES_DOOR_PLATFORM {
+    locations {
+        RC_SHADOW_AIRBORNE_SPIKES_SILVER: always
+        RC_SHADOW_E_TARGET_SPIKES_SILVER: (bunny_hovers() and can_jumpslash()) or can_use(RG_LONGSHOT) or
+                                          can_hammer_or_bomb_recoil_hover() or
+                                          (can_megajump(true) or (can_jumpslash() and can_megajump()))
+        RC_SHADOW_W_TARGET_SPIKES_SILVER: can_use(RG_LONGSHOT) or
+                                          ((can_megajump() or can_bomb_recoil_hover()) and can_jumpslash()) or
+                                          can_hammer_recoil_hover(false)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_B2_SPINNING_BLADE_ROOM {
+    locations {
+        RC_SHADOW_MQ_W_NOOK_SILVER:           can_pass(RE_BIG_SKULLTULA)
+        RC_SHADOW_MQ_TALL_BLOCK_BLADE_SILVER: can_use(RG_HOOKSHOT) or (can_megajump() and effective_health() > 12) or
+                                              (is_adult() and (can_use(RG_HOVER_BOOTS) or can_ground_jump() or bunny_hood()))
+        RC_SHADOW_MQ_NE_UNDER_BLADE_SILVER:   always
+        RC_SHADOW_MQ_S_UNDER_BLADE_SILVER:    always
+        RC_SHADOW_MQ_N_NOOK_BLADE_SILVER:     can_pass(RE_BIG_SKULLTULA)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_ROOM {
+    locations {
+        RC_SHADOW_MQ_W_INVISIBLE_BLADE_SILVER:              trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_SW_INVISIBLE_BLADE_SILVER:             trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_NW_INVISIBLE_BLADE_SILVER:             trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_S_INVISIBLE_BLADE_SILVER:              trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_INNER_NE_INVISIBLE_BLADE_SILVER:       trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_SE_INVISIBLE_BLADE_SILVER:             trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_OUTSIDE_CIRCLE_INVISIBLE_BLADE_SILVER: trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_OUTER_NE_INVISIBLE_BLADE_SILVER:       trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_E_INVISIBLE_BLADE_SILVER:              trick(RT_LENS_SHADOW_MQ_INVISIBLE_BLADES) or is_child() or can_use(RG_NAYRUS_LOVE) or can_use(RG_LENS_OF_TRUTH)
+        RC_SHADOW_MQ_SOT_BLOCK_INVISIBLE_BLADE_SILVER:      can_use(RG_SONG_OF_TIME) or (trick(RT_SHADOW_MQ_INVISIBLE_BLADES) and effective_health() > 8)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT {
+    locations {
+        RC_SHADOW_MQ_W_PIT_SILVER:       always
+        RC_SHADOW_MQ_HIGH_PIT_SILVER:    has(RG_LONGSHOT)
+        RC_SHADOW_MQ_HIGHEST_PIT_SILVER: has(RG_LONGSHOT)
+        RC_SHADOW_MQ_N_PIT_SILVER:       always
+        RC_SHADOW_MQ_E_PIT_SILVER:       always
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_S_DOOR {
+    locations {
+        RC_SHADOW_MQ_W_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_E_TARGET_SPIKES_SILVER: can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM {
+    locations {
+        RC_SHADOW_MQ_N_TARGET_SPIKES_SILVER:       (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_LONGSHOT)
+        RC_SHADOW_MQ_CENTRAL_SPIKES_SILVER:        always
+        RC_SHADOW_MQ_CENTRAL_TARGET_SPIKES_SILVER: can_use(is_adult() ? RG_HOOKSHOT : RG_LONGSHOT)
+        RC_SHADOW_MQ_S_TARGET_SPIKES_SILVER:       can_use(is_adult() ? RG_HOOKSHOT : RG_LONGSHOT)
+        RC_SHADOW_MQ_INSIDE_SPIKES_SILVER:         can_use(RG_HOVER_BOOTS) or can_use(RG_GORON_TUNIC) or take_damage()
+        RC_SHADOW_MQ_E_TARGET_SPIKES_SILVER:       can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_W_DOOR {
+    locations {
+        RC_SHADOW_MQ_W_TARGET_SPIKES_SILVER:       can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_N_TARGET_SPIKES_SILVER:       (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_LONGSHOT)
+        RC_SHADOW_MQ_CENTRAL_TARGET_SPIKES_SILVER: can_use(RG_LONGSHOT)
+        RC_SHADOW_MQ_S_TARGET_SPIKES_SILVER:       can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM {
+    locations {
+        # can also get W target silver and get to door platform with hovers backwalk>backflip
+        RC_SHADOW_MQ_PLATFORM_SPIKES_SILVER:   always
+        RC_SHADOW_MQ_W_AIRBORNE_SPIKES_SILVER: always
+        RC_SHADOW_MQ_W_TARGET_SPIKES_SILVER:   (bunny_hovers() and can_jumpslash()) or can_use(RG_HOOKSHOT) or
+                                               can_sword_and_shield_recoil_hover() or
+                                               (can_megajump(true) or (can_jumpslash() and can_megajump()))
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS {
+    locations {
+        RC_SHADOW_MQ_W_TARGET_SPIKES_SILVER:       can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_W_AIRBORNE_SPIKES_SILVER:     (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_E_AIRBORNE_SPIKES_SILVER:     (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_CENTRAL_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_S_TARGET_SPIKES_SILVER:       can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_N_TARGET_SPIKES_SILVER:       (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM {
+    locations {
+        # can also get W_TARGET and E_TARGET with hovers backwalk backflip
+        RC_SHADOW_MQ_W_TARGET_SPIKES_SILVER:       can_use(RG_LONGSHOT) or
+                                                   ((can_megajump() or can_bomb_recoil_hover()) and can_jumpslash()) or
+                                                   can_hammer_recoil_hover(false)
+        RC_SHADOW_MQ_E_TARGET_SPIKES_SILVER:       (bunny_hovers() and can_jumpslash()) or can_use(RG_LONGSHOT) or
+                                                   can_hammer_or_bomb_recoil_hover() or
+                                                   (can_megajump(true) or (can_jumpslash() and can_megajump()))
+        RC_SHADOW_MQ_W_AIRBORNE_SPIKES_SILVER:     always
+        RC_SHADOW_MQ_CENTRAL_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)
+        RC_SHADOW_MQ_E_AIRBORNE_SPIKES_SILVER:     can_use(RG_HOVER_BOOTS) or can_jumpslash() or bunny_hood()
+    }
+}
