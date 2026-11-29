@@ -428,7 +428,7 @@ extend region RR_FOREST_TEMPLE_NE_COURTYARD_ISLAND {
 
 extend region RR_FOREST_TEMPLE_MAP_ROOM {
     locations {
-        RC_FOREST_TEMPLE_MAP_CHEST: can_kill(RE_BLUE_BUBBLE) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_MAP_CHEST: can_kill(RE_BLUE_BUBBLE) and can_open_large_chest()
     }
 }
 
@@ -441,7 +441,7 @@ extend region RR_FOREST_TEMPLE_SEWER {
 extend region RR_FOREST_TEMPLE_DRAINED_SEWER {
     locations {
         RC_FOREST_TEMPLE_WELL_CHEST: has(RG_OPEN_CHEST)
-    }   
+    }
 }
 
 extend region RR_FOREST_TEMPLE_FLOORMASTER_ROOM {
@@ -458,8 +458,8 @@ extend region RR_FOREST_TEMPLE_MIDDLE_BLOCK_PUSH_ROOM {
 
 extend region RR_FOREST_TEMPLE_NW_HALLWAY_STRAIGHTENED {
     locations {
-        RC_FOREST_TEMPLE_BOSS_KEY_CHEST: has(RG_OPEN_CHEST)
-    }   
+        RC_FOREST_TEMPLE_BOSS_KEY_CHEST: can_open_large_chest()
+    }
 }
 
 extend region RR_FOREST_TEMPLE_RED_POE_ROOM {
@@ -470,13 +470,14 @@ extend region RR_FOREST_TEMPLE_RED_POE_ROOM {
 
 extend region RR_FOREST_TEMPLE_UPPER_STALFOS {
     locations {
-        RC_FOREST_TEMPLE_BOW_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and can_kill(RE_STALFOS, ED_CLOSE, true, 3) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_BOW_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and
+                                    can_kill(RE_STALFOS, ED_CLOSE, true, 3) and can_open_large_chest()
     }
 }
 
 extend region RR_FOREST_TEMPLE_BLUE_POE_ROOM {
     locations {
-        RC_FOREST_TEMPLE_BLUE_POE_CHEST: flag(LOGIC_FOREST_BETH) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_BLUE_POE_CHEST: flag(LOGIC_FOREST_BETH) and can_open_large_chest()
     }
 }
 
@@ -494,8 +495,9 @@ extend region RR_FOREST_TEMPLE_BASEMENT {
 
 extend region RR_FOREST_TEMPLE_MQ_TREES {
     locations {
-        RC_FOREST_TEMPLE_MQ_FIRST_ROOM_CHEST: (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and (can_pass(RE_BIG_SKULLTULA, ED_SHORT_JUMPSLASH, false) or 
-                                              can_use(RG_HOVER_BOOTS)) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_MQ_FIRST_ROOM_CHEST: (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and
+                                              (can_pass(RE_BIG_SKULLTULA, ED_SHORT_JUMPSLASH, false) or can_use(RG_HOVER_BOOTS) or
+                                               bunny_hood()) and has(RG_OPEN_CHEST)
     }
 }
 
@@ -507,7 +509,7 @@ extend region RR_FOREST_TEMPLE_MQ_WOLFOS_ROOM {
 
 extend region RR_FOREST_TEMPLE_MQ_STRAIGHT_HALLWAY {
     locations {
-        RC_FOREST_TEMPLE_MQ_BOSS_KEY_CHEST: small_keys(SCENE_FOREST_TEMPLE, 3) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_MQ_BOSS_KEY_CHEST: small_keys(SCENE_FOREST_TEMPLE, 3) and can_open_large_chest()
     }
 }
 
@@ -519,11 +521,12 @@ extend region RR_FOREST_TEMPLE_MQ_REDEAD_ROOM {
 
 extend region RR_FOREST_TEMPLE_MQ_NE_COURTYARD {
     locations {
-        RC_FOREST_TEMPLE_MQ_WELL_CHEST: (flag(LOGIC_FOREST_DRAINED_WELL) and has(RG_OPEN_CHEST)) or (can_open_underwater_chest() and water_timer() >= 8)
+        RC_FOREST_TEMPLE_MQ_WELL_CHEST: (flag(LOGIC_FOREST_DRAINED_WELL) and has(RG_OPEN_CHEST)) or
+                                        (can_open_underwater_chest() and water_timer() >= 8)
     }
 }
 
-extend region RR_FOREST_TEMPLE_MQ_COURTYARD_TOP_LEDGES {
+extend region RR_FOREST_TEMPLE_MQ_COURTYARD_TOP_CHEST {
     locations {
         RC_FOREST_TEMPLE_MQ_RAISED_ISLAND_COURTYARD_UPPER_CHEST: has(RG_OPEN_CHEST)
     }
@@ -537,20 +540,20 @@ extend region RR_FOREST_TEMPLE_MQ_NE_COURTYARD_ISLAND {
 
 extend region RR_FOREST_TEMPLE_MQ_JOELLE_ROOM {
     locations {
-        RC_FOREST_TEMPLE_MQ_MAP_CHEST: flag(LOGIC_FOREST_JOELLE) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_MQ_MAP_CHEST: flag(LOGIC_FOREST_JOELLE) and can_open_large_chest()
     }
 }
 
-
 extend region RR_FOREST_TEMPLE_MQ_3_STALFOS_ROOM {
     locations {
-        RC_FOREST_TEMPLE_MQ_BOW_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and can_kill(RE_STALFOS, ED_CLOSE, true, 3) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_MQ_BOW_CHEST: flag(LOGIC_FOREST_CLEAR_BETWEEN_JOELLE_AND_BETH) and
+                                       can_kill(RE_STALFOS, ED_CLOSE, true, 3) and can_open_large_chest()
     }
 }
 
 extend region RR_FOREST_TEMPLE_MQ_BETH_ROOM {
     locations {
-        RC_FOREST_TEMPLE_MQ_COMPASS_CHEST: flag(LOGIC_FOREST_BETH) and has(RG_OPEN_CHEST)
+        RC_FOREST_TEMPLE_MQ_COMPASS_CHEST: flag(LOGIC_FOREST_BETH) and can_open_large_chest()
     }
 }
 

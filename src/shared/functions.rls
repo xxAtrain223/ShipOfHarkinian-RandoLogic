@@ -69,6 +69,20 @@ define can_midair_damage_boost(hasBombflower: Bool = false):
 define can_open_underwater_chest():
 	trick(RT_OPEN_UNDERWATER_CHEST) and can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and has(RG_OPEN_CHEST)
 
+define forest_mq_ne_to_nw_via_well():
+	(((has(RG_CLIMB) and (flag(LOGIC_FOREST_DRAINED_WELL) or has(RG_BRONZE_SCALE))) or
+	  (is_adult() and can_use(RG_HOOKSHOT)) or can_use(RG_LONGSHOT)) and
+	 (flag(LOGIC_FOREST_DRAINED_WELL) or (can_use(RG_IRON_BOOTS) and water_timer() >= 16))) or
+	(has(RG_GOLDEN_SCALE) and has(RG_CLIMB) and water_timer() >= 16)
+
+define forest_mq_nw_to_ne_via_well():
+	has(RG_CLIMB) and
+	(flag(LOGIC_FOREST_DRAINED_WELL) or
+	 (water_timer() >= 16 and
+	  (has(RG_GOLDEN_SCALE) or
+	   (has(RG_BRONZE_SCALE) and
+	    (can_use(RG_IRON_BOOTS) or can_use(RG_LONGSHOT) or (trick(RT_FOREST_WELL_SWIM) and can_use(RG_HOOKSHOT)))))))
+
 # TODO CanDoGlitch is always false. Leaving this as never for now
 define can_equip_swap(itemName: Item):
 	never

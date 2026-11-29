@@ -12,6 +12,14 @@ extend region RR_DODONGOS_CAVERN_MQ_GOSSIP_STONE {
     }
 }
 
+# dungeons/forest_temple
+
+extend region RR_FOREST_TEMPLE_BOSS_ENTRYWAY {
+    locations {
+        RC_FOREST_BOSS_KEY_HINT: always
+    }
+}
+
 # dungeons/ganons_castle
 
 extend region RR_GANONS_TOWER_GANONDORF_LAIR {
