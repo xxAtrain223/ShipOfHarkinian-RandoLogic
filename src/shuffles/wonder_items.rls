@@ -1,3 +1,14 @@
+# dungeons/deku_tree
+
+extend region RR_DEKU_TREE_MQ_BASEMENT_GRAVE_ROOM {
+    locations {
+        RC_DEKU_TREE_MQ_WONDER_BASEMENT_GRAVE_1: can_jumpslash_except_hammer()
+        RC_DEKU_TREE_MQ_WONDER_BASEMENT_GRAVE_2: can_jumpslash_except_hammer()
+        RC_DEKU_TREE_MQ_WONDER_BASEMENT_GRAVE_3: can_jumpslash_except_hammer()
+        RC_DEKU_TREE_MQ_WONDER_BASEMENT_GRAVE_4: can_jumpslash_except_hammer()
+    }
+}
+
 # overworld/castle_grounds
 
 define can_collect_castle_moat_torch():

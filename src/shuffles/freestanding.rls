@@ -59,11 +59,20 @@ extend region RR_DEKU_TREE_LOBBY_3F {
     }
 }
 
+extend region RR_DEKU_TREE_BASEMENT_UPPER {
+    locations {
+        RC_DEKU_TREE_BEFORE_BOSS_MIDDLE_HEART: trick(RT_VOIDOUT_COLLECTION) and can_void()
+    }
+}
+
+define deku_tree_can_collect_sunken_heart():
+    has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
+
 extend region RR_DEKU_TREE_OUTSIDE_BOSS_ROOM {
     locations {
-        RC_DEKU_TREE_BEFORE_BOSS_LEFT_HEART:   has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_DEKU_TREE_BEFORE_BOSS_MIDDLE_HEART: has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_DEKU_TREE_BEFORE_BOSS_RIGHT_HEART:  has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
+        RC_DEKU_TREE_BEFORE_BOSS_LEFT_HEART:   deku_tree_can_collect_sunken_heart() or is_adult() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_BEFORE_BOSS_MIDDLE_HEART: deku_tree_can_collect_sunken_heart() or ((can_use(RG_HOVER_BOOTS) or is_adult()) and trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_BEFORE_BOSS_RIGHT_HEART:  deku_tree_can_collect_sunken_heart() or is_adult() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
     }
 }
 
@@ -97,11 +106,17 @@ extend region RR_DEKU_TREE_MQ_PAST_BOULDER_VINES {
     }
 }
 
+extend region RR_DEKU_TREE_MQ_BASEMENT_LEDGE {
+    locations {
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_MIDDLE_HEART: trick(RT_VOIDOUT_COLLECTION) and can_void()
+    }
+}
+
 extend region RR_DEKU_TREE_MQ_OUTSIDE_BOSS_ROOM {
     locations {
-        RC_DEKU_TREE_MQ_BEFORE_BOSS_LEFT_HEART:   has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_DEKU_TREE_MQ_BEFORE_BOSS_MIDDLE_HEART: has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
-        RC_DEKU_TREE_MQ_BEFORE_BOSS_RIGHT_HEART:  has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG)
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_LEFT_HEART:   is_adult() or deku_tree_can_collect_sunken_heart() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_MIDDLE_HEART: deku_tree_can_collect_sunken_heart() or ((can_use(RG_HOVER_BOOTS) or is_adult()) and trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_DEKU_TREE_MQ_BEFORE_BOSS_RIGHT_HEART:  is_adult() or deku_tree_can_collect_sunken_heart() or (trick(RT_VOIDOUT_COLLECTION) and can_void())
     }
 }
 

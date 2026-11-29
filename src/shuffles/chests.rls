@@ -79,20 +79,20 @@ extend region RR_BOTW_MQ_B3_PLATFORM {
 
 extend region RR_DEKU_TREE_LOBBY_2F {
     locations {
-        RC_DEKU_TREE_MAP_CHEST: has(RG_OPEN_CHEST)
+        RC_DEKU_TREE_MAP_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_DEKU_TREE_SLINGSHOT_ROOM {
     locations {
-        RC_DEKU_TREE_SLINGSHOT_CHEST:           has(RG_OPEN_CHEST)
-        RC_DEKU_TREE_SLINGSHOT_ROOM_SIDE_CHEST: (has(RG_CLIMB) or can_use(RG_HOOKSHOT)) and has(RG_OPEN_CHEST)
+        RC_DEKU_TREE_SLINGSHOT_CHEST:           can_open_large_chest()
+        RC_DEKU_TREE_SLINGSHOT_ROOM_SIDE_CHEST: (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or (is_adult() and can_megajump())) and has(RG_OPEN_CHEST)
     }
 }
 
 extend region RR_DEKU_TREE_COMPASS_ROOM {
     locations {
-        RC_DEKU_TREE_COMPASS_CHEST:           has(RG_OPEN_CHEST)
+        RC_DEKU_TREE_COMPASS_CHEST:           can_open_large_chest()
         RC_DEKU_TREE_COMPASS_ROOM_SIDE_CHEST: has(RG_OPEN_CHEST)
     }
 }
@@ -105,20 +105,20 @@ extend region RR_DEKU_TREE_BASEMENT_LOWER {
 
 extend region RR_DEKU_TREE_MQ_2F {
     locations {
-        RC_DEKU_TREE_MQ_MAP_CHEST: has(RG_OPEN_CHEST)
+        RC_DEKU_TREE_MQ_MAP_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_DEKU_TREE_MQ_SLINGSHOT_ROOM {
     locations {
-        RC_DEKU_TREE_MQ_SLINGSHOT_CHEST:           can_kill(RE_DEKU_BABA) and has(RG_OPEN_CHEST)
+        RC_DEKU_TREE_MQ_SLINGSHOT_CHEST:           can_kill(RE_DEKU_BABA) and can_open_large_chest()
         RC_DEKU_TREE_MQ_SLINGSHOT_ROOM_BACK_CHEST: (has_fire_source_with_torch() or (is_adult() and can_use(RG_FAIRY_BOW))) and has(RG_OPEN_CHEST)
     }
 }
 
 extend region RR_DEKU_TREE_MQ_COMPASS_ROOM {
     locations {
-        RC_DEKU_TREE_MQ_COMPASS_CHEST: has(RG_OPEN_CHEST)
+        RC_DEKU_TREE_MQ_COMPASS_CHEST: can_open_large_chest()
     }
 }
 
