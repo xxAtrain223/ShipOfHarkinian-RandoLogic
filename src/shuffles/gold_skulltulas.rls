@@ -21,7 +21,8 @@ extend region RR_BOTW_INVISIBLE_PATH {
 extend region RR_BOTW_MQ_GRAVE_ROOM {
     locations {
         RC_BOTTOM_OF_THE_WELL_MQ_GS_WEST_INNER_ROOM: (take_damage() or can_use(RG_NUTS)) and
-        (has(RG_POWER_BRACELET) or trick(RT_VISIBLE_COLLISION)) and can_kill(RE_GOLD_SKULLTULA)
+                                                     (has(RG_POWER_BRACELET) or trick(RT_VISIBLE_COLLISION)) and
+                                                     can_kill(RE_GOLD_SKULLTULA)
     }
 }
 

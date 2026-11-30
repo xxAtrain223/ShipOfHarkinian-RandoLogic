@@ -33,7 +33,7 @@ extend region RR_BOTW_LOCKED_CAGE {
 
 extend region RR_BOTW_PIT_CAGE {
     locations {
-        RC_BOTTOM_OF_THE_WELL_COMPASS_CHEST: has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_COMPASS_CHEST: can_open_large_chest()
     }
 }
 
@@ -45,33 +45,33 @@ extend region RR_BOTW_BEHIND_MOAT {
 
 extend region RR_BOTW_DEAD_HAND_ROOM {
     locations {
-        RC_BOTTOM_OF_THE_WELL_LENS_OF_TRUTH_CHEST: can_kill(RE_DEAD_HAND) and has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_LENS_OF_TRUTH_CHEST: can_kill(RE_DEAD_HAND) and can_open_large_chest()
         RC_BOTTOM_OF_THE_WELL_INVISIBLE_CHEST:     (trick(RT_LENS_BOTW) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
     }
 }
 
 extend region RR_BOTW_B3_CHEST_AREA {
     locations {
-        RC_BOTTOM_OF_THE_WELL_MAP_CHEST: has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_MAP_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_BOTW_MQ_MIDDLE {
     locations {
-        RC_BOTTOM_OF_THE_WELL_MQ_MAP_CHEST: has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_MQ_MAP_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_BOTW_MQ_DEAD_HAND_ROOM {
     locations {
-        RC_BOTTOM_OF_THE_WELL_MQ_COMPASS_CHEST: can_kill(RE_DEAD_HAND) and has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_MQ_COMPASS_CHEST: can_kill(RE_DEAD_HAND) and can_open_large_chest()
     }
 }
 
 extend region RR_BOTW_MQ_B3_PLATFORM {
     locations {
         # Assumes RR_BOTW_MQ_B3 access
-        RC_BOTTOM_OF_THE_WELL_MQ_LENS_OF_TRUTH_CHEST: can_pass(RE_REDEAD) and has(RG_OPEN_CHEST)
+        RC_BOTTOM_OF_THE_WELL_MQ_LENS_OF_TRUTH_CHEST: can_pass(RE_REDEAD) and can_open_large_chest()
     }
 }
 

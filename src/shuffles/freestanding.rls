@@ -2,8 +2,8 @@
 
 extend region RR_BOTW_CRYPT {
     locations {
-        RC_BOTTOM_OF_THE_WELL_COFFIN_ROOM_FRONT_LEFT_HEART:   always
-        RC_BOTTOM_OF_THE_WELL_COFFIN_ROOM_MIDDLE_RIGHT_HEART: has_fire_source_with_torch() or can_use(RG_FAIRY_BOW)
+        RC_BOTTOM_OF_THE_WELL_COFFIN_ROOM_FRONT_LEFT_HEART:   has_fire_source_with_torch() or can_use(RG_FAIRY_BOW)
+        RC_BOTTOM_OF_THE_WELL_COFFIN_ROOM_MIDDLE_RIGHT_HEART: always
     }
 }
 

@@ -1,3 +1,43 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_B3_OOZE {
+    locations {
+        RC_BOTW_BOULDER_1: blast_or_smash()
+        RC_BOTW_BOULDER_2: blast_or_smash()
+        RC_BOTW_BOULDER_3: blast_or_smash() or can_use(RG_DINS_FIRE) or (can_use(RG_STICKS) and trick(RT_BOTW_BASEMENT)) or
+                           (trick(RT_BOULDER_COLLISION) and can_use(RG_FAIRY_BOW))
+        RC_BOTW_BOULDER_4: blast_or_smash()
+        RC_BOTW_BOULDER_5: blast_or_smash()
+        RC_BOTW_BOULDER_6: blast_or_smash()
+    }
+}
+
+extend region RR_BOTW_B3_BOMB_FLOWERS {
+    locations {
+        RC_BOTW_BOULDER_1: has(RG_GORONS_BRACELET)
+        RC_BOTW_BOULDER_2: has(RG_GORONS_BRACELET)
+        RC_BOTW_BOULDER_3: can_detonate_upright_bomb_flower()
+        RC_BOTW_BOULDER_4: has(RG_GORONS_BRACELET)
+        RC_BOTW_BOULDER_5: has(RG_GORONS_BRACELET)
+        RC_BOTW_BOULDER_6: has(RG_GORONS_BRACELET)
+    }
+}
+
+extend region RR_BOTW_MQ_PERIMETER {
+    locations {
+        RC_BOTW_MQ_BOULDER_1: blast_or_smash()
+        RC_BOTW_MQ_BOULDER_2: blast_or_smash()
+        RC_BOTW_MQ_BOULDER_3: blast_or_smash()
+    }
+}
+
+extend region RR_BOTW_MQ_PIT_CAGE {
+    locations {
+        RC_BOTW_MQ_BOULDER_2: blast_or_smash()
+        RC_BOTW_MQ_BOULDER_3: blast_or_smash()
+    }
+}
+
 # dungeons/deku_tree
 
 define deku_tree_mq_collect_boulder_from_compass_room():

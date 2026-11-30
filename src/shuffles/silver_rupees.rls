@@ -1,3 +1,21 @@
+# dungeons/bottom_of_the_well
+
+extend region RR_BOTW_B3_OOZE {
+    locations {
+        RC_BOTW_B2_LADDER_SILVER: can_climb_ladder()
+        RC_BOTW_B3_LADDER_SILVER: always
+        RC_BOTW_NW_OOZE_SILVER:   always
+        RC_BOTW_SE_OOZE_SILVER:   always
+    }
+}
+
+extend region RR_BOTW_LADDER_DOOR {
+    locations {
+        RC_BOTW_B1_LADDER_SILVER: always
+        RC_BOTW_B2_LADDER_SILVER: always
+    }
+}
+
 # dungeons/dodongos_cavern
 
 extend region RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER {
