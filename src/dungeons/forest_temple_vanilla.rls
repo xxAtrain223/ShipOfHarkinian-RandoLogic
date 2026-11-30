@@ -42,7 +42,7 @@ region RR_FOREST_TEMPLE_LOBBY {
         RR_FOREST_TEMPLE_NW_COURTYARD_LOWER:      can_use(RG_SONG_OF_TIME) or is_child()
         RR_FOREST_TEMPLE_NE_COURTYARD_LOWER:      can_use(RG_FAIRY_BOW) or can_use(RG_FAIRY_SLINGSHOT)
         RR_FOREST_TEMPLE_RED_DOORMAT_HALLWAY:     small_keys(SCENE_FOREST_TEMPLE, 1)
-        RR_FOREST_TEMPLE_LOBBY_LEDGE:             is_adult() and can_bomb_recoil_hover()
+        RR_FOREST_TEMPLE_LOBBY_LEDGE:             is_adult() and can_recoil_hover(RECOIL_MAX)
         RR_FOREST_TEMPLE_BASEMENT:                flag(LOGIC_FOREST_MEG)
         RR_FOREST_TEMPLE_BOSS_ENTRYWAY:           never
     }
@@ -99,7 +99,7 @@ region RR_FOREST_TEMPLE_NW_COURTYARD_UPPER_ALCOVE {
     exits {
         RR_FOREST_TEMPLE_NW_COURTYARD_LOWER: always
         RR_FOREST_TEMPLE_MAP_ROOM:           always
-        RR_FOREST_TEMPLE_NW_COURTYARD_UPPER: can_hammer_recoil_hover(false) or (is_adult() and can_megajump(true) and effective_health() > 24)
+        RR_FOREST_TEMPLE_NW_COURTYARD_UPPER: can_melee_recoil_hover(RECOIL_HAMMER) or (is_adult() and can_megajump(true) and effective_health() > 24)
     }
 }
 
@@ -153,9 +153,9 @@ region RR_FOREST_TEMPLE_NE_COURTYARD_UPPER {
         RR_FOREST_TEMPLE_NE_COURTYARD_LOWER:     always
         RR_FOREST_TEMPLE_NE_COURTYARD_SWITCH:    bunny_hood() or has(RG_CLIMB) or (is_adult() and trick(RT_UNINTUITIVE_JUMPS)) or
                                                  can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS)
-        RR_FOREST_TEMPLE_NE_COURTYARD_DOORFRAME: can_hammer_recoil_hover(false) or
+        RR_FOREST_TEMPLE_NE_COURTYARD_DOORFRAME: can_melee_recoil_hover(RECOIL_HAMMER) or
                                                  ((trick(RT_FOREST_DOORFRAME) and can_use(RG_HOVER_BOOTS) and
-                                                   (bunny_hood() or can_jumpslash()))) or can_megajump() or can_bomb_recoil_hover()
+                                                   (bunny_hood() or can_jumpslash()))) or can_megajump() or can_recoil_hover(RECOIL_MAX)
         RR_FOREST_TEMPLE_MAP_ROOM:               always
     }
 }
@@ -172,9 +172,9 @@ region RR_FOREST_TEMPLE_NE_COURTYARD_SWITCH {
         RR_FOREST_TEMPLE_NE_COURTYARD_LOWER:           always
         RR_FOREST_TEMPLE_NE_COURTYARD_UPPER:           bunny_hood() or (is_adult() and trick(RT_UNINTUITIVE_JUMPS)) or can_use(RG_HOOKSHOT) or
                                                        can_use(RG_HOVER_BOOTS)
-        RR_FOREST_TEMPLE_NE_COURTYARD_DOORFRAME:       can_hammer_recoil_hover(false) or (can_bomb_recoil_hover() and can_jumpslash())
+        RR_FOREST_TEMPLE_NE_COURTYARD_DOORFRAME:       can_melee_recoil_hover(RECOIL_HAMMER) or (can_recoil_hover(RECOIL_MAX) and can_jumpslash())
         RR_FOREST_TEMPLE_NE_COURTYARD_ISLAND:          (((is_adult() and trick(RT_FOREST_COURTYARD_LEDGE)) or bunny_hood()) and
-                                                        can_use(RG_HOVER_BOOTS)) or can_megajump() or can_bomb_recoil_hover()
+                                                        can_use(RG_HOVER_BOOTS)) or can_megajump() or can_recoil_hover(RECOIL_MAX)
         RR_FOREST_TEMPLE_NE_COURTYARD_SCARECROW_LEDGE: can_megajump(true)
     }
 }
@@ -190,7 +190,7 @@ region RR_FOREST_TEMPLE_NE_COURTYARD_DOORFRAME {
     exits {
         RR_FOREST_TEMPLE_NE_COURTYARD_LOWER:  always
         RR_FOREST_TEMPLE_NE_COURTYARD_SWITCH: can_use(RG_LONGSHOT)
-        RR_FOREST_TEMPLE_NE_COURTYARD_ISLAND: can_hammer_recoil_hover(false) or (can_bomb_recoil_hover() and can_jumpslash()) or
+        RR_FOREST_TEMPLE_NE_COURTYARD_ISLAND: can_melee_recoil_hover(RECOIL_HAMMER) or (can_recoil_hover(RECOIL_MAX) and can_jumpslash()) or
                                               (can_megajump(true) or (can_jumpslash() and can_megajump()))
     }
 }

@@ -363,7 +363,7 @@ region RR_DODONGOS_CAVERN_MQ_TWO_FIRES_FLOWER {
 
     exits {
         RR_DODONGOS_CAVERN_MQ_TWO_FIRES_ROOM:     always
-        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER: has(RG_GORONS_BRACELET) or can_sword_and_shield_recoil_hover() or bunny_hovers() or can_megajump(false, true)
+        RR_DODONGOS_CAVERN_MQ_TORCH_PUZZLE_UPPER: has(RG_GORONS_BRACELET) or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or bunny_hovers() or can_megajump(false, true)
     }
 }
 

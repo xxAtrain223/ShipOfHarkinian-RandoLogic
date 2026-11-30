@@ -13,7 +13,7 @@ region RR_SPIRIT_TEMPLE_MQ_FOYER {
         RR_SPIRIT_TEMPLE_MQ_CHILD_SIDE_HUB:  (is_adult() or has(RG_SPEAK_GERUDO) or flag(LOGIC_SPIRIT_NABOORU_KIDNAPPED)) and
                                              can_use(RG_CRAWL)
         # You can use the boulder over the eye target to do this with just sword, but it cannot be logical as the boulder is a perm flag
-        RR_SPIRIT_TEMPLE_MQ_BEHIND_GEYSER:   can_sword_and_shield_recoil_hover()
+        RR_SPIRIT_TEMPLE_MQ_BEHIND_GEYSER:   can_recoil_hover(RECOIL_SWORD_AND_SHIELD)
         RR_SPIRIT_TEMPLE_MQ_BIG_BLOCKS_HOLE: can_use(RG_LONGSHOT) and can_use(RG_BOMBCHU_5)
     }
 }
@@ -192,8 +192,8 @@ region RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD {
         RR_SPIRIT_TEMPLE_MQ_FLAMETHROWER_STAIRS: mq_spirit_statue_to_sun_block()
         # explicit adult check here is a precaution against possible child logic leaking, child with a hookshot can do this
         RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_ADULT:   is_adult() and
-                                                 (can_use(RG_HOOKSHOT) or can_hammer_recoil_hover(true) or
-                                                  (can_bomb_recoil_hover() and can_jumpslash()) or can_bunny_mega_jumpslash())
+                                                 (can_use(RG_HOOKSHOT) or can_melee_recoil_hover(RECOIL_HAMMER_AND_SHIELD) or
+                                                  (can_recoil_hover(RECOIL_MAX) and can_jumpslash()) or can_bunny_mega_jumpslash())
     }
 }
 
@@ -341,8 +341,8 @@ region RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_ADULT {
 
     exits {
         RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM:            always
-        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:      can_use(RG_HOOKSHOT) or can_hammer_recoil_hover(true) or
-                                                    (can_bomb_recoil_hover() and can_jumpslash()) or can_bunny_mega_jumpslash()
+        RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_CHILD:      can_use(RG_HOOKSHOT) or can_melee_recoil_hover(RECOIL_HAMMER_AND_SHIELD) or
+                                                    (can_recoil_hover(RECOIL_MAX) and can_jumpslash()) or can_bunny_mega_jumpslash()
         RR_SPIRIT_TEMPLE_MQ_INNER_LEFT_HAND:        is_adult() or can_jumpslash() or can_use(RG_HOVER_BOOTS) or bunny_hood()
         RR_SPIRIT_TEMPLE_MQ_CHEST_LEDGE:            can_use(RG_HOVER_BOOTS) or can_megajump() or
                                                     ((trick(RT_LENS_SPIRIT_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_LONGSHOT))
@@ -417,7 +417,7 @@ region RR_SPIRIT_TEMPLE_MQ_BEHIND_GEYSER {
     }
 
     exits {
-        RR_SPIRIT_TEMPLE_MQ_FOYER:               can_use(RG_MEGATON_HAMMER) or can_sword_and_shield_recoil_hover()
+        RR_SPIRIT_TEMPLE_MQ_FOYER:               can_use(RG_MEGATON_HAMMER) or can_recoil_hover(RECOIL_SWORD_AND_SHIELD)
         RR_SPIRIT_TEMPLE_MQ_3_SUNS_ROOM_1F:      always
         RR_SPIRIT_TEMPLE_MQ_SAND_PIT:            always
         RR_SPIRIT_TEMPLE_MQ_SYMPHONY_ROOM_UPPER: small_keys(SCENE_SPIRIT_TEMPLE, 7)
@@ -475,7 +475,7 @@ region RR_SPIRIT_TEMPLE_MQ_FIRE_WALL_STAIRS_LOWER {
 
     exits {
         RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM_ADULT:      small_keys(SCENE_SPIRIT_TEMPLE, 5)
-        RR_SPIRIT_TEMPLE_MQ_FIRE_WALL_STAIRS_UPPER: can_use(RG_HOOKSHOT) or can_hammer_recoil_hover(false)
+        RR_SPIRIT_TEMPLE_MQ_FIRE_WALL_STAIRS_UPPER: can_use(RG_HOOKSHOT) or can_melee_recoil_hover(RECOIL_HAMMER)
     }
 }
 
@@ -484,7 +484,7 @@ region RR_SPIRIT_TEMPLE_MQ_FIRE_WALL_STAIRS_UPPER {
     scene: SCENE_SPIRIT_TEMPLE
 
     exits {
-        RR_SPIRIT_TEMPLE_MQ_FIRE_WALL_STAIRS_LOWER: can_use(RG_HOOKSHOT) or can_hammer_recoil_hover(false)
+        RR_SPIRIT_TEMPLE_MQ_FIRE_WALL_STAIRS_LOWER: can_use(RG_HOOKSHOT) or can_melee_recoil_hover(RECOIL_HAMMER)
         RR_SPIRIT_TEMPLE_MQ_BEAMOS_PITS:            always
     }
 }

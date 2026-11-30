@@ -106,20 +106,21 @@ define can_detonate_upright_bomb_flower():
 	can_detonate_bomb_flowers() or has(RG_GORONS_BRACELET) or
 	(trick(RT_BLUE_FIRE_MUD_WALLS) and can_use(RG_BOTTLE_WITH_BLUE_FIRE) and (effective_health() > 8 or can_use(RG_NAYRUS_LOVE)))
 
-define can_hammer_recoil_hover(needShield: Bool):
-	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_MEGATON_HAMMER) and
-	(not needShield or can_standing_shield())
+define can_melee_recoil_hover(req: RecoilRequirements):
+	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
+	match req {
+		RECOIL_SWORD:             can_jumpslash()
+		RECOIL_SWORD_AND_SHIELD: (can_jumpslash() and can_standing_shield()) or
+		RECOIL_HAMMER:            can_use(RG_MEGATON_HAMMER)
+		RECOIL_HAMMER_AND_SHIELD: can_use(RG_MEGATON_HAMMER) and can_standing_shield()
+		RECOIL_MAX:               never
+	}
 
-define can_bomb_recoil_hover():
-	trick(RT_DAMAGE_BOOST_SIMPLE) and trick(RT_HOVER_BOOST_SIMPLE) and
-	can_use(RG_HOVER_BOOTS) and has_explosives() and take_damage(false)
-
-define can_hammer_or_bomb_recoil_hover():
-	can_hammer_recoil_hover(false) or can_bomb_recoil_hover()
-
-define can_sword_and_shield_recoil_hover():
-	can_hammer_or_bomb_recoil_hover() or
-	(can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and can_jumpslash() and can_standing_shield())
+define can_recoil_hover(req: RecoilRequirements, bombFlower: Bool = false):
+	can_melee_recoil_hover(req) or
+	(can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
+	 trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and
+	 (has_explosives() or (bombFlower and has(RG_GORONS_BRACELET))))
 
 define can_recoil_hover_from_actor(req: ActorRecoilRequirements):
 	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
@@ -137,7 +138,7 @@ define water_3f_central_to_high_emblem():
 	((is_mq() or flag(LOGIC_WATER_SCARECROW)) and can_use(RG_HOOKSHOT))
 
 define water_rising_target_to_3f_central():
-	can_use(RG_LONGSHOT) or can_hammer_or_bomb_recoil_hover() or can_megajump(true)
+	can_use(RG_LONGSHOT) or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)
 
 
 # Water level has 7 events that govern it's logic.
@@ -393,7 +394,7 @@ define dmc_pad_to_pots():
 define dmc_upper_to_pad():
 	(take_damage() and trick(RT_UNINTUITIVE_JUMPS) and
 	((is_adult() and reach_distant_scarecrow()) or
-	(((is_adult() and can_megajump(true)) or can_bomb_recoil_hover() or can_bunny_mega_jumpslash()) and effective_health() > 24))) or
+	(((is_adult() and can_megajump(true)) or can_recoil_hover(RECOIL_MAX) or can_bunny_mega_jumpslash()) and effective_health() > 24))) or
 	can_megajump(true)
 
 define dmc_hover_to_poh():
@@ -402,7 +403,7 @@ define dmc_hover_to_poh():
 	(can_use(RG_BOMB_BAG) and can_use(RG_BOMBCHU_5) and can_standing_shield())))
 
 define dmc_pad_to_far_platform():
-	(is_adult() and (reach_distant_scarecrow() or can_bomb_recoil_hover())) or can_megajump(true)
+	(is_adult() and (reach_distant_scarecrow() or can_recoil_hover(RECOIL_MAX))) or can_megajump(true)
 
 define dmc_bean_sprout_fairy():
 	is_child() and bean_planted(LOGIC_PLANT_DEATH_MOUNTAIN_CRATER_BEAN) and can_use(RG_SONG_OF_STORMS)

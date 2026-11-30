@@ -231,7 +231,7 @@ region RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD {
         # RANDOTODO child gets across with bunnymegajump from the armos, will be handled in a future PR due to key logic implications
         # hovers backwalk > backflip from the armos also works
         RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT: (can_recoil_hover_from_actor(ARECOIL_SHORT) or
-                                             (can_bomb_recoil_hover() and can_jumpslash()) or
+                                             (can_recoil_hover(RECOIL_MAX) and can_jumpslash()) or
                                              (has(RG_POWER_BRACELET) and can_megajump()) or can_bunny_mega_jumpslash()) and is_adult()
         # RT_SPIRIT_PLATFORM_HOOKSHOT is currently disabled
         RR_SPIRIT_TEMPLE_PLATFORM:          flag(LOGIC_SPIRIT_PLATFORM_LOWERED) and
@@ -389,7 +389,7 @@ region RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT {
         RR_SPIRIT_TEMPLE_INNER_LEFT_HAND:   always
         RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH:   spirit_east_to_switch()
         RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD: can_recoil_hover_from_actor(ARECOIL_SHORT) or
-                                            (can_bomb_recoil_hover() and can_jumpslash()) or
+                                            (can_recoil_hover(RECOIL_MAX) and can_jumpslash()) or
                                             can_bunny_mega_jumpslash()
         RR_SPIRIT_TEMPLE_POT_STAIRS:        small_keys(SCENE_SPIRIT_TEMPLE, 4)
         RR_SPIRIT_TEMPLE_PLATFORM:          flag(LOGIC_SPIRIT_PLATFORM_LOWERED) and

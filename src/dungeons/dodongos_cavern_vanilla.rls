@@ -202,7 +202,7 @@ region RR_DODONGOS_CAVERN_SECOND_SLINGSHOT_ROOM {
     exits {
         RR_DODONGOS_CAVERN_UPPER_LIZALFOS:  always
         RR_DODONGOS_CAVERN_BOMB_ROOM_UPPER: can_hit_eye_targets() or trick(RT_DC_SLINGSHOT_SKIP) or (is_adult() and can_ground_jump()) or
-                                            can_sword_and_shield_recoil_hover() or bunny_hovers() or can_megajump()
+                                            can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or bunny_hovers() or can_megajump()
     }
 }
 

@@ -43,7 +43,7 @@ region RR_ZORAS_RIVER {
                                 (is_child() and trick(RT_ZR_CUCCO) and has(RG_POWER_BRACELET)) or
                                 (can_use(RG_HOVER_BOOTS) and trick(RT_ZR_HOVERS)) or can_megajump() or
                                 (can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and can_jumpslash() and can_standing_shield()) or
-                                can_hammer_recoil_hover(false) or can_bomb_recoil_hover()
+                                can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX)
     }
 }
 

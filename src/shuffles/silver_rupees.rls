@@ -70,7 +70,7 @@ extend region RR_SHADOW_TEMPLE_SPIKES_CORNER_PLATFORM {
         RC_SHADOW_AIRBORNE_SPIKES_SILVER: trick(RT_LENS_SHADOW) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
                                           can_use(RG_GORON_TUNIC) or take_damage()
         RC_SHADOW_W_TARGET_SPIKES_SILVER: (bunny_hovers() and can_jumpslash()) or can_use(RG_HOOKSHOT) or
-                                          can_sword_and_shield_recoil_hover() or
+                                          can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or
                                           (can_megajump(true) or (can_jumpslash() and can_megajump()))
     }
 }
@@ -79,11 +79,11 @@ extend region RR_SHADOW_TEMPLE_SPIKES_DOOR_PLATFORM {
     locations {
         RC_SHADOW_AIRBORNE_SPIKES_SILVER: always
         RC_SHADOW_E_TARGET_SPIKES_SILVER: (bunny_hovers() and can_jumpslash()) or can_use(RG_LONGSHOT) or
-                                          can_hammer_or_bomb_recoil_hover() or
+                                          can_recoil_hover(RECOIL_HAMMER) or
                                           (can_megajump(true) or (can_jumpslash() and can_megajump()))
         RC_SHADOW_W_TARGET_SPIKES_SILVER: can_use(RG_LONGSHOT) or
-                                          ((can_megajump() or can_bomb_recoil_hover()) and can_jumpslash()) or
-                                          can_hammer_recoil_hover(false)
+                                          ((can_megajump() or can_recoil_hover(RECOIL_MAX)) and can_jumpslash()) or
+                                          can_melee_recoil_hover(RECOIL_HAMMER)
     }
 }
 
@@ -156,7 +156,7 @@ extend region RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM {
         RC_SHADOW_MQ_PLATFORM_SPIKES_SILVER:   always
         RC_SHADOW_MQ_W_AIRBORNE_SPIKES_SILVER: always
         RC_SHADOW_MQ_W_TARGET_SPIKES_SILVER:   (bunny_hovers() and can_jumpslash()) or can_use(RG_HOOKSHOT) or
-                                               can_sword_and_shield_recoil_hover() or
+                                               can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or
                                                (can_megajump(true) or (can_jumpslash() and can_megajump()))
     }
 }
@@ -176,10 +176,10 @@ extend region RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM {
     locations {
         # can also get W_TARGET and E_TARGET with hovers backwalk backflip
         RC_SHADOW_MQ_W_TARGET_SPIKES_SILVER:       can_use(RG_LONGSHOT) or
-                                                   ((can_megajump() or can_bomb_recoil_hover()) and can_jumpslash()) or
-                                                   can_hammer_recoil_hover(false)
+                                                   ((can_megajump() or can_recoil_hover(RECOIL_MAX)) and can_jumpslash()) or
+                                                   can_melee_recoil_hover(RECOIL_HAMMER)
         RC_SHADOW_MQ_E_TARGET_SPIKES_SILVER:       (bunny_hovers() and can_jumpslash()) or can_use(RG_LONGSHOT) or
-                                                   can_hammer_or_bomb_recoil_hover() or
+                                                   can_recoil_hover(RECOIL_HAMMER) or
                                                    (can_megajump(true) or (can_jumpslash() and can_megajump()))
         RC_SHADOW_MQ_W_AIRBORNE_SPIKES_SILVER:     always
         RC_SHADOW_MQ_CENTRAL_TARGET_SPIKES_SILVER: can_use(RG_HOOKSHOT)

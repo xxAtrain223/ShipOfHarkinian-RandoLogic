@@ -13,7 +13,7 @@ region RR_GERUDO_VALLEY {
         RR_GV_CRATE_LEDGE:        (is_child() and has(RG_POWER_BRACELET)) or can_use(RG_LONGSHOT)
         RR_GV_GROTTO_LEDGE:       always
         RR_GV_FORTRESS_SIDE:      (is_adult() and (summon_epona() or can_use(RG_LONGSHOT) or flag(LOGIC_TH_RESCUED_ALL_CARPENTERS) or
-                                   can_hammer_recoil_hover(false) or can_bomb_recoil_hover() or (bunny_hovers() and has(RG_CLIMB)))) or
+                                   can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX) or (bunny_hovers() and has(RG_CLIMB)))) or
                                   ((is_child() or trick(RT_GV_HOOKSHOT_BRIDGE)) and can_use(RG_HOOKSHOT)) or
                                   (is_child() and trick(RT_GV_CHILD_CUCCO_JUMP) and has(RG_POWER_BRACELET) and can_jumpslash())
         RR_GV_WATERFALL_ALCOVE:   is_child() and has(RG_POWER_BRACELET)
@@ -73,7 +73,7 @@ region RR_GV_GROTTO_LEDGE {
     
     exits {
         RR_GV_UPPER_STREAM:   can_megadive() or
-                              (((bunny_hovers() and can_jumpslash()) or can_hammer_recoil_hover(false) or can_bomb_recoil_hover()) and take_damage())
+                              (((bunny_hovers() and can_jumpslash()) or can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX)) and take_damage())
         RR_GV_LOWER_STREAM:   has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_megadive(false)
         RR_GV_OCTOROK_GROTTO: can_use(RG_SILVER_GAUNTLETS)
         RR_GV_CRATE_LEDGE:    can_use(RG_LONGSHOT) or
@@ -102,7 +102,7 @@ region RR_GV_FORTRESS_SIDE {
         RR_GV_UPPER_STREAM:       take_damage()
         RR_GV_UPPER_STREAM_WATER: always
         RR_GERUDO_VALLEY:         is_child() or summon_epona() or can_use(RG_LONGSHOT) or flag(LOGIC_TH_RESCUED_ALL_CARPENTERS) or
-                                  can_hammer_recoil_hover(false) or can_bomb_recoil_hover() or (bunny_hovers() and has(RG_CLIMB))
+                                  can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX) or (bunny_hovers() and has(RG_CLIMB))
         RR_GV_CARPENTER_TENT:     is_adult() or trick(RT_GV_CHILD_TENT)
         RR_GV_STORMS_GROTTO:      is_adult() and can_open_storms_grotto()
         RR_GV_GROTTO_LEDGE:       can_megadive()

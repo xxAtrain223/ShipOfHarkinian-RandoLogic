@@ -54,7 +54,7 @@ region RR_FIRE_TEMPLE_NEAR_BOSS_TARGET {
 
     exits {
         RR_FIRE_TEMPLE_NEAR_BOSS_ROOM:  fire_timer() >= 8 and (((is_adult() or bunny_hood()) and can_use(RG_HOVER_BOOTS)) or
-                                                               can_megajump() or can_bomb_recoil_hover())
+                                                               can_megajump() or can_recoil_hover(RECOIL_MAX))
         RR_FIRE_TEMPLE_NEAR_BOSS_DOOR:  fire_timer() >= 8 and (can_use(RG_HOVER_BOOTS) or (is_adult() and bunny_hood()) or can_megajump())
         RR_FIRE_TEMPLE_NEAR_BOSS_UPPER: fire_timer() >= 8 and is_adult()
     }
@@ -242,7 +242,7 @@ region RR_FIRE_TEMPLE_SHORTCUT_ROOM {
         RR_FIRE_TEMPLE_SHORTCUT_CLIMB:   flag(LOGIC_FIRE_OPENED_UPPER_SHORTCUT)
         RR_FIRE_TEMPLE_SHORTCUT_ROOM_3F: has(RG_CLIMB) and is_adult() and
                                          (has(RG_GORONS_BRACELET) or trick(RT_FIRE_STRENGTH) or can_ground_jump() or can_megajump() or
-                                          can_hammer_or_bomb_recoil_hover()) and can_hit_switch(ED_BOMB_THROW)
+                                          can_recoil_hover(RECOIL_HAMMER)) and can_hit_switch(ED_BOMB_THROW)
     }
 }
 
@@ -343,7 +343,7 @@ region RR_FIRE_TEMPLE_FIRE_WALL_CAGE {
 
     exits {
         RR_FIRE_TEMPLE_NARROW_PATH_ROOM: always
-        RR_FIRE_TEMPLE_FIRE_WALL_CHASE:  is_adult() and can_bomb_recoil_hover()
+        RR_FIRE_TEMPLE_FIRE_WALL_CHASE:  is_adult() and can_recoil_hover(RECOIL_MAX)
     }
 }
 
@@ -422,7 +422,7 @@ region RR_FIRE_TEMPLE_FIRE_MAZE_MAIN {
         RR_FIRE_TEMPLE_FIRE_MAZE_PLATFORMS: can_use(RG_HOVER_BOOTS) or (is_adult() and (flag(LOGIC_FIRE_HIT_ABOVE_MAZE_PLATFORM) or can_ground_jump() or bunny_hood())) or can_megajump()
         RR_FIRE_TEMPLE_CAGELESS_CHEST_ROOM: always
         RR_FIRE_TEMPLE_SOT_CAGE_LOWER:      small_keys(SCENE_FIRE_TEMPLE, 8)
-        RR_FIRE_TEMPLE_FIRE_MAZE_SWITCH:    trick(RT_FIRE_SKIP_FLAME_WALLS) or can_hammer_or_bomb_recoil_hover()
+        RR_FIRE_TEMPLE_FIRE_MAZE_SWITCH:    trick(RT_FIRE_SKIP_FLAME_WALLS) or can_recoil_hover(RECOIL_HAMMER)
     }
 }
 
@@ -436,7 +436,7 @@ region RR_FIRE_TEMPLE_FIRE_MAZE_PLATFORMS {
 
     exits {
         RR_FIRE_TEMPLE_FIRE_MAZE_MAIN:      always
-        RR_FIRE_TEMPLE_FIRE_MAZE_SWITCH:    can_megajump() or can_bomb_recoil_hover()
+        RR_FIRE_TEMPLE_FIRE_MAZE_SWITCH:    can_megajump() or can_recoil_hover(RECOIL_MAX)
         RR_FIRE_TEMPLE_SOT_CAGE_UPPER_DOOR: can_use(RG_MEGATON_HAMMER)
     }
 }
@@ -490,7 +490,7 @@ region RR_FIRE_TEMPLE_FIRE_MAZE_SWITCH {
     scene: SCENE_FIRE_TEMPLE
 
     exits {
-        RR_FIRE_TEMPLE_FIRE_MAZE_MAIN:      trick(RT_FIRE_SKIP_FLAME_WALLS) or can_hammer_or_bomb_recoil_hover() or
+        RR_FIRE_TEMPLE_FIRE_MAZE_MAIN:      trick(RT_FIRE_SKIP_FLAME_WALLS) or can_recoil_hover(RECOIL_HAMMER) or
                                             (is_adult() and can_ground_jump() and
                                              (can_megajump() or (trick(RT_GROUND_JUMP_HARD) and
                                                                  (can_jumpslash() or can_use(RG_HOVER_BOOTS)))))

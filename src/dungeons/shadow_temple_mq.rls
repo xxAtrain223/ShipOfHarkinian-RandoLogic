@@ -160,7 +160,7 @@ region RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT {
     exits {
         RR_SHADOW_TEMPLE_MQ_UPPER_HUGE_PIT_DOOR_LEDGE: trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)
         RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT:            flag(LOGIC_SHADOW_MQ_PIT_STAIRS) or trick(RT_SHADOW_MQ_HUGE_PIT) or bunny_hovers() or
-                                                       can_megajump() or can_hammer_or_bomb_recoil_hover()
+                                                       can_megajump() or can_recoil_hover(RECOIL_HAMMER)
     }
 }
 
@@ -310,7 +310,7 @@ region RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM {
     exits {
         RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:    trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
                                                   can_use(RG_GORON_TUNIC) or take_damage()
-        RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM: can_megajump() or can_sword_and_shield_recoil_hover() or can_use(RG_LONGSHOT)
+        RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM: can_megajump() or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or can_use(RG_LONGSHOT)
     }
 }
 
@@ -442,7 +442,7 @@ region RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT {
 
     exits {
         # a less precise recoil off the broken statue into a jumpslash works.
-        RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM:   flag(LOGIC_SHADOW_BRIDGE_BEYOND_BOAT_LOWERED) or can_hammer_recoil_hover(true) or
+        RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM:   flag(LOGIC_SHADOW_BRIDGE_BEYOND_BOAT_LOWERED) or can_melee_recoil_hover(RECOIL_HAMMER_AND_SHIELD) or
                                             can_bunny_mega_jumpslash() or
                                             (flag(LOGIC_SHADOW_MQ_SWITCH_ACROSS_CHASM) and can_use(RG_LONGSHOT))
         RR_SHADOW_TEMPLE_MQ_INVISIBLE_MAZE: flag(LOGIC_SHADOW_MQ_SWITCH_ACROSS_CHASM)
@@ -463,7 +463,7 @@ region RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM {
         RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT:   (flag(LOGIC_SHADOW_BRIDGE_BEYOND_BOAT_LOWERED) and
                                             (is_adult() or
                                              (trick(RT_SHADOW_BUNNY_STATUE) and bunny_hood() and can_jumpslash()))) or
-                                           can_hammer_recoil_hover(false)
+                                           can_melee_recoil_hover(RECOIL_HAMMER)
         RR_SHADOW_TEMPLE_MQ_CHASM_SWITCH:  flag(LOGIC_SHADOW_MQ_EYE_SWITCH_ACROSS_CHASM) and can_use(RG_LONGSHOT)
         RR_SHADOW_TEMPLE_MQ_PRE_BOSS_ROOM: always
     }
@@ -479,7 +479,7 @@ region RR_SHADOW_TEMPLE_MQ_CHASM_SWITCH {
 
     exits {
         RR_SHADOW_TEMPLE_MQ_BEYOND_BOAT:  (can_megajump(true) or (can_jumpslash() and can_megajump())) or
-                                          can_hammer_or_bomb_recoil_hover()
+                                          can_recoil_hover(RECOIL_HAMMER)
         RR_SHADOW_TEMPLE_MQ_ACROSS_CHASM: always
     }
 }

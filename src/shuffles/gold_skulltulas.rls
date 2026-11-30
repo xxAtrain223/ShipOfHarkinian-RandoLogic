@@ -280,7 +280,7 @@ extend region RR_FOREST_TEMPLE_NE_COURTYARD_LOWER {
 extend region RR_FOREST_TEMPLE_NE_COURTYARD_SWITCH {
     locations {
         RC_FOREST_TEMPLE_GS_RAISED_ISLAND_COURTYARD: can_kill(RE_GOLD_SKULLTULA, ED_FAR) and
-                                                     ((can_megajump(true) or (can_jumpslash() and can_megajump())) or can_bomb_recoil_hover())
+                                                     ((can_megajump(true) or (can_jumpslash() and can_megajump())) or can_recoil_hover(RECOIL_MAX))
     }
 }
 
@@ -571,7 +571,7 @@ extend region RR_SPIRIT_TEMPLE_RUPEE_BRIDGE_SOUTH {
         # if you try to walk over with hover boots you fall down, but recoil momentum seems to make you stick.
         RC_SPIRIT_TEMPLE_GS_METAL_FENCE: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
                                          (can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and has(RG_CLIMB) and
-                                          (can_megajump() or can_bomb_recoil_hover() or
+                                          (can_megajump() or can_recoil_hover(RECOIL_MAX) or
                                            can_recoil_hover_from_actor(ARECOIL_SHORT)))
     }
 }
@@ -667,7 +667,7 @@ extend region RR_WATER_TEMPLE_CANAL_ALCOVE {
     locations {
         RC_WATER_TEMPLE_GS_NEAR_BOSS_KEY_CHEST: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
                                                 (((is_adult() and can_use(RG_HOVER_BOOTS)) or bunny_hovers() or
-                                                  can_middair_ground_jump() or can_megajump() or can_sword_and_shield_recoil_hover()) and
+                                                  can_middair_ground_jump() or can_megajump() or can_recoil_hover(RECOIL_SWORD_AND_SHIELD)) and
                                                  (has(RG_BRONZE_SCALE) or (trick(RT_VOIDOUT_COLLECTION) and can_void())) and
                                                  ((has(RG_BRONZE_SCALE) and
                                                    (is_adult() or can_use(RG_HOVER_BOOTS) or bunny_hood())) ?

@@ -85,11 +85,11 @@ region RR_WATER_TEMPLE_MQ_3F_CENTRAL_A {
         RR_WATER_TEMPLE_MQ_ENTRANCE_LEDGE:      can_use(RG_LONGSHOT) or can_use(RG_HOVER_BOOTS) or (is_adult() and bunny_hood()) or
                                                 can_megajump()
         RR_WATER_TEMPLE_MQ_2F_CENTRAL_A:        can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_use(RG_HOOKSHOT)
-        RR_WATER_TEMPLE_MQ_RISING_TARGET_LEDGE: can_hammer_or_bomb_recoil_hover()
+        RR_WATER_TEMPLE_MQ_RISING_TARGET_LEDGE: can_recoil_hover(RECOIL_HAMMER)
         #this swimless jump with irons may be a trick as you have to put irons on quite late.
         RR_WATER_TEMPLE_MQ_LIZALFOS_LOOP_A:     can_use(RG_IRON_BOOTS) and water_timer() >= 16
         RR_WATER_TEMPLE_MQ_HIGH_EMBLEM:         water_3f_central_to_high_emblem()
-        RR_WATER_TEMPLE_MQ_OUTSIDE_WATERFALL:   can_hammer_or_bomb_recoil_hover()
+        RR_WATER_TEMPLE_MQ_OUTSIDE_WATERFALL:   can_recoil_hover(RECOIL_HAMMER)
     }
 }
 
@@ -174,9 +174,9 @@ region RR_WATER_TEMPLE_MQ_RISING_TARGET_LEDGE {
     scene: SCENE_WATER_TEMPLE
 
     events {
-        LOGIC_WATER_COULD_MIDDLE: bunny_hovers() or can_sword_and_shield_recoil_hover() or
+        LOGIC_WATER_COULD_MIDDLE: bunny_hovers() or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or
                                   water_rising_target_to_3f_central() or can_megajump()
-        LOGIC_WATER_HIGH:         (bunny_hovers() or can_sword_and_shield_recoil_hover() or can_megajump()) and
+        LOGIC_WATER_HIGH:         (bunny_hovers() or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or can_megajump()) and
                                   can_use(RG_HOOKSHOT)
     }
 
@@ -185,7 +185,7 @@ region RR_WATER_TEMPLE_MQ_RISING_TARGET_LEDGE {
         RR_WATER_TEMPLE_MQ_3F_CENTRAL_A:   water_rising_target_to_3f_central()
         RR_WATER_TEMPLE_MQ_3F_CENTRAL_H:   water_rising_target_to_3f_central() and water_level(WL_HIGH)
         RR_WATER_TEMPLE_MQ_3F_CENTRAL_LM:  water_rising_target_to_3f_central() and water_level(WL_LOW_OR_MID)
-        RR_WATER_TEMPLE_MQ_2F_CENTRAL_LM:  (bunny_hovers() or can_sword_and_shield_recoil_hover() or can_megajump()) and
+        RR_WATER_TEMPLE_MQ_2F_CENTRAL_LM:  (bunny_hovers() or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or can_megajump()) and
                                            water_level(WL_LOW_OR_MID)
         RR_WATER_TEMPLE_MQ_BOSS_DOOR_RAMP: always
     }
@@ -560,7 +560,7 @@ region RR_WATER_TEMPLE_MQ_RIVER_SKULL {
         RR_WATER_TEMPLE_MQ_RIVER_POTS: has(RG_BRONZE_SCALE) or can_use(RG_LONGSHOT) or can_bunny_mega_jumpslash()
         RR_WATER_TEMPLE_MQ_RIVER_END:  has(RG_BRONZE_SCALE) or
                                        ((is_adult() or (can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT))) and
-                                        (can_megajump(true) or can_bomb_recoil_hover()))
+                                        (can_megajump(true) or can_recoil_hover(RECOIL_MAX)))
     }
 }
 
@@ -576,10 +576,10 @@ region RR_WATER_TEMPLE_MQ_RIVER_POTS {
         RR_WATER_TEMPLE_MQ_RIVER_SKULL: can_use(RG_LONGSHOT) or
                                         (can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
                                          (can_use(RG_HOOKSHOT) or bunny_hovers() or has(RG_BRONZE_SCALE) or can_megajump() or
-                                          can_hammer_or_bomb_recoil_hover()))
+                                          can_recoil_hover(RECOIL_HAMMER)))
         RR_WATER_TEMPLE_MQ_RIVER_END:   has(RG_BRONZE_SCALE) or can_use(RG_HOOKSHOT) or
                                         (is_adult() and (can_use(RG_IRON_BOOTS) or bunny_hovers())) or
-                                        can_sword_and_shield_recoil_hover() or can_megajump()
+                                        can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or can_megajump()
     }
 }
 
@@ -591,9 +591,9 @@ region RR_WATER_TEMPLE_MQ_RIVER_END {
         RR_WATER_TEMPLE_MQ_RIVER_SKULL:        can_use(RG_LONGSHOT) or
                                                (can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
                                                 (can_use(RG_HOOKSHOT) or bunny_hovers() or has(RG_BRONZE_SCALE) or can_megajump() or
-                                                 can_bomb_recoil_hover()))
+                                                 can_recoil_hover(RECOIL_MAX)))
         RR_WATER_TEMPLE_MQ_RIVER_POTS:         has(RG_BRONZE_SCALE) or can_use(RG_HOOKSHOT) or
-                                               (is_adult() and can_use(RG_IRON_BOOTS)) or can_sword_and_shield_recoil_hover() or
+                                               (is_adult() and can_use(RG_IRON_BOOTS)) or can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or
                                                (can_megajump(true) or ((is_child() or can_jumpslash()) and can_megajump()))
         RR_WATER_TEMPLE_MQ_DRAGON_ROOM_BOTTOM: can_use(RG_IRON_BOOTS) and water_timer() >= 8
         RR_WATER_TEMPLE_MQ_DRAGON_ROOM_TUNNEL: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and trick(RT_WATER_DRAGON_JUMP_DIVE)
@@ -870,7 +870,7 @@ region RR_WATER_TEMPLE_MQ_3_JETS_ROOM_NO_SWITCH_SIDE {
     scene: SCENE_WATER_TEMPLE
 
     exits {
-        RR_WATER_TEMPLE_MQ_3_JETS_ROOM_SWITCH_SIDE: can_hit_switch(ED_BOOMERANG) or can_hammer_recoil_hover(false)
+        RR_WATER_TEMPLE_MQ_3_JETS_ROOM_SWITCH_SIDE: can_hit_switch(ED_BOOMERANG) or can_melee_recoil_hover(RECOIL_HAMMER)
     }
 }
 

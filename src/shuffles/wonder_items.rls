@@ -484,7 +484,7 @@ extend region RR_SACRED_FOREST_MEADOW {
 # In the kitchen, voiding out means getting caught by the guards.
 define can_collect_kitchen_soup_from_rafters():
     trick(RT_VOIDOUT_COLLECTION) and
-    (bunny_hovers() or can_megajump() or can_hammer_recoil_hover(false) or can_bomb_recoil_hover())
+    (bunny_hovers() or can_megajump() or can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX))
 
 extend region RR_TH_1_TORCH_CELL {
     locations {

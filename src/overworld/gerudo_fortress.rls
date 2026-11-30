@@ -243,7 +243,7 @@ region RR_GF_JAIL_WINDOW {
     scene: SCENE_GERUDOS_FORTRESS
 
     exits {
-        RR_GF_LONG_ROOF:   can_hammer_recoil_hover(false) or can_bomb_recoil_hover() or can_megajump()
+        RR_GF_LONG_ROOF:   can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX) or can_megajump()
         RR_GF_OUTSKIRTS:   always
         RR_GF_BELOW_CHEST: always
         RR_GF_ABOVE_JAIL:  trick(RT_HOOKSHOT_CLIP) and can_use(RG_HOOKSHOT)

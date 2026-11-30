@@ -65,7 +65,7 @@ region RR_JABU_JABUS_BELLY_B1_JIGGLY {
     exits {
         RR_JABU_JABUS_BELLY_HOLES_BASEMENT: always
         RR_JABU_JABUS_BELLY_B1_JIGGLY_POTS: ((trick(RT_JABU_B1_CUBE_HOVER) or bunny_hood()) and can_use(RG_HOVER_BOOTS)) or
-                                            can_megajump() or can_bomb_recoil_hover()
+                                            can_megajump() or can_recoil_hover(RECOIL_MAX)
     }
 }
 
@@ -80,7 +80,7 @@ region RR_JABU_JABUS_BELLY_B1_JIGGLY_POTS {
     exits {
         RR_JABU_JABUS_BELLY_B1_JIGGLY: (has(RG_BRONZE_SCALE) and has(RG_CLIMB)) or
                                        ((trick(RT_JABU_B1_CUBE_HOVER) or bunny_hood()) and can_use(RG_HOVER_BOOTS)) or
-                                       can_megajump() or can_bomb_recoil_hover()
+                                       can_megajump() or can_recoil_hover(RECOIL_MAX)
     }
 }
 
@@ -271,7 +271,7 @@ region RR_JABU_JABUS_BELLY_JIGGLIES_ROOM {
 
     exits {
         RR_JABU_JABUS_BELLY_ABOVE_BIGOCTO:  always
-        RR_JABU_JABUS_BELLY_JIGGLIES_LEDGE: can_use(RG_BOOMERANG) or (is_adult() and can_ground_jump()) or can_bomb_recoil_hover() or
+        RR_JABU_JABUS_BELLY_JIGGLIES_LEDGE: can_use(RG_BOOMERANG) or (is_adult() and can_ground_jump()) or can_recoil_hover(RECOIL_MAX) or
                                             can_megajump(true)
     }
 }

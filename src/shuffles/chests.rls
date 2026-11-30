@@ -1165,7 +1165,7 @@ extend region RR_SPIRIT_TEMPLE_SAND_PIT {
     locations {
         # bunnyhovers works as adult if you run against the wall, but it's unintuitive
         RC_SPIRIT_TEMPLE_COMPASS_CHEST: can_use(RG_ZELDAS_LULLABY) and can_open_large_chest() and
-                                        (can_use(RG_HOOKSHOT) or can_hammer_or_bomb_recoil_hover() or can_megajump(true))
+                                        (can_use(RG_HOOKSHOT) or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true))
     }
 }
 
@@ -1228,7 +1228,7 @@ extend region RR_SPIRIT_TEMPLE_INNER_LEFT_HAND {
                                                                     has(RG_OPEN_CHEST) and
                                                                     (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_bunny_mega_jumpslash() or
                                                                      can_recoil_hover_from_actor(ARECOIL_SHORT) or
-                                                                     (can_bomb_recoil_hover() and can_jumpslash())))
+                                                                     (can_recoil_hover(RECOIL_MAX) and can_jumpslash())))
         RC_SPIRIT_TEMPLE_STATUE_ROOM_NORTHEAST_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_INNER_LEFT_HAND, can_use(RG_ZELDAS_LULLABY) and
                                                                     has(RG_OPEN_CHEST) and
                                                                     ((is_adult() and (trick(RT_SPIRIT_STATUE_JUMP) or bunny_hood())) or
@@ -1351,7 +1351,7 @@ extend region RR_SPIRIT_TEMPLE_MQ_SAND_PIT {
     locations {
         # bunnyhovers works as adult if you run against the wall, but it's unintuitive
         RC_SPIRIT_TEMPLE_MQ_LEEVER_ROOM_CHEST: can_kill(RE_PURPLE_LEEVER) and has(RG_OPEN_CHEST) and
-                                               (can_use(RG_HOOKSHOT) or can_hammer_or_bomb_recoil_hover() or can_megajump(true))
+                                               (can_use(RG_HOOKSHOT) or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true))
     }
 }
 

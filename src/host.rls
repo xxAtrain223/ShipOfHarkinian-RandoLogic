@@ -35,6 +35,14 @@ enum HasProjectileAge {
     Either
 }
 
+enum RecoilRequirements {
+    RECOIL_SWORD,
+    RECOIL_SWORD_AND_SHIELD,
+    RECOIL_HAMMER,
+    RECOIL_HAMMER_AND_SHIELD,
+    RECOIL_MAX
+}
+
 enum ActorRecoilRequirements {
     ARECOIL_SHORT,
     ARECOIL_MASTER,

@@ -7,7 +7,7 @@ region RR_FIRE_TEMPLE_MQ_FOYER_LOWER {
         RR_FIRE_TEMPLE_ENTRYWAY:                always
         RR_FIRE_TEMPLE_MQ_LOOP_CAGE_FOYER_SIDE: always
         RR_FIRE_TEMPLE_MQ_FOYER_UPPER:          is_adult() or can_use(RG_HOOKSHOT) or trick(RT_FIRE_SKIP_FLAME_WALLS) or
-                                                can_hammer_or_bomb_recoil_hover()
+                                                can_recoil_hover(RECOIL_HAMMER)
         RR_FIRE_TEMPLE_MQ_LOOP_HEXAGON_ROOM:    small_keys(SCENE_FIRE_TEMPLE, 5)
     }
 }
@@ -288,7 +288,7 @@ region RR_FIRE_TEMPLE_MQ_SHORTCUT_ROOM_LOWER {
         RR_FIRE_TEMPLE_MQ_SHORTCUT_ROOM_MID: (has_fire_source() and (is_adult() or (can_use(RG_HOOKSHOT) and has(RG_CLIMB)))) or
                                              (trick(RT_FIRE_MQ_CLIMB) and is_adult() and can_use(RG_HOVER_BOOTS) and has(RG_CLIMB)) or
                                              (has(RG_CLIMB) and is_adult() and
-                                              (bunny_hovers() or can_hammer_or_bomb_recoil_hover() or can_megajump(true)))
+                                              (bunny_hovers() or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)))
         RR_FIRE_TEMPLE_MQ_LAVA_GEYSER_2F:    always
         RR_FIRE_TEMPLE_MQ_SHORTCUT_CAGE:     flag(LOGIC_FIRE_OPENED_UPPER_SHORTCUT)
     }
@@ -535,7 +535,7 @@ region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MAIN {
         RR_FIRE_TEMPLE_MQ_NEAR_BOSS_DOOR:      flag(LOGIC_FIRE_HIT_PLATFORM) and fire_timer() >= 8 and take_damage()
         RR_FIRE_TEMPLE_MQ_CORRIDOR:            always
         RR_FIRE_TEMPLE_MQ_FIRE_MAZE_PLATFORMS: is_adult() or can_use(RG_SONG_OF_TIME) or can_use(RG_HOVER_BOOTS) or can_megajump()
-        RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MIDDLE:    trick(RT_FIRE_SKIP_FLAME_WALLS) or can_hammer_or_bomb_recoil_hover() or
+        RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MIDDLE:    trick(RT_FIRE_SKIP_FLAME_WALLS) or can_recoil_hover(RECOIL_HAMMER) or
                                                (is_adult() and can_ground_jump() and can_megajump())
         RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_LOWER:  always
     }
@@ -556,7 +556,7 @@ region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_PLATFORMS {
         RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_UPPER_DOOR: always
         RR_FIRE_TEMPLE_MQ_FIRE_MAZE_SWITCH:        (((can_use(RG_SONG_OF_TIME) and can_use(RG_HOVER_BOOTS)) or bunny_hovers()) and
                                                     (take_damage() or can_jumpslash())) or (can_use(RG_SONG_OF_TIME) and bunny_hovers()) or
-                                                   can_megajump() or can_bomb_recoil_hover()
+                                                   can_megajump() or can_recoil_hover(RECOIL_MAX)
     }
 }
 
@@ -567,7 +567,7 @@ region RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_UPPER_DOOR {
     exits {
         RR_FIRE_TEMPLE_MQ_FIRE_MAZE_PLATFORMS: always
         RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_SWITCH: can_use(RG_HOOKSHOT)
-        RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_LOWER:  can_hammer_or_bomb_recoil_hover() or can_midair_damage_boost()
+        RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_LOWER:  can_recoil_hover(RECOIL_HAMMER) or can_midair_damage_boost()
     }
 }
 
@@ -601,8 +601,8 @@ region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MIDDLE {
 
     exits {
         RR_FIRE_TEMPLE_MQ_GS_LIZALFOS_ROOM: always
-        RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MAIN:   is_adult() or trick(RT_FIRE_SKIP_FLAME_WALLS) or can_hammer_or_bomb_recoil_hover()
-        RR_FIRE_TEMPLE_MQ_FIRE_MAZE_SWITCH: trick(RT_FIRE_SKIP_FLAME_WALLS) or can_hammer_or_bomb_recoil_hover()
+        RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MAIN:   is_adult() or trick(RT_FIRE_SKIP_FLAME_WALLS) or can_recoil_hover(RECOIL_HAMMER)
+        RR_FIRE_TEMPLE_MQ_FIRE_MAZE_SWITCH: trick(RT_FIRE_SKIP_FLAME_WALLS) or can_recoil_hover(RECOIL_HAMMER)
     }
 }
 
@@ -613,7 +613,7 @@ region RR_FIRE_TEMPLE_MQ_FIRE_MAZE_SWITCH {
     exits {
         RR_FIRE_TEMPLE_MQ_FIRE_MAZE_PAST_WALL: always
         RR_FIRE_TEMPLE_MQ_FIRE_MAZE_MIDDLE:    trick(RT_FIRE_SKIP_FLAME_WALLS) or can_middair_ground_jump() or
-                                               can_sword_and_shield_recoil_hover() or can_megajump()
+                                               can_recoil_hover(RECOIL_SWORD_AND_SHIELD) or can_megajump()
         RR_FIRE_TEMPLE_MQ_2_FIRE_WALLS_LOWER:  always
     }
 }

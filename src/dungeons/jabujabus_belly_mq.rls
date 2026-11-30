@@ -97,7 +97,7 @@ region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH {
 
     exits {
         RR_JABU_JABUS_BELLY_MQ_HOLES_ROOM:               always
-        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH:  (is_adult() or has(RG_BRONZE_SCALE) or can_megajump(true) or can_bomb_recoil_hover())
+        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH:  (is_adult() or has(RG_BRONZE_SCALE) or can_megajump(true) or can_recoil_hover(RECOIL_MAX))
         RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_ALCOVE: (is_adult() or has(RG_CLIMB) or (flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) and can_use(RG_HOOKSHOT)))
     }
 }
@@ -121,10 +121,10 @@ region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH {
     }
 
     exits {
-        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH:       (is_adult() or has(RG_BRONZE_SCALE) or can_megajump(true) or can_bomb_recoil_hover())
+        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_NORTH:       (is_adult() or has(RG_BRONZE_SCALE) or can_megajump(true) or can_recoil_hover(RECOIL_MAX))
         RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_ALCOVE:      (has(RG_BRONZE_SCALE) or can_use(RG_HOVER_BOOTS) or can_megajump()) and has(RG_CLIMB) or
                                                               (flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) and can_use(RG_HOOKSHOT))
-        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_PAST_GEYSER: flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) or can_bomb_recoil_hover()
+        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_PAST_GEYSER: flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) or can_recoil_hover(RECOIL_MAX)
     }
 }
 
@@ -133,7 +133,7 @@ region RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_PAST_GEYSER {
     scene: SCENE_JABU_JABU
 
     exits {
-        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH: flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) or can_bomb_recoil_hover()
+        RR_JABU_JABUS_BELLY_MQ_WATER_SWITCH_ROOM_SOUTH: flag(LOGIC_JABU_MQ_WATER_SWITCH_LIFT_ACCESS) or can_recoil_hover(RECOIL_MAX)
         RR_JABU_JABUS_BELLY_MQ_LIFT_ROOM:               always
     }
 }
