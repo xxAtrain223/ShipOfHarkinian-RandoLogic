@@ -38,6 +38,101 @@ extend region RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_BIG_SKULLTULAS {
     }
 }
 
+# dungeons/gerudo_training_ground
+
+extend region RR_GERUDO_TRAINING_GROUND_BOULDER_ROOM {
+    locations {
+        RC_GTG_FIRE_WALL_SLOPE_SILVER:     always
+        RC_GTG_LOWER_BOULDER_SLOPE_SILVER: always
+        RC_GTG_TARGET_SLOPE_SILVER:        gtg_collect_slope_target()
+        RC_GTG_JUMPDOWN_SLOPE_SILVER:      always
+        RC_GTG_UPPER_BOULDER_SLOPE_SILVER: always
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE_RIGHT {
+    locations {
+        RC_GTG_UNDER_LEDGE_LAVA_SILVER: always
+        RC_GTG_FIRE_RING_LAVA_SILVER:   trick(RT_FIRE_RINGS)
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_LAVA_ROOM {
+    locations {
+        RC_GTG_NEAR_SWITCH_LAVA_SILVER:      always
+        RC_GTG_NEAR_BARRED_DOOR_LAVA_SILVER: always
+        RC_GTG_FIRE_RING_LAVA_SILVER:        gtg_cross_lava()
+        RC_GTG_UNDER_LEDGE_LAVA_SILVER:      gtg_cross_lava()
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_LAVA_ROOM_UPPER_LEDGE {
+    locations {
+        RC_GTG_UPPER_LAVA_SILVER:       can_use(RG_HOOKSHOT)
+        RC_GTG_UNDER_LEDGE_LAVA_SILVER: always
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_UNDERWATER {
+    locations {
+        # The left and right rupees can be reached with Iron Boots by attempting a backflip.
+        RC_GTG_MIDDLE_WATER_SILVER:       can_use(RG_SONG_OF_TIME) and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_GTG_ABOVE_TARGET_WATER_SILVER: can_use(RG_SONG_OF_TIME) and
+                                          ((can_use(RG_IRON_BOOTS) and water_timer() >= 16) or has(RG_GOLDEN_SCALE))
+        RC_GTG_LEFT_WATER_SILVER:         can_use(RG_SONG_OF_TIME) and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+        RC_GTG_UNDER_TARGET_WATER_SILVER: can_use(RG_SONG_OF_TIME) and can_use(RG_IRON_BOOTS) and
+                                          (has(RG_BRONZE_SCALE) or can_use(RG_HOOKSHOT)) and water_timer() >= 16
+        RC_GTG_RIGHT_WATER_SILVER:        can_use(RG_SONG_OF_TIME) and can_use(RG_IRON_BOOTS) and water_timer() >= 16
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_BOULDER_ROOM {
+    locations {
+        RC_GTG_MQ_ICICLES_SLOPE_SILVER:  always
+        RC_GTG_MQ_JUMPDOWN_SLOPE_SILVER: always
+        RC_GTG_MQ_HIGH_SLOPE_SILVER:     gtg_mq_collect_high_slope_rupee()
+        RC_GTG_MQ_FREEZARD_SLOPE_SILVER: always
+        RC_GTG_MQ_PIT_SLOPE_SILVER:      always
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_LEDGE_SIDE_PLATFORMS {
+    locations {
+        RC_GTG_MQ_NEAR_SWITCH_LAVA_SILVER: always
+        RC_GTG_MQ_MIDDLE_LAVA_SILVER:      always
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_FURTHEST_PLATFORM {
+    locations {
+        RC_GTG_MQ_FAR_LAVA_SILVER: always
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_PLATFORMS_UNLIT_TORCH {
+    locations {
+        RC_GTG_MQ_NEAR_BARRED_DOOR_LAVA_SILVER: has_fire_source()
+        RC_GTG_MQ_NEAR_MAZE_LEDGE_LAVA_SILVER:  has_fire_source()
+        RC_GTG_MQ_NEAR_LIT_TORCH_LAVA_SILVER:   has_fire_source()
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_TORCH_SIDE_PLATFORMS {
+    locations {
+        RC_GTG_MQ_NEAR_BARRED_DOOR_LAVA_SILVER: always
+        RC_GTG_MQ_NEAR_MAZE_LEDGE_LAVA_SILVER:  always
+        RC_GTG_MQ_NEAR_LIT_TORCH_LAVA_SILVER:   always
+    }
+}
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_UNDERWATER {
+    locations {
+        RC_GTG_MQ_BACK_WATER_SILVER:   gtg_mq_collect_underwater_silver()
+        RC_GTG_MQ_MIDDLE_WATER_SILVER: gtg_mq_collect_underwater_silver()
+        RC_GTG_MQ_FRONT_WATER_SILVER:  gtg_mq_collect_underwater_silver()
+    }
+}
+
 # dungeons/shadow_temple
 
 extend region RR_SHADOW_TEMPLE_SPINNING_BLADES {

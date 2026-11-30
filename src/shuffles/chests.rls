@@ -694,7 +694,7 @@ extend region RR_GERUDO_TRAINING_GROUND_CENTRAL_MAZE {
         RC_GERUDO_TRAINING_GROUND_MAZE_PATH_FIRST_CHEST:  small_keys(SCENE_GERUDO_TRAINING_GROUND, 4) and has(RG_OPEN_CHEST)
         RC_GERUDO_TRAINING_GROUND_MAZE_PATH_SECOND_CHEST: small_keys(SCENE_GERUDO_TRAINING_GROUND, 6) and has(RG_OPEN_CHEST)
         RC_GERUDO_TRAINING_GROUND_MAZE_PATH_THIRD_CHEST:  small_keys(SCENE_GERUDO_TRAINING_GROUND, 7) and has(RG_OPEN_CHEST)
-        RC_GERUDO_TRAINING_GROUND_MAZE_PATH_FINAL_CHEST:  small_keys(SCENE_GERUDO_TRAINING_GROUND, 9) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MAZE_PATH_FINAL_CHEST:  small_keys(SCENE_GERUDO_TRAINING_GROUND, 9) and can_open_large_chest()
     }
 }
 
@@ -741,7 +741,7 @@ extend region RR_GERUDO_TRAINING_GROUND_HAMMER_ROOM {
 
 extend region RR_GERUDO_TRAINING_GROUND_UNDERWATER {
     locations {
-        RC_GERUDO_TRAINING_GROUND_UNDERWATER_SILVER_RUPEE_CHEST: can_use(RG_SONG_OF_TIME) and can_use(RG_IRON_BOOTS) and has(RG_BRONZE_SCALE) and water_timer() >= 24 and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_UNDERWATER_SILVER_RUPEE_CHEST: silver_puzzle_complete(RG_GTG_SILVER_WATER) and has(RG_OPEN_CHEST)
     }
 }
 
@@ -792,7 +792,7 @@ extend region RR_GERUDO_TRAINING_GROUND_MQ_ROOM_BEHIND_BLOCK {
 
 extend region RR_GERUDO_TRAINING_GROUND_MQ_MAGENTA_FIRE_ROOM {
     locations {
-        RC_GERUDO_TRAINING_GROUND_MQ_ICE_ARROWS_CHEST: flag(LOGIC_GTG_MQ_MAZE_SWITCH) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_ICE_ARROWS_CHEST: flag(LOGIC_GTG_MQ_MAZE_SWITCH) and can_open_large_chest()
     }
 }
 
@@ -811,7 +811,7 @@ extend region RR_GERUDO_TRAINING_GROUND_MQ_TORCH_SLUG_ROOM {
 
 extend region RR_GERUDO_TRAINING_GROUND_MQ_UNDERWATER {
     locations {
-        RC_GERUDO_TRAINING_GROUND_MQ_UNDERWATER_SILVER_RUPEE_CHEST: (has_fire_source() and can_use(RG_IRON_BOOTS) and water_timer() >= 24 and has(RG_BRONZE_SCALE) and take_damage()) and has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_UNDERWATER_SILVER_RUPEE_CHEST: silver_puzzle_complete(RG_GTG_SILVER_WATER) and has(RG_OPEN_CHEST)
     }
 }
 
@@ -824,9 +824,7 @@ extend region RR_GERUDO_TRAINING_GROUND_MQ_MAZE_RIGHT {
 
 extend region RR_GERUDO_TRAINING_GROUND_MQ_DINOLFOS_ROOM {
     locations {
-        RC_GERUDO_TRAINING_GROUND_MQ_DINOLFOS_CHEST: (can_use(RG_MASTER_SWORD) or can_use(RG_BIGGORON_SWORD) or can_use(RG_MEGATON_HAMMER) or can_use(RG_FAIRY_BOW) or
-                                                      ((can_use(RG_NUTS) or can_use(RG_HOOKSHOT) or can_use(RG_BOOMERANG)) and (can_use(RG_KOKIRI_SWORD) or can_use(RG_FAIRY_SLINGSHOT)))) and
-                                                     has(RG_OPEN_CHEST)
+        RC_GERUDO_TRAINING_GROUND_MQ_DINOLFOS_CHEST: gtg_mq_clear_dinolfos_room() and has(RG_OPEN_CHEST)
     }
 }
 

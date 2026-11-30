@@ -1,3 +1,11 @@
+# dungeons/gerudo_training_ground
+
+extend region RR_GERUDO_TRAINING_GROUND_MQ_STALFOS_ROOM_ALCOVE {
+    locations {
+        RC_GERUDO_TRAINING_GROUND_MQ_STALFOS_ROOM_RED_ICE: blue_fire()
+    }
+}
+
 # overworld/zoras_domain
 
 extend region RR_ZORAS_DOMAIN {
