@@ -38,6 +38,157 @@ extend region RR_DODONGOS_CAVERN_MQ_STAIRS_PAST_BIG_SKULLTULAS {
     }
 }
 
+# dungeons/ganons_castle
+
+extend region RR_GANONS_CASTLE_FOREST_TRIAL_BEAMOS_ROOM {
+    locations {
+        RC_GANONS_CASTLE_SOT_BLOCK_FOREST_SILVER: always
+        RC_GANONS_CASTLE_ON_TARGET_FOREST_SILVER: (trick(RT_VOIDOUT_COLLECTION) and can_void()) or (can_middair_ground_jump() )
+    }
+}
+
+extend region RR_GANONS_CASTLE_FOREST_TRIAL_BEAMOS_ROOM_MIDDLE {
+    locations {
+        RC_GANONS_CASTLE_LARGE_PLATFORM_FOREST_SILVER: always
+        RC_GANONS_CASTLE_UNDER_LEDGE_FOREST_SILVER:    always
+        RC_GANONS_CASTLE_ON_TARGET_FOREST_SILVER:      is_adult() or can_use(RG_HOOKSHOT)
+    }
+}
+
+extend region RR_GANONS_CASTLE_FOREST_TRIAL_BEAMOS_ROOM_FINAL_DOOR {
+    locations {
+        RC_GANONS_CASTLE_SMALL_PLATFORM_FOREST_SILVER: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_FIRE_TRIAL_FROM_OPEN {
+    locations {
+        RC_GANONS_CASTLE_TORCH_SLUG_FIRE_SILVER:          fire_timer() >= 16
+        RC_GANONS_CASTLE_FLAME_JETS_FIRE_SILVER:          fire_timer() >= 16
+        RC_GANONS_CASTLE_DISTANT_PLATFORM_FIRE_SILVER:    fire_timer() >= 32 and
+                                                          (can_use(RG_GOLDEN_GAUNTLETS) or bunny_hovers() or can_megajump() or
+                                                           can_recoil_hover(RECOIL_MAX))
+        RC_GANONS_CASTLE_CLOSE_PLATFORM_FIRE_SILVER:      fire_timer() >= 8
+        RC_GANONS_GANONS_CASTLE_UNDER_PILLAR_FIRE_SILVER: fire_timer() >= 24 and can_use(RG_GOLDEN_GAUNTLETS)
+    }
+}
+
+extend region RR_GANONS_CASTLE_FIRE_TRIAL_FROM_BARRED {
+    locations {
+        RC_GANONS_CASTLE_TORCH_SLUG_FIRE_SILVER:          (can_use(RG_LONGSHOT) or can_melee_recoil_hover(RECOIL_HAMMER) or
+                                                           (is_adult() and can_megajump(true)) or can_bunny_mega_jumpslash()) and
+                                                          fire_timer() >= 8
+        RC_GANONS_CASTLE_FLAME_JETS_FIRE_SILVER:          (can_use(RG_LONGSHOT) or can_melee_recoil_hover(RECOIL_HAMMER) or
+                                                           (is_adult() and can_megajump(true)) or can_bunny_mega_jumpslash()) and
+                                                          fire_timer() >= 16
+        RC_GANONS_CASTLE_DISTANT_PLATFORM_FIRE_SILVER:    (can_use(RG_LONGSHOT) or can_melee_recoil_hover(RECOIL_HAMMER) or
+                                                           (is_adult() and can_megajump(true)) or can_bunny_mega_jumpslash()) and
+                                                          fire_timer() >= 32 and
+                                                          (can_use(RG_GOLDEN_GAUNTLETS) or bunny_hovers() or can_megajump() or
+                                                           can_recoil_hover(RECOIL_MAX))
+        RC_GANONS_CASTLE_CLOSE_PLATFORM_FIRE_SILVER:      (can_use(RG_LONGSHOT) or can_melee_recoil_hover(RECOIL_HAMMER) or
+                                                           (is_adult() and can_megajump(true)) or can_bunny_mega_jumpslash()) and
+                                                          fire_timer() >= 16
+        RC_GANONS_GANONS_CASTLE_UNDER_PILLAR_FIRE_SILVER: (can_use(RG_LONGSHOT) or can_melee_recoil_hover(RECOIL_HAMMER) or
+                                                           (is_adult() and can_megajump(true)) or can_bunny_mega_jumpslash()) and
+                                                          fire_timer() >= 24 and can_use(RG_GOLDEN_GAUNTLETS)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SPIRIT_TRIAL_BEAMOS_ROOM {
+    locations {
+        RC_GANONS_CASTLE_AIRBORNE_SPIRIT_SILVER:         (trick(RT_GANON_SPIRIT_TRIAL_HOOKSHOT) and can_jumpslash() and has(RG_POWER_BRACELET)) or
+                                                         can_use(RG_HOOKSHOT)
+        RC_GANONS_CASTLE_NEAR_DOORMAT_SPIRIT_SILVER:     always
+        RC_GANONS_CASTLE_LOWER_MIDDLE_SPIRIT_SILVER:     always
+        RC_GANONS_CASTLE_CORNER_SPIRIT_SILVER:           always
+        RC_GANONS_CASTLE_NEAR_BARRED_DOOR_SPIRIT_SILVER: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_LIGHT_TRIAL_BOULDER_ROOM {
+    locations {
+        RC_GANONS_CASTLE_OUTER_RIGHT_LIGHT_SILVER: always
+        RC_GANONS_CASTLE_OUTER_LEFT_LIGHT_SILVER:  always
+        RC_GANONS_CASTLE_UPPER_LIGHT_SILVER:       can_use(RG_HOOKSHOT) or (is_adult() and can_ground_jump())
+        RC_GANONS_CASTLE_INNER_RIGHT_LIGHT_SILVER: always
+        RC_GANONS_CASTLE_INNER_LEFT_LIGHT_SILVER:  always
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_FIRE_TRIAL_FROM_OPEN {
+    locations {
+        RC_GANONS_CASTLE_MQ_UNDER_PILLAR_FIRE_SILVER:    fire_timer() >= 24 and can_use(RG_GOLDEN_GAUNTLETS)
+        RC_GANONS_CASTLE_MQ_NEAR_TARGET_FIRE_SILVER:     fire_timer() >= 32
+        RC_GANONS_CASTLE_MQ_ON_PILLAR_FIRE_SILVER:       (fire_timer() >= 48 and can_use(RG_GOLDEN_GAUNTLETS)) or
+                                                         (fire_timer() >= 32 and trick(RT_VOIDOUT_COLLECTION) and can_void())
+        RC_GANONS_CASTLE_MQ_LAUNCH_PLATFORM_FIRE_SILVER: fire_timer() >= 16
+        RC_GANONS_CASTLE_MQ_JET_PLATFORM_FIRE_SILVER:    fire_timer() >= 40
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_FIRE_TRIAL_FROM_BARRED {
+    locations {
+        RC_GANONS_CASTLE_MQ_UNDER_PILLAR_FIRE_SILVER:    (can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)) and fire_timer() >= 24 and
+                                                         can_use(RG_GOLDEN_GAUNTLETS)
+        RC_GANONS_CASTLE_MQ_NEAR_TARGET_FIRE_SILVER:     (can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)) and fire_timer() >= 24
+        RC_GANONS_CASTLE_MQ_ON_PILLAR_FIRE_SILVER:       (can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)) and
+                                                         ((fire_timer() >= 32 and can_use(RG_GOLDEN_GAUNTLETS)) or
+                                                          (fire_timer() >= 8 and trick(RT_VOIDOUT_COLLECTION)))
+        RC_GANONS_CASTLE_MQ_LAUNCH_PLATFORM_FIRE_SILVER: (can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)) and fire_timer() >= 16
+        RC_GANONS_CASTLE_MQ_JET_PLATFORM_FIRE_SILVER:    (can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)) and fire_timer() >= 24
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_WATER_TRIAL_BLOCK_ROOM {
+    locations {
+        RC_GANONS_CASTLE_MQ_IN_HOLE_WATER_SILVER:  always
+        RC_GANONS_CASTLE_MQ_AIRBORNE_WATER_SILVER: is_adult() or has(RG_POWER_BRACELET) or ( trick(RT_UNINTUITIVE_JUMPS)) or
+                                                   (can_use(RG_HOVER_BOOTS) ) or can_megajump()
+        RC_GANONS_CASTLE_MQ_OVER_PIT_WATER_SILVER: always
+        RC_GANONS_CASTLE_MQ_NOOK_WATER_SILVER:     always
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_WATER_TRIAL_BLOCK_ROOM_HIGH {
+    locations {
+        RC_GANONS_CASTLE_MQ_FROZEN_WATER_SILVER: (blue_fire() or (trick(RT_VISIBLE_COLLISION) and can_jumpslash()))
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_MOVING_PLATFORM {
+    locations {
+        RC_GANONS_CASTLE_MQ_MOVING_PLATFORM_SHADOW_SILVER: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_BOMB_FLOWER {
+    locations {
+        RC_GANONS_CASTLE_MQ_BOMB_FLOWER_SHADOW_SILVER: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_BEAMOS_TORCH {
+    locations {
+        RC_GANONS_CASTLE_MQ_NEAR_TORCH_SHADOW_SILVER: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_FAR_BEAMOS {
+    locations {
+        RC_GANONS_CASTLE_MQ_BEAMOS_PLATFORM_SHADOW_SILVER: always
+    }
+}
+
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_BARRED_DOOR {
+    locations {
+        RC_GANONS_CASTLE_MQ_GUILLOTINE_SHADOW_SILVER: (trick(RT_LENS_GANON_MQ) or can_use(RG_LENS_OF_TRUTH)) or
+                                                      (trick(RT_VOIDOUT_COLLECTION) and can_void() and
+                                                       (can_use(RG_HOVER_BOOTS) or can_megajump())) or
+                                                      (trick(RT_ITEM_EXTENSION) and flag(LOGIC_SHADOW_TRIAL_LATE_CHEST) and can_use(RG_LONGSHOT))
+    }
+}
+
 # dungeons/gerudo_training_ground
 
 extend region RR_GERUDO_TRAINING_GROUND_BOULDER_ROOM {

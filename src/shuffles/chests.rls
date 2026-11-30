@@ -557,12 +557,6 @@ extend region RR_FOREST_TEMPLE_MQ_BASEMENT {
 
 # dungeons/ganons_castle
 
-extend region RR_GANONS_TOWER_FLOOR_2 {
-    locations {
-        RC_GANONS_TOWER_BOSS_KEY_CHEST: can_kill(RE_STALFOS, ED_CLOSE, true, 2) and has(RG_OPEN_CHEST)
-    }
-}
-
 extend region RR_GANONS_CASTLE_FOREST_TRIAL_WOLFOS_ROOM {
     locations {
         RC_GANONS_CASTLE_FOREST_TRIAL_CHEST: can_kill(RE_WOLFOS) and has(RG_OPEN_CHEST)
@@ -578,20 +572,26 @@ extend region RR_GANONS_CASTLE_WATER_TRIAL_BLUE_FIRE_ROOM {
 
 extend region RR_GANONS_CASTLE_SHADOW_TRIAL_START {
     locations {
-        RC_GANONS_CASTLE_SHADOW_TRIAL_FRONT_CHEST: (can_use(RG_FIRE_ARROWS) or can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or
-                                                   can_use(RG_SONG_OF_TIME) or is_child()) and has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_SHADOW_TRIAL_FRONT_CHEST: has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_CASTLE_SHADOW_TRIAL_SOT_PLATFORM {
+    locations {
+        RC_GANONS_CASTLE_SHADOW_TRIAL_FRONT_CHEST: has(RG_OPEN_CHEST)
     }
 }
 
 extend region RR_GANONS_CASTLE_SHADOW_TRIAL_CHEST_PLATFORM {
     locations {
-        RC_GANONS_CASTLE_SHADOW_TRIAL_GOLDEN_GAUNTLETS_CHEST: flag(LOGIC_SHADOW_TRIAL_LOWER_SWITCH) and has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_SHADOW_TRIAL_GOLDEN_GAUNTLETS_CHEST: flag(LOGIC_SHADOW_TRIAL_LATE_CHEST) and can_open_large_chest()
     }
 }
 
 extend region RR_GANONS_CASTLE_SPIRIT_TRIAL_BEFORE_SWITCH {
     locations {
-        RC_GANONS_CASTLE_SPIRIT_TRIAL_CRYSTAL_SWITCH_CHEST: (can_jumpslash() or has_explosives() or can_use(RG_GIANTS_KNIFE)) and has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_SPIRIT_TRIAL_CRYSTAL_SWITCH_CHEST: (can_jumpslash() or has_explosives() or can_use(RG_GIANTS_KNIFE)) and
+                                                            has(RG_OPEN_CHEST)
     }
 }
 
@@ -646,9 +646,9 @@ extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_CHEST_PLATFORM {
     }
 }
 
-extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_FAR_SIDE {
+extend region RR_GANONS_CASTLE_MQ_SHADOW_TRIAL_BEAMOS_CHEST {
     locations {
-        RC_GANONS_CASTLE_MQ_SHADOW_TRIAL_EYE_SWITCH_CHEST: can_hit_eye_targets() and has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_MQ_SHADOW_TRIAL_EYE_SWITCH_CHEST: flag(LOGIC_SHADOW_TRIAL_LATE_CHEST) and has(RG_OPEN_CHEST)
     }
 }
 
@@ -661,16 +661,30 @@ extend region RR_GANONS_CASTLE_MQ_SPIRIT_TRIAL_BEFORE_SWITCH {
 extend region RR_GANONS_CASTLE_MQ_SPIRIT_TRIAL_AFTER_SWITCH {
     locations {
         RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_INVISIBLE_CHEST:        (trick(RT_LENS_GANON_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
-        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_FRONT_LEFT_CHEST:   ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or sunlight_arrows()) and has(RG_OPEN_CHEST)
-        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_BACK_LEFT_CHEST:    ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or sunlight_arrows()) and has(RG_OPEN_CHEST)
-        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_GOLDEN_GAUNTLETS_CHEST: ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or sunlight_arrows()) and has(RG_OPEN_CHEST)
-        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_BACK_RIGHT_CHEST:   ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or sunlight_arrows()) and has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_FRONT_LEFT_CHEST:   ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_BACK_LEFT_CHEST:    ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 has(RG_OPEN_CHEST)
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_GOLDEN_GAUNTLETS_CHEST: ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 can_open_large_chest()
+        RC_GANONS_CASTLE_MQ_SPIRIT_TRIAL_SUN_BACK_RIGHT_CHEST:   ((can_use(RG_FIRE_ARROWS) and can_use(RG_MIRROR_SHIELD)) or
+                                                                  (setting(RSK_SUNLIGHT_ARROWS) and can_use(RG_LIGHT_ARROWS))) and
+                                                                 has(RG_OPEN_CHEST)
     }
 }
 
 extend region RR_GANONS_CASTLE_MQ_LIGHT_TRIAL_TRIFORCE_ROOM {
     locations {
         RC_GANONS_CASTLE_MQ_LIGHT_TRIAL_LULLABY_CHEST: can_use(RG_ZELDAS_LULLABY) and has(RG_OPEN_CHEST)
+    }
+}
+
+extend region RR_GANONS_TOWER_FLOOR_2 {
+    locations {
+        RC_GANONS_TOWER_BOSS_KEY_CHEST: can_kill(RE_STALFOS, ED_CLOSE, true, 2) and can_open_large_chest()
     }
 }
 
