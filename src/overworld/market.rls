@@ -18,12 +18,6 @@ region RR_THE_MARKET {
     name: "Market"
     scene: SCENE_MARKET_DAY
 
-    locations {
-        RC_MK_BEGGAR_BUGS:      is_child() and at_day() and can_use(RG_BOTTLE_WITH_BUGS)
-        RC_MK_BEGGAR_FISH:      is_child() and at_day() and can_use(RG_BOTTLE_WITH_FISH)
-        RC_MK_BEGGAR_BLUE_FIRE: is_child() and at_day() and can_use(RG_BOTTLE_WITH_BLUE_FIRE)
-    }
-
     exits {
         RR_MARKET_ENTRANCE:            always
         RR_TOT_ENTRANCE:               always
@@ -132,21 +126,6 @@ region RR_MARKET_POTION_SHOP {
 region RR_MARKET_TREASURE_CHEST_GAME {
     name: "Market Treasure Chest Game"
     scene: SCENE_TREASURE_BOX_SHOP
-
-    locations {
-        RC_MARKET_TREASURE_CHEST_GAME_SHOPKEEPER: has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and setting(RSK_SHUFFLE_CHEST_MINIGAME)
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_1:      can_open_treasure_chest_game_chest(1)
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_1:     can_open_treasure_chest_game_chest(1)
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_2:      can_open_treasure_chest_game_chest(2)
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_2:     can_open_treasure_chest_game_chest(2)
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_3:      can_open_treasure_chest_game_chest(3)
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_3:     can_open_treasure_chest_game_chest(3)
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_4:      can_open_treasure_chest_game_chest(4)
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_4:     can_open_treasure_chest_game_chest(4)
-        RC_MARKET_TREASURE_CHEST_GAME_KEY_5:      can_open_treasure_chest_game_chest(5)
-        RC_MARKET_TREASURE_CHEST_GAME_ITEM_5:     can_open_treasure_chest_game_chest(5)
-        RC_MARKET_TREASURE_CHEST_GAME_REWARD:     can_open_treasure_chest_game_chest(6)
-    }
 
     exits {
         RR_THE_MARKET: always

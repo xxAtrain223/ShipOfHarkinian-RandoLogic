@@ -10,10 +10,7 @@ region RR_KAKARIKO_VILLAGE {
     }
 
     locations {
-        RC_KAK_ANJU_AS_ADULT:    is_adult() and at_day() and has(RG_SPEAK_HYLIAN)
-        RC_KAK_BEGGAR_BUGS:      is_adult() and can_use(RG_BOTTLE_WITH_BUGS)
-        RC_KAK_BEGGAR_FISH:      is_adult() and can_use(RG_BOTTLE_WITH_FISH)
-        RC_KAK_BEGGAR_BLUE_FIRE: is_adult() and can_use(RG_BOTTLE_WITH_BLUE_FIRE)
+        RC_KAK_ANJU_AS_ADULT: is_adult() and at_day() and has(RG_SPEAK_HYLIAN)
     }
 
     exits {
