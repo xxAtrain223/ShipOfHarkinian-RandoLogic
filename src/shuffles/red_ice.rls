@@ -60,9 +60,6 @@ extend region RR_GERUDO_TRAINING_GROUND_MQ_STALFOS_ROOM_ALCOVE {
 
 # dungeons/ice_cavern
 
-define ice_cavern_mq_thaw_scarecrow_ice():
-    setting(RSK_BLUE_FIRE_ARROWS) and can_use(RG_ICE_ARROWS) and can_use(RG_BOOMERANG)
-
 extend region RR_ICE_CAVERN_BEGINNING {
     locations {
         RC_ICE_CAVERN_ENTRANCE_RED_ICE:    blue_fire()

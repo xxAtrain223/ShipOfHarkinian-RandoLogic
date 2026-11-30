@@ -1,3 +1,8 @@
+# In the kitchen, voiding out means getting caught by the guards.
+define can_collect_kitchen_soup_from_rafters():
+    trick(RT_VOIDOUT_COLLECTION) and
+    (bunny_hovers() or can_megajump() or can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX))
+
 # When Thieves' Hideout entrances are shuffled, getting caught by guards should behave like void outs to avoid logic headaches.
 
 define can_rescue_all_carpenters():

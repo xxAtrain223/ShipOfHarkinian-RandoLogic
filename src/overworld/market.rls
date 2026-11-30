@@ -1,3 +1,8 @@
+define can_open_treasure_chest_game_chest(requiredKeys: Int):
+    can_open_large_chest() and
+    ((setting(RSK_SHUFFLE_CHEST_MINIGAME) and small_keys(SCENE_TREASURE_BOX_SHOP, requiredKeys)) or
+    (not setting(RSK_SHUFFLE_CHEST_MINIGAME) and has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and can_use(RG_LENS_OF_TRUTH)))
+
 region RR_MARKET_ENTRANCE {
     name: "Market Entrance"
     scene: SCENE_MARKET_ENTRANCE_DAY

@@ -342,13 +342,6 @@ extend region RR_WATER_TEMPLE_MQ_3_JETS_ROOM_NO_SWITCH_SIDE {
 
 # overworld/castle_grounds
 
-define can_collect_castle_moat_torch():
-    can_use(RG_FAIRY_SLINGSHOT) and
-    (has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
-
-define can_collect_castle_moat_rupee():
-    has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void())
-
 extend region RR_HC_MOAT {
     locations {
         RC_HC_WONDER_LEFT_TORCH:  can_collect_castle_moat_torch()
@@ -548,11 +541,6 @@ extend region RR_SACRED_FOREST_MEADOW {
 }
 
 # overworld/thieves_hideout
-
-# In the kitchen, voiding out means getting caught by the guards.
-define can_collect_kitchen_soup_from_rafters():
-    trick(RT_VOIDOUT_COLLECTION) and
-    (bunny_hovers() or can_megajump() or can_melee_recoil_hover(RECOIL_HAMMER) or can_recoil_hover(RECOIL_MAX))
 
 extend region RR_TH_1_TORCH_CELL {
     locations {

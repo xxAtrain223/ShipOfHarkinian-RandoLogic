@@ -1,3 +1,9 @@
+define starts_with_unshuffled_zeldas_letter():
+    setting(RSK_STARTING_ZELDAS_LETTER) and not setting(RSK_SHUFFLE_ZELDAS_LETTER)
+
+define skips_talon_at_castle():
+    setting(RSK_SHUFFLE_WEIRD_EGG) is RO_WEIRD_EGG_SKIP_TALON
+
 region RR_ROOT {
     name: "Root"
     scene: SCENE_ID_MAX

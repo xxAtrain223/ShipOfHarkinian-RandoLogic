@@ -22,17 +22,6 @@ define has_boss_soul(item: Item):
 define can_open_overworld_door(key: Item):
 	not setting(RSK_LOCK_OVERWORLD_DOORS) or has(RG_SKELETON_KEY) or has(key)
 
-define can_open_treasure_chest_game_chest(requiredKeys: Int):
-	can_open_large_chest() and
-	((setting(RSK_SHUFFLE_CHEST_MINIGAME) and small_keys(SCENE_TREASURE_BOX_SHOP, requiredKeys)) or
-	(not setting(RSK_SHUFFLE_CHEST_MINIGAME) and has(RG_CHILD_WALLET) and has(RG_SPEAK_HYLIAN) and can_use(RG_LENS_OF_TRUTH)))
-
-define starts_with_unshuffled_zeldas_letter():
-	setting(RSK_STARTING_ZELDAS_LETTER) and not setting(RSK_SHUFFLE_ZELDAS_LETTER)
-
-define skips_talon_at_castle():
-	setting(RSK_SHUFFLE_WEIRD_EGG) is RO_WEIRD_EGG_SKIP_TALON
-
 define can_ground_jump(hasBombflower: Bool = false):
 	trick(RT_GROUND_JUMP) and can_standing_shield() and (can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))
 
@@ -53,9 +42,6 @@ define can_bunny_mega_jumpslash(hasBombflower: Bool = false):
 	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY) and bunny_hovers() and can_jumpslash() and
 	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
 
-define can_jump_from_spirit_hand_to_arch():
-	(can_jumpslash() and can_megajump(true) and effective_health() > 24) or can_bunny_mega_jumpslash()
-
 define can_megadive(fallDamage: Bool = true, hasBombflower: Bool = false):
 	trick(RT_DAMAGE_BOOST_SIMPLE) and (has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET))) and
 	(effective_health() > 16 or can_use(RG_NAYRUS_LOVE) or
@@ -68,20 +54,6 @@ define can_midair_damage_boost(hasBombflower: Bool = false):
 
 define can_open_underwater_chest():
 	trick(RT_OPEN_UNDERWATER_CHEST) and can_use(RG_IRON_BOOTS) and can_use(RG_HOOKSHOT) and has(RG_OPEN_CHEST)
-
-define forest_mq_ne_to_nw_via_well():
-	(((has(RG_CLIMB) and (flag(LOGIC_FOREST_DRAINED_WELL) or has(RG_BRONZE_SCALE))) or
-	  (is_adult() and can_use(RG_HOOKSHOT)) or can_use(RG_LONGSHOT)) and
-	 (flag(LOGIC_FOREST_DRAINED_WELL) or (can_use(RG_IRON_BOOTS) and water_timer() >= 16))) or
-	(has(RG_GOLDEN_SCALE) and has(RG_CLIMB) and water_timer() >= 16)
-
-define forest_mq_nw_to_ne_via_well():
-	has(RG_CLIMB) and
-	(flag(LOGIC_FOREST_DRAINED_WELL) or
-	 (water_timer() >= 16 and
-	  (has(RG_GOLDEN_SCALE) or
-	   (has(RG_BRONZE_SCALE) and
-	    (can_use(RG_IRON_BOOTS) or can_use(RG_LONGSHOT) or (trick(RT_FOREST_WELL_SWIM) and can_use(RG_HOOKSHOT)))))))
 
 # TODO CanDoGlitch is always false. Leaving this as never for now
 define can_equip_swap(itemName: Item):
@@ -130,66 +102,6 @@ define can_recoil_hover_from_actor(req: ActorRecoilRequirements):
 		ARECOIL_LONG:            can_use(RG_STICKS) or can_use(RG_BIGGORON_SWORD)
 		ARECOIL_LONG_AND_SHIELD: (can_use(RG_STICKS) or can_use(RG_BIGGORON_SWORD)) and can_standing_shield()
 		ARECOIL_MAX:             never
-	}
-
-define water_3f_central_to_high_emblem():
-	(is_adult() and can_use(RG_HOVER_BOOTS)) or can_middair_ground_jump() or can_megajump() or
-	((is_adult() or bunny_hood()) and trick(RT_WATER_HIGH_EMBLEM_JUMP)) or
-	((is_mq() or flag(LOGIC_WATER_SCARECROW)) and can_use(RG_HOOKSHOT))
-
-define water_rising_target_to_3f_central():
-	can_use(RG_LONGSHOT) or can_recoil_hover(RECOIL_HAMMER) or can_megajump(true)
-
-
-# Water level has 7 events that govern it's logic.
-# LOGIC_WATER_LOW, LOGIC_WATER_MIDDLE say that the player for sure can set the water to this level
-# the COULD varients of these 2, as well as LOGIC_WATER_HIGH instead check for if using those emblems would be possible
-# if the player had a specific water level and ZL
-# - LOGIC_WATER_COULD_LOW checks if the water level could be set low with water agnostic access
-# - LOGIC_WATER_COULD_MIDDLE checks if the water level could be set mid if it was set to low
-# - LOGIC_WATER_HIGH checks if the water level could be set high with water agnostic access,
-#   HIGH is the default, so we don't need to check if we can really set it, only that we could reset it if it was
-# changed out of logic
-# 
-# Extending from these 3, LOGIC_WATER_COULD_LOW_FROM_HIGH and LOGIC_WATER_COULD_HIGH_FROM_MID tell us if we can move
-# from 1 level to the next, without us first having to confirm we can always do the preceeding level first. These allow
-# us to check for conditions where we can complete a water level loop and reach any level from any level before we know
-# for sure we have real access. MIDDLE_EMBLEM always requires low water, so FROM_LOW is implied in
-# LOGIC_WATER_COULD_MIDDLE.
-# 
-# These exist because we can deduce we have access from knowing we always have access to a water level, and can then
-# change it as needed
-define water_level(level: WaterLevel):
-	match level {
-		WL_LOW: flag(LOGIC_WATER_LOW) or
-			# if we could get LOW from HIGH and HIGH from MID, then we can move to LOW from any water level
-			(flag(LOGIC_WATER_COULD_LOW_FROM_HIGH) and
-			(flag(LOGIC_WATER_COULD_HIGH_FROM_MID) or flag(LOGIC_WATER_HIGH)) and can_use(RG_ZELDAS_LULLABY))
-		WL_LOW_OR_MID: flag(LOGIC_WATER_LOW) or flag(LOGIC_WATER_MIDDLE) or
-			# The water level is either at HIGH, in which case we can set it to LOW, LOW, or MID, so we only
-			# have to check COULD_LOW and ZL
-			((flag(LOGIC_WATER_COULD_LOW_FROM_HIGH) or flag(LOGIC_WATER_LOW)) and can_use(RG_ZELDAS_LULLABY))
-		WL_MID: flag(LOGIC_WATER_MIDDLE) or
-			# LOGIC_WATER_COULD_MIDDLE is LOGIC_WATER_COULD_MIDDLE_FROM_LOW in practice, due to WL_LOW being a
-			# hard requirement for WL_MID
-			(flag(LOGIC_WATER_LOW) and flag(LOGIC_WATER_COULD_MIDDLE)) or
-			# If we have COULD_MIDDLE, we know we could move to LOW from HIGH,
-			# we're either already MID, on LOW can set MID, or on HIGH so you can set LOW and thus MID.
-			((flag(LOGIC_WATER_COULD_LOW_FROM_HIGH) or flag(LOGIC_WATER_COULD_LOW)) and
-			flag(LOGIC_WATER_COULD_MIDDLE) and can_use(RG_ZELDAS_LULLABY))
-		WL_HIGH:
-			# If we don't have ZL, we're stuck on high anyway, so we only need to check for if we can reset it to high
-			flag(LOGIC_WATER_HIGH) or
-			# If water is MID and we COULD_HIGH_FROM_MID, then if water is MID we can set it HIGH
-			# so we only need to check if we could make it MID from LOW
-			(flag(LOGIC_WATER_COULD_HIGH_FROM_MID) and flag(LOGIC_WATER_COULD_MIDDLE))
-		WL_HIGH_OR_MID:
-			# If we don't have ZL, we're stuck on high anyway, so we only need to check for if we can reset it to high
-			flag(LOGIC_WATER_MIDDLE) or flag(LOGIC_WATER_HIGH) or
-			# The water level is either at LOW, in which case COULD_MIDDLE can set it to MID, MID, or HIGH, so
-			# we only have to check COULD_MIDDLE if we don't have ZL, then we are at high, so we can skip that
-			# too
-			flag(LOGIC_WATER_COULD_MIDDLE)
 	}
 
 define has_bottle():
@@ -355,11 +267,6 @@ define can_use_projectile():
 	has_explosives() or can_use(RG_FAIRY_BOW) or can_use(RG_HOOKSHOT) or can_use(RG_FAIRY_SLINGSHOT) or
 	can_use(RG_BOOMERANG)
 
-define is_fire_loop_locked():
-	setting(RSK_KEYSANITY) is RO_DUNGEON_ITEM_LOC_ANYWHERE or
-	setting(RSK_KEYSANITY) is RO_DUNGEON_ITEM_LOC_OVERWORLD or
-	setting(RSK_KEYSANITY) is RO_DUNGEON_ITEM_LOC_ANY_DUNGEON
-
 define reach_scarecrow():
 	scarecrows_song() and can_use(RG_HOOKSHOT)
 
@@ -379,69 +286,6 @@ define is_reverse_access_possible():
 	setting(RSK_SHUFFLE_BOSS_ENTRANCES) is not RO_BOSS_ROOM_ENTRANCE_SHUFFLE_OFF and
 	((setting(RSK_DECOUPLED_ENTRANCES) and setting(RSK_SHUFFLE_BOSS_ENTRANCES) is RO_BOSS_ROOM_ENTRANCE_SHUFFLE_FULL) or
 	(setting(RSK_MIX_BOSS_ENTRANCES) and (setting(RSK_MIX_OVERWORLD_ENTRANCES) or setting(RSK_MIX_INTERIOR_ENTRANCES))))
-
-define dmc_upper_to_pots():
-	can_use(RG_HOVER_BOOTS) or bunny_hood() or (is_adult() and (flag(LOGIC_DMC_BOULDER) or trick(RT_DMC_BOULDER_SKIP)))
-
-define dmc_pots_to_pad():
-	can_use(RG_HOVER_BOOTS) or (bunny_hood() and (is_adult() or has(RG_CLIMB))) or can_use(RG_HOOKSHOT) or
-	can_megajump() or (is_adult() and
-	((can_shield() and trick(RT_DMC_BOLERO_JUMP) and has(RG_POWER_BRACELET)) or (has(RG_CLIMB) and can_midair_damage_boost())))
-
-define dmc_pad_to_pots():
-	(can_use(RG_HOVER_BOOTS) and (is_adult() or has(RG_CLIMB))) or can_use(RG_HOOKSHOT) or
-	(is_adult() and bunny_hood() and has(RG_CLIMB))
-
-define dmc_upper_to_pad():
-	(take_damage() and trick(RT_UNINTUITIVE_JUMPS) and
-	((is_adult() and reach_distant_scarecrow()) or
-	(((is_adult() and can_megajump(true)) or can_recoil_hover(RECOIL_MAX) or can_bunny_mega_jumpslash()) and effective_health() > 24))) or
-	can_megajump(true)
-
-define dmc_hover_to_poh():
-	(trick(RT_DMC_HOVER_BEAN_POH) and can_use(RG_HOVER_BOOTS)) or can_megajump() or
-	(is_adult() and (can_midair_damage_boost() or
-	(can_use(RG_BOMB_BAG) and can_use(RG_BOMBCHU_5) and can_standing_shield())))
-
-define dmc_pad_to_far_platform():
-	(is_adult() and (reach_distant_scarecrow() or can_recoil_hover(RECOIL_MAX))) or can_megajump(true)
-
-define dmc_bean_sprout_fairy():
-	is_child() and bean_planted(LOGIC_PLANT_DEATH_MOUNTAIN_CRATER_BEAN) and can_use(RG_SONG_OF_STORMS)
-
-define gv_bean_sprout_fairy():
-	is_child() and bean_planted(LOGIC_PLANT_GERUDO_VALLEY_BEAN) and can_use(RG_SONG_OF_STORMS)
-
-define zr_bean_sprout_fairy():
-	is_child() and bean_planted(LOGIC_PLANT_ZORAS_RIVER_BEAN) and can_use(RG_SONG_OF_STORMS)
-
-define lh_bean_sprout_fairy():
-	is_child() and bean_planted(LOGIC_PLANT_LAKE_HYLIA_BEAN) and can_use(RG_SONG_OF_STORMS)
-
-define zr_collect_underwater_wonder():
-	is_child() and (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
-
-define zr_collect_waterfall_rupee():
-	is_adult() and (has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG) or
-	(trick(RT_VOIDOUT_COLLECTION) and can_void()))
-
-define zr_break_and_collect_underwater_rock():
-	(can_use(RG_BOMBCHU_5) or (can_use(RG_BOMB_BAG) and trick(RT_BOMB_DETONATION)) or (is_adult() and has(RG_POWER_BRACELET))) and
-	(is_adult() or has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
-
-define gv_break_and_collect_underwater_rock():
-	(can_use(RG_BOMBCHU_5) or (can_use(RG_BOMB_BAG) and trick(RT_BOMB_DETONATION)) or (is_adult() and has(RG_POWER_BRACELET))) and
-	(is_adult() or has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG) or
-	(trick(RT_VOIDOUT_COLLECTION) and can_void() and has(RG_POWER_BRACELET)))
-
-define gv_collect_octorok_grotto_rupee(needsHovers: Bool):
-	has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or can_use(RG_BOOMERANG) or
-	(is_adult() and trick(RT_VOIDOUT_COLLECTION) and can_void() and (not needsHovers or can_use(RG_HOVER_BOOTS)))
-
-# `small_keys(scene, n ? a : b)` upstream; a rule can't be a ternary condition in the AP target,
-# so each branch is spelled out. `keys >= b` implies `keys >= a` whenever a < b, so this is equivalent.
-define spirit_explosive_key_logic():
-	(has_explosives() and small_keys(SCENE_SPIRIT_TEMPLE, 1)) or small_keys(SCENE_SPIRIT_TEMPLE, 2)
 
 # AP event identifiers do not share Shipwright's native enum offsets.
 define silver_puzzle_complete(item: Item):
@@ -470,58 +314,6 @@ define silver_puzzle_complete(item: Item):
 		RG_GANONS_CASTLE_MQ_SILVER_SHADOW:     flag(LOGIC_GANONS_CASTLE_MQ_SILVER_SHADOW)
 	} :
 	(setting(RSK_SHUFFLE_SILVER) is RO_SHUFFLE_SILVER_STARTWITH) ? always : has(item)
-
-define spirit_west_to_skull():
-	(is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or reach_scarecrow()
-
-define spirit_sun_block_south_ledge():
-	has(RG_POWER_BRACELET) or is_adult() or can_kill(RE_BEAMOS) or bunny_hovers() or
-	(can_use(RG_HOOKSHOT) and
-	(has_fire_source() or
-	(flag(LOGIC_SPIRIT_SUN_BLOCK_TORCH) and
-	(can_use(RG_STICKS) or (trick(RT_SPIRIT_SUN_CHEST) and can_use(RG_FAIRY_BOW))))))
-
-define spirit_east_to_switch():
-	(is_adult() and (trick(RT_SPIRIT_STATUE_JUMP) or bunny_hood())) or can_use(RG_HOVER_BOOTS) or
-	(can_use(RG_ZELDAS_LULLABY) and can_use(RG_HOOKSHOT)) or can_megajump()
-
-define mq_spirit_west_to_pots():
-	(is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or can_use(RG_SONG_OF_TIME)
-
-define mq_spirit_statue_to_sun_block():
-	(is_adult() or trick(RT_SPIRIT_MQ_SUN_BLOCK_SOT) or can_use(RG_SONG_OF_TIME) or
-	 can_use(RG_HOVER_BOOTS) or bunny_hood()) and has(RG_POWER_BRACELET)
-
-define mq_spirit_statue_south_door():
-	has_fire_source() or (trick(RT_SPIRIT_MQ_FROZEN_EYE) and can_use(RG_FAIRY_BOW) and
-	can_use(RG_SONG_OF_TIME) and (has(RG_CLIMB) or can_use(RG_HOOKSHOT)))
-
-define mq_spirit_4_key_colossus():
-	can_avoid(RE_BEAMOS, true, 4) and can_use(RG_SONG_OF_TIME) and can_jumpslash() and
-	(has(RG_POWER_BRACELET) or sunlight_arrows()) and
-	(trick(RT_LENS_SPIRIT_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_kill(RE_IRON_KNUCKLE) and can_use(RG_HOOKSHOT)
-
-define mq_spirit_4_key_west_hand():
-	can_use(RG_LONGSHOT) and mq_spirit_4_key_colossus()
-
-define could_mq_spirit_4_key_west_hand():
-	can_avoid(RE_BEAMOS, true, 4) and can_use(RG_SONG_OF_TIME) and
-	(has(RG_MASTER_SWORD) or has(RG_BIGGORON_SWORD) or has(RG_MEGATON_HAMMER)) and
-	(has(RG_POWER_BRACELET) or sunlight_arrows()) and
-	(trick(RT_LENS_SPIRIT_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_LONGSHOT)
-
-define outer_west_hand_logic():
-	has_explosives() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET) and
-	((has(RG_LONGSHOT) and small_keys(SCENE_SPIRIT_TEMPLE, 3)) or small_keys(SCENE_SPIRIT_TEMPLE, 5))
-
-define outer_west_hand_mq_logic():
-	mq_spirit_statue_to_sun_block() and
-	((could_mq_spirit_4_key_west_hand() and small_keys(SCENE_SPIRIT_TEMPLE, 4)) or small_keys(SCENE_SPIRIT_TEMPLE, 7))
-
-define statue_room_mq_key_logic():
-	((is_child() and flag(LOGIC_REVERSE_SPIRIT_CHILD) and can_hit_switch() and
-	(has(RG_CLIMB) or can_use(RG_LONGSHOT))) and small_keys(SCENE_SPIRIT_TEMPLE, 6)) or
-	small_keys(SCENE_SPIRIT_TEMPLE, 7)
 
 define wallet_capacity():
     has(RG_TYCOON_WALLET) ? 999 :

@@ -1,3 +1,37 @@
+define mq_spirit_west_to_pots():
+    (is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or can_use(RG_SONG_OF_TIME)
+
+define mq_spirit_statue_to_sun_block():
+    (is_adult() or trick(RT_SPIRIT_MQ_SUN_BLOCK_SOT) or can_use(RG_SONG_OF_TIME) or
+     can_use(RG_HOVER_BOOTS) or bunny_hood()) and has(RG_POWER_BRACELET)
+
+define mq_spirit_statue_south_door():
+    has_fire_source() or (trick(RT_SPIRIT_MQ_FROZEN_EYE) and can_use(RG_FAIRY_BOW) and
+    can_use(RG_SONG_OF_TIME) and (has(RG_CLIMB) or can_use(RG_HOOKSHOT)))
+
+define mq_spirit_4_key_colossus():
+    can_avoid(RE_BEAMOS, true, 4) and can_use(RG_SONG_OF_TIME) and can_jumpslash() and
+    (has(RG_POWER_BRACELET) or sunlight_arrows()) and
+    (trick(RT_LENS_SPIRIT_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_kill(RE_IRON_KNUCKLE) and can_use(RG_HOOKSHOT)
+
+define mq_spirit_4_key_west_hand():
+    can_use(RG_LONGSHOT) and mq_spirit_4_key_colossus()
+
+define could_mq_spirit_4_key_west_hand():
+    can_avoid(RE_BEAMOS, true, 4) and can_use(RG_SONG_OF_TIME) and
+    (has(RG_MASTER_SWORD) or has(RG_BIGGORON_SWORD) or has(RG_MEGATON_HAMMER)) and
+    (has(RG_POWER_BRACELET) or sunlight_arrows()) and
+    (trick(RT_LENS_SPIRIT_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_LONGSHOT)
+
+define outer_west_hand_mq_logic():
+    mq_spirit_statue_to_sun_block() and
+    ((could_mq_spirit_4_key_west_hand() and small_keys(SCENE_SPIRIT_TEMPLE, 4)) or small_keys(SCENE_SPIRIT_TEMPLE, 7))
+
+define statue_room_mq_key_logic():
+    ((is_child() and flag(LOGIC_REVERSE_SPIRIT_CHILD) and can_hit_switch() and
+    (has(RG_CLIMB) or can_use(RG_LONGSHOT))) and small_keys(SCENE_SPIRIT_TEMPLE, 6)) or
+    small_keys(SCENE_SPIRIT_TEMPLE, 7)
+
 region RR_SPIRIT_TEMPLE_MQ_FOYER {
     name: "Spirit Temple MQ Foyer"
     scene: SCENE_SPIRIT_TEMPLE

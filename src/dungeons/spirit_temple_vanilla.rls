@@ -1,3 +1,26 @@
+# `small_keys(scene, n ? a : b)` upstream; a rule can't be a ternary condition in the AP target,
+# so each branch is spelled out. `keys >= b` implies `keys >= a` whenever a < b, so this is equivalent.
+define spirit_explosive_key_logic():
+    (has_explosives() and small_keys(SCENE_SPIRIT_TEMPLE, 1)) or small_keys(SCENE_SPIRIT_TEMPLE, 2)
+
+define spirit_west_to_skull():
+    (is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or reach_scarecrow()
+
+define spirit_sun_block_south_ledge():
+    has(RG_POWER_BRACELET) or is_adult() or can_kill(RE_BEAMOS) or bunny_hovers() or
+    (can_use(RG_HOOKSHOT) and
+    (has_fire_source() or
+    (flag(LOGIC_SPIRIT_SUN_BLOCK_TORCH) and
+    (can_use(RG_STICKS) or (trick(RT_SPIRIT_SUN_CHEST) and can_use(RG_FAIRY_BOW))))))
+
+define spirit_east_to_switch():
+    (is_adult() and (trick(RT_SPIRIT_STATUE_JUMP) or bunny_hood())) or can_use(RG_HOVER_BOOTS) or
+    (can_use(RG_ZELDAS_LULLABY) and can_use(RG_HOOKSHOT)) or can_megajump()
+
+define outer_west_hand_logic():
+    has_explosives() and (has(RG_CLIMB) or can_use(RG_LONGSHOT)) and has(RG_POWER_BRACELET) and
+    ((has(RG_LONGSHOT) and small_keys(SCENE_SPIRIT_TEMPLE, 3)) or small_keys(SCENE_SPIRIT_TEMPLE, 5))
+
 region RR_SPIRIT_TEMPLE_FOYER {
     name: "Spirit Temple Foyer"
     scene: SCENE_SPIRIT_TEMPLE

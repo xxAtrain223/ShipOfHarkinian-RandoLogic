@@ -1,3 +1,6 @@
+define can_jump_from_spirit_hand_to_arch():
+    (can_jumpslash() and can_megajump(true) and effective_health() > 24) or can_bunny_mega_jumpslash()
+
 region RR_SPIRIT_TEMPLE_ENTRYWAY {
     name: "Spirit Temple Entryway"
     scene: SCENE_SPIRIT_TEMPLE

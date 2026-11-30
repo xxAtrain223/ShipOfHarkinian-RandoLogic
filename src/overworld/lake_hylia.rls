@@ -1,3 +1,6 @@
+define lh_bean_sprout_fairy():
+    is_child() and bean_planted(LOGIC_PLANT_LAKE_HYLIA_BEAN) and can_use(RG_SONG_OF_STORMS)
+
 region RR_LAKE_HYLIA {
     name: "Lake Hylia"
     scene: SCENE_LAKE_HYLIA

@@ -1,3 +1,17 @@
+define forest_mq_ne_to_nw_via_well():
+    (((has(RG_CLIMB) and (flag(LOGIC_FOREST_DRAINED_WELL) or has(RG_BRONZE_SCALE))) or
+      (is_adult() and can_use(RG_HOOKSHOT)) or can_use(RG_LONGSHOT)) and
+     (flag(LOGIC_FOREST_DRAINED_WELL) or (can_use(RG_IRON_BOOTS) and water_timer() >= 16))) or
+    (has(RG_GOLDEN_SCALE) and has(RG_CLIMB) and water_timer() >= 16)
+
+define forest_mq_nw_to_ne_via_well():
+    has(RG_CLIMB) and
+    (flag(LOGIC_FOREST_DRAINED_WELL) or
+     (water_timer() >= 16 and
+      (has(RG_GOLDEN_SCALE) or
+       (has(RG_BRONZE_SCALE) and
+        (can_use(RG_IRON_BOOTS) or can_use(RG_LONGSHOT) or (trick(RT_FOREST_WELL_SWIM) and can_use(RG_HOOKSHOT)))))))
+
 region RR_FOREST_TEMPLE_MQ_TREES {
     name: "Forest Temple MQ Trees"
     scene: SCENE_FOREST_TEMPLE

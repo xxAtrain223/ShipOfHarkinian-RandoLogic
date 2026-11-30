@@ -1,3 +1,10 @@
+define can_collect_castle_moat_torch():
+    can_use(RG_FAIRY_SLINGSHOT) and
+    (has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
+
+define can_collect_castle_moat_rupee():
+    has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+
 region RR_CASTLE_GROUNDS {
     name: "Castle Grounds"
     scene: SCENE_OUTSIDE_GANONS_CASTLE

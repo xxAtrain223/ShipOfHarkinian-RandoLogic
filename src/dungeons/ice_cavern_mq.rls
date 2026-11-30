@@ -1,3 +1,6 @@
+define ice_cavern_mq_thaw_scarecrow_ice():
+    setting(RSK_BLUE_FIRE_ARROWS) and can_use(RG_ICE_ARROWS) and can_use(RG_BOOMERANG)
+
 region RR_ICE_CAVERN_MQ_BEGINNING {
     name: "Ice Cavern MQ Beginning"
     scene: SCENE_ICE_CAVERN

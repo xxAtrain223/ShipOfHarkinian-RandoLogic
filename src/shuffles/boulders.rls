@@ -40,11 +40,6 @@ extend region RR_BOTW_MQ_PIT_CAGE {
 
 # dungeons/deku_tree
 
-define deku_tree_mq_collect_boulder_from_compass_room():
-    can_use(RG_BOOMERANG) and
-    any_age(can_use(RG_BOMBCHU_5) or
-            (can_use(RG_BOMB_BAG) and (can_use(RG_SONG_OF_TIME) or bunny_hood() or is_adult() or can_use(RG_HOVER_BOOTS))))
-
 extend region RR_DEKU_TREE_MQ_COMPASS_ROOM {
     locations {
         RC_DEKU_TREE_MQ_BOULDER_1: deku_tree_mq_collect_boulder_from_compass_room()

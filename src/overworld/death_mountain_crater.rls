@@ -12,6 +12,36 @@
 # RANDOTODO: when randomised entrances can be in more than 1 region, make it so the player can
 # always turn around and go back the way they came.
 
+define dmc_upper_to_pots():
+    can_use(RG_HOVER_BOOTS) or bunny_hood() or (is_adult() and (flag(LOGIC_DMC_BOULDER) or trick(RT_DMC_BOULDER_SKIP)))
+
+define dmc_pots_to_pad():
+    can_use(RG_HOVER_BOOTS) or (bunny_hood() and (is_adult() or has(RG_CLIMB))) or can_use(RG_HOOKSHOT) or
+    can_megajump() or (is_adult() and
+                      ((can_shield() and trick(RT_DMC_BOLERO_JUMP) and has(RG_POWER_BRACELET)) or
+                       (has(RG_CLIMB) and can_midair_damage_boost())))
+
+define dmc_pad_to_pots():
+    (can_use(RG_HOVER_BOOTS) and (is_adult() or has(RG_CLIMB))) or can_use(RG_HOOKSHOT) or
+    (is_adult() and bunny_hood() and has(RG_CLIMB))
+
+define dmc_upper_to_pad():
+    (take_damage() and trick(RT_UNINTUITIVE_JUMPS) and
+     ((is_adult() and reach_distant_scarecrow()) or
+      (((is_adult() and can_megajump(true)) or can_recoil_hover(RECOIL_MAX) or can_bunny_mega_jumpslash()) and effective_health() > 24))) or
+    can_megajump(true)
+
+define dmc_hover_to_poh():
+    (trick(RT_DMC_HOVER_BEAN_POH) and can_use(RG_HOVER_BOOTS)) or can_megajump() or
+    (is_adult() and (can_midair_damage_boost() or
+                     (can_use(RG_BOMB_BAG) and can_use(RG_BOMBCHU_5) and can_standing_shield())))
+
+define dmc_pad_to_far_platform():
+    (is_adult() and (reach_distant_scarecrow() or can_recoil_hover(RECOIL_MAX))) or can_megajump(true)
+
+define dmc_bean_sprout_fairy():
+    is_child() and bean_planted(LOGIC_PLANT_DEATH_MOUNTAIN_CRATER_BEAN) and can_use(RG_SONG_OF_STORMS)
+
 region RR_DMC_UPPER_ENTRY {
     name: "DMC Upper Entry"
     scene: SCENE_DEATH_MOUNTAIN_CRATER
