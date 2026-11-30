@@ -45,12 +45,12 @@ define can_middair_ground_jump(hasBombflower: Bool = false):
 	(can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))
 
 define can_megajump(needsBunny: Bool = false, hasBombflower: Bool = false):
-	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and
+	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY) and
 	(bunny_hood() or (not needsBunny and trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_HOVER_BOOTS))) and
 	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
 
 define can_bunny_mega_jumpslash(hasBombflower: Bool = false):
-	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and bunny_hovers() and can_jumpslash() and
+	trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY) and bunny_hovers() and can_jumpslash() and
 	(has_explosives() or (hasBombflower and has(RG_GORONS_BRACELET)))
 
 define can_jump_from_spirit_hand_to_arch():
@@ -62,7 +62,7 @@ define can_megadive(fallDamage: Bool = true, hasBombflower: Bool = false):
 	(effective_health() > 8 and (fallDamage or can_use(RG_BOTTLE_WITH_FAIRY))))
 
 define can_midair_damage_boost(hasBombflower: Bool = false):
-	trick(RT_DAMAGE_BOOST_SIMPLE) and can_jumpslash() and take_damage(false) and
+	trick(RT_DAMAGE_BOOST_SIMPLE) and can_jumpslash() and take_damage(DAMAGE_NO_FAIRY) and
 	(can_use(RG_BOMBCHU_5) or
 	(can_standing_shield() and (can_use(RG_BOMB_BAG) or (hasBombflower and has(RG_GORONS_BRACELET)))))
 
@@ -119,7 +119,7 @@ define can_melee_recoil_hover(req: RecoilRequirements):
 define can_recoil_hover(req: RecoilRequirements, bombFlower: Bool = false):
 	can_melee_recoil_hover(req) or
 	(can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
-	 trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false) and
+	 trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY) and
 	 (has_explosives() or (bombFlower and has(RG_GORONS_BRACELET))))
 
 define can_recoil_hover_from_actor(req: ActorRecoilRequirements):
@@ -295,8 +295,9 @@ define call_gossip_fairy_except_suns():
 define call_gossip_fairy():
 	call_gossip_fairy_except_suns() or can_use(RG_SUNS_SONG)
 
-define take_damage(allowFairy: Bool = true):
-	(allowFairy and can_use(RG_BOTTLE_WITH_FAIRY)) or effective_health() > 8 or can_use(RG_NAYRUS_LOVE)
+define take_damage(allowance: DamageAllowance = DAMAGE_ANY):
+	((allowance is not DAMAGE_NO_FAIRY) and can_use(RG_BOTTLE_WITH_FAIRY)) or
+	effective_health() > 8 or can_use(RG_NAYRUS_LOVE)
 
 define can_open_bomb_grotto():
 	blast_or_smash() and (has(RG_STONE_OF_AGONY) or trick(RT_GROTTOS_WITHOUT_AGONY))

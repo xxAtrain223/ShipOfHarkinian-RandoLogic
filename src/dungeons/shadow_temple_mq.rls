@@ -20,7 +20,7 @@ region RR_SHADOW_TEMPLE_MQ_SPINNER_ROOM {
                                                              (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)))) and
                                                     (can_use(RG_HOVER_BOOTS) or (is_adult() and bunny_hood()) or can_megajump() or
                                                      any_age(can_use(RG_FIRE_ARROWS)) or
-                                                     (trick(RT_DAMAGE_BOOST_SIMPLE) and can_use(RG_BOMBCHU_5) and take_damage(false) and
+                                                     (trick(RT_DAMAGE_BOOST_SIMPLE) and can_use(RG_BOMBCHU_5) and take_damage(DAMAGE_NO_FAIRY) and
                                                       can_standing_shield()) or
                                                      (trick(RT_SHADOW_MQ_GAP) and can_use(RG_LONGSHOT) and can_jumpslash_except_hammer()))
         RR_SHADOW_TEMPLE_MQ_WHISPERING_WALLS_START: any_age(has_explosives()) and small_keys(SCENE_SHADOW_TEMPLE, 6) and
@@ -228,7 +228,7 @@ region RR_SHADOW_TEMPLE_MQ_STONE_UMBRELLA_ROOM {
         RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT:       any_age(trick(RT_VISIBLE_COLLISION) or can_hit_switch())
         # Assuming the known setup for RT_SHADOW_UMBRELLA, probably possible without sword + shield
         RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA: trick(RT_SHADOW_UMBRELLA_CLIP) or
-                                                  (trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false)) or
+                                                  (trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY)) or
                                                   (is_adult() and
                                                    (has(RG_GORONS_BRACELET) or
                                                     (trick(RT_SHADOW_UMBRELLA_HOVER) and can_use(RG_HOVER_BOOTS) and

@@ -981,7 +981,7 @@ extend region RR_KOKIRI_FOREST {
         RC_KF_GS_HOUSE_OF_TWINS:    is_adult() and can_get_night_time_gs() and
                                     (can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
                                      (((trick(RT_KF_ADULT_GS) and can_use(RG_HOVER_BOOTS)) or
-                                       (trick(RT_DAMAGE_BOOST_SIMPLE) and has_explosives() and take_damage(false))) and
+                                       (trick(RT_DAMAGE_BOOST_SIMPLE) and has_explosives() and take_damage(DAMAGE_NO_FAIRY))) and
                                       can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH)))
     }
 }

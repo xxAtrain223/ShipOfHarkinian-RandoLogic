@@ -51,6 +51,12 @@ enum ActorRecoilRequirements {
     ARECOIL_MAX
 }
 
+enum DamageAllowance {
+    DAMAGE_ANY,
+    DAMAGE_NO_FAIRY,
+    DAMAGE_MAX
+}
+
 extern define setting(key: Setting) -> Int
 extern define has(item: Item) -> Bool
 extern define item_use_allowed(item: Item) -> Bool

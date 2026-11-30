@@ -172,7 +172,7 @@ region RR_SHADOW_TEMPLE_STONE_UMBRELLA {
     exits {
         RR_SHADOW_TEMPLE_LOWER_HUGE_PIT:       trick(RT_VISIBLE_COLLISION)
         RR_SHADOW_TEMPLE_STONE_UMBRELLA_UPPER: trick(RT_SHADOW_UMBRELLA_CLIP) or
-                                               (trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(false)) or
+                                               (trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage(DAMAGE_NO_FAIRY)) or
                                                (is_adult() and
                                                 ((trick(RT_SHADOW_UMBRELLA_HOVER) and can_use(RG_HOVER_BOOTS)) or has(RG_GORONS_BRACELET)))
     }
