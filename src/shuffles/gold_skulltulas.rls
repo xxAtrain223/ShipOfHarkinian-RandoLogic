@@ -353,11 +353,14 @@ extend region RR_ICE_CAVERN_COMPASS_ROOM {
 extend region RR_ICE_CAVERN_BLOCK_ROOM {
     locations {
         # trick involves backflip, could be merged into general trick
-        RC_ICE_CAVERN_GS_PUSH_BLOCK_ROOM: hookshot_or_boomerang() or (trick(RT_ICE_BLOCK_GS) and is_adult() and can_use(RG_HOVER_BOOTS) and can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH))
+        RC_ICE_CAVERN_GS_PUSH_BLOCK_ROOM: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                          (can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) and
+                                           ((trick(RT_ICE_BLOCK_GS) and is_adult() and can_use(RG_HOVER_BOOTS)) or
+                                            (is_adult() ? can_megajump() : can_megajump(true))))
     }
 }
 
-extend region RR_ICE_CAVERN_BEFORE_FINAL_ROOM {
+extend region RR_ICE_CAVERN_AFTER_BLOCK_ROOM {
     locations {
         # Assumes RR_ICE_CAVERN_BLOCK_ROOM access
         RC_ICE_CAVERN_GS_PUSH_BLOCK_ROOM: trick(RT_ICE_BLOCK_GS) and is_adult() and can_use(RG_HOVER_BOOTS) and blue_fire() and has(RG_POWER_BRACELET)
@@ -367,8 +370,15 @@ extend region RR_ICE_CAVERN_BEFORE_FINAL_ROOM {
 extend region RR_ICE_CAVERN_MQ_SCARECROW_ROOM {
     locations {
         # Implies being able to kill the skull if you hit the switch
-        RC_ICE_CAVERN_MQ_GS_ICE_BLOCK: (blue_fire() and has(RG_POWER_BRACELET) and can_kill(RE_GOLD_SKULLTULA)) or can_hit_switch(is_adult() ? ED_LONG_JUMPSLASH : ED_BOMB_THROW)
-        RC_ICE_CAVERN_MQ_GS_SCARECROW: reach_scarecrow() or (is_adult() and (can_use(RG_LONGSHOT) or can_ground_jump() or trick(RT_SLIDE_JUMP)))
+        RC_ICE_CAVERN_MQ_GS_ICE_BLOCK: (blue_fire() and has(RG_POWER_BRACELET) and can_kill(RE_GOLD_SKULLTULA)) or
+                                       (is_adult() ? can_hit_switch(ED_LONG_JUMPSLASH) : can_hit_switch(ED_BOMB_THROW))
+        RC_ICE_CAVERN_MQ_GS_SCARECROW: (is_adult() or can_use(RG_HOVER_BOOTS)) and can_use(RG_LONGSHOT)
+    }
+}
+
+extend region RR_ICE_CAVERN_MQ_SCARECROW_NOOK {
+    locations {
+        RC_ICE_CAVERN_MQ_GS_SCARECROW: can_kill(RE_GOLD_SKULLTULA)
     }
 }
 

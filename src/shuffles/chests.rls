@@ -832,37 +832,38 @@ extend region RR_GERUDO_TRAINING_GROUND_MQ_DINOLFOS_ROOM {
 
 extend region RR_ICE_CAVERN_MAP_ROOM {
     locations {
-        RC_ICE_CAVERN_MAP_CHEST: blue_fire() and has(RG_OPEN_CHEST)
+        RC_ICE_CAVERN_MAP_CHEST: blue_fire() and can_open_large_chest()
     }
 }
 
 extend region RR_ICE_CAVERN_COMPASS_ROOM {
     locations {
-        RC_ICE_CAVERN_COMPASS_CHEST: (is_child() or can_clear_stalagmite() or trick(RT_ICE_STALAGMITE_CLIP)) and blue_fire() and has(RG_OPEN_CHEST)
+        RC_ICE_CAVERN_COMPASS_CHEST: (is_child() or can_clear_stalagmite() or trick(RT_ICE_STALAGMITE_CLIP)) and
+                                     blue_fire() and can_open_large_chest()
     }
 }
 
 extend region RR_ICE_CAVERN_FINAL_ROOM {
     locations {
-        RC_ICE_CAVERN_IRON_BOOTS_CHEST: any_age(can_kill(RE_WOLFOS)) and has(RG_OPEN_CHEST)
+        RC_ICE_CAVERN_IRON_BOOTS_CHEST: any_age(can_kill(RE_WOLFOS)) and can_open_large_chest()
     }
 }
 
 extend region RR_ICE_CAVERN_MQ_MAP_ROOM {
     locations {
-        RC_ICE_CAVERN_MQ_MAP_CHEST: blue_fire() and any_age(can_hit_switch()) and has(RG_OPEN_CHEST)
+        RC_ICE_CAVERN_MQ_MAP_CHEST: blue_fire() and any_age(can_hit_switch()) and can_open_large_chest()
     }
 }
 
 extend region RR_ICE_CAVERN_MQ_COMPASS_ROOM {
     locations {
-        RC_ICE_CAVERN_MQ_COMPASS_CHEST: has(RG_OPEN_CHEST)
+        RC_ICE_CAVERN_MQ_COMPASS_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_ICE_CAVERN_MQ_STALFOS_ROOM {
     locations {
-        RC_ICE_CAVERN_MQ_IRON_BOOTS_CHEST: can_kill(RE_STALFOS) and has(RG_OPEN_CHEST)
+        RC_ICE_CAVERN_MQ_IRON_BOOTS_CHEST: can_kill(RE_STALFOS) and can_open_large_chest()
     }
 }
 

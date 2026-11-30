@@ -332,7 +332,7 @@ extend region RR_GERUDO_TRAINING_GROUND_DINALFOS {
 
 extend region RR_ICE_CAVERN_BEGINNING {
     locations {
-        RC_ICE_CAVERN_LOBBY_RUPEE: blue_fire() # can get with rang trick
+        RC_ICE_CAVERN_LOBBY_RUPEE: ice_cavern_free_frozen_rupee()
     }
 }
 
@@ -358,7 +358,7 @@ extend region RR_ICE_CAVERN_BLOCK_ROOM {
     }
 }
 
-extend region RR_ICE_CAVERN_BLOCK_ROOM_BLUE_FIRE {
+extend region RR_ICE_CAVERN_FIRE_NOOK {
     locations {
         RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_1: can_use(RG_SONG_OF_TIME)
         RC_ICE_CAVERN_SLIDING_BLOCK_RUPEE_2: can_use(RG_SONG_OF_TIME)

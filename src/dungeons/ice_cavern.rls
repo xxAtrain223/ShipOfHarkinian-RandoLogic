@@ -1,3 +1,6 @@
+define ice_cavern_free_frozen_rupee():
+    blue_fire() or (trick(RT_VISIBLE_COLLISION) and can_jumpslash())
+
 region RR_ICE_CAVERN_ENTRYWAY {
     name: "Ice Cavern Entryway"
     scene: SCENE_ICE_CAVERN

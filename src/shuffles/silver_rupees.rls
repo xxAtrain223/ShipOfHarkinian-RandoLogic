@@ -133,6 +133,38 @@ extend region RR_GERUDO_TRAINING_GROUND_MQ_UNDERWATER {
     }
 }
 
+# dungeons/ice_cavern
+
+extend region RR_ICE_CAVERN_HUB {
+    locations {
+        RC_ICE_CAVERN_ICICLES_BLADE_SILVER:  can_clear_stalagmite()
+        RC_ICE_CAVERN_W_INNER_BLADE_SILVER:  always
+        RC_ICE_CAVERN_OUTER_BLADE_SILVER:    always
+        RC_ICE_CAVERN_E_INNER_BLADE_SILVER:  always
+        RC_ICE_CAVERN_AIRBORNE_BLADE_SILVER: is_adult()
+    }
+}
+
+extend region RR_ICE_CAVERN_BLOCK_ROOM {
+    locations {
+        RC_ICE_CAVERN_LOWER_BLOCK_SILVER:   always
+        RC_ICE_CAVERN_NEAR_BLOCK_SILVER:    ice_cavern_reach_block_rupees()
+        RC_ICE_CAVERN_NEAR_GS_BLOCK_SILVER: ice_cavern_reach_block_rupees()
+    }
+}
+
+extend region RR_ICE_CAVERN_FIRE_NOOK {
+    locations {
+        RC_ICE_CAVERN_NEAR_FIRE_BLOCK_SILVER: always
+    }
+}
+
+extend region RR_ICE_CAVERN_ICE_NOOK {
+    locations {
+        RC_ICE_CAVERN_FROZEN_BLOCK_SILVER: ice_cavern_free_frozen_rupee()
+    }
+}
+
 # dungeons/shadow_temple
 
 extend region RR_SHADOW_TEMPLE_SPINNING_BLADES {
