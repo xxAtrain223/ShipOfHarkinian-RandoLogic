@@ -560,27 +560,32 @@ extend region RR_SHADOW_TEMPLE_MQ_BOSS_DOOR {
 
 extend region RR_SPIRIT_TEMPLE_RUPEE_BRIDGE_NORTH {
     locations {
-        # possible to collect without lowering fence, should be a trick
-        RC_SPIRIT_TEMPLE_GS_METAL_FENCE: flag(LOGIC_SPIRIT_SILVER_RUPEE_BRIDGE) and can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and has(RG_CLIMB)
+        # possible to collect by climbing around token without lowering fence, should be a trick. boomerang can grab through fence
+        RC_SPIRIT_TEMPLE_GS_METAL_FENCE: silver_puzzle_complete(RG_SPIRIT_SILVER_CHILD) and can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and
+                                         has(RG_CLIMB)
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_RUPEE_BRIDGE_SOUTH {
     locations {
-        RC_SPIRIT_TEMPLE_GS_METAL_FENCE: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG)
+        # if you try to walk over with hover boots you fall down, but recoil momentum seems to make you stick.
+        RC_SPIRIT_TEMPLE_GS_METAL_FENCE: can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) or
+                                         (can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW) and has(RG_CLIMB) and
+                                          (can_megajump() or can_bomb_recoil_hover() or
+                                           can_recoil_hover_from_actor(ARECOIL_SHORT)))
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F {
     locations {
         RC_SPIRIT_TEMPLE_GS_SUN_ON_FLOOR_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F, can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG), false,
-                                                             RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, can_kill(RE_GOLD_SKULLTULA, take_damage() ? ED_SHORT_JUMPSLASH: ED_BOMB_THROW))
+                                                             RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, (take_damage() ? can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) : can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)))
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F {
     locations {
-        RC_SPIRIT_TEMPLE_GS_SUN_ON_FLOOR_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, can_kill(RE_GOLD_SKULLTULA, take_damage() ? ED_SHORT_JUMPSLASH : ED_BOMB_THROW), false,
+        RC_SPIRIT_TEMPLE_GS_SUN_ON_FLOOR_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F, (take_damage() ? can_kill(RE_GOLD_SKULLTULA, ED_SHORT_JUMPSLASH) : can_kill(RE_GOLD_SKULLTULA, ED_BOMB_THROW)), false,
                                                              RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_1F, can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG))
     }
 }
@@ -625,7 +630,7 @@ extend region RR_SPIRIT_TEMPLE_SKULLTULA_STAIRS {
 extend region RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM {
     locations {
         # RT_SPIRIT_MQ_SUN_BLOCK_GS should probably be expanded to cover all ground based methods, as it can be hit with longshot because the skull hitbox is larger than the model
-        RC_SPIRIT_TEMPLE_MQ_GS_SUN_BLOCK_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM, (can_use(RG_HOOKSHOT) and (has(RG_POWER_BRACELET) or sunlight_arrows())) or
+        RC_SPIRIT_TEMPLE_MQ_GS_SUN_BLOCK_ROOM: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM, (can_get_drop(RE_GOLD_SKULLTULA, ED_BOOMERANG) and (has(RG_POWER_BRACELET) or sunlight_arrows())) or
                                                                                                  (trick(RT_SPIRIT_MQ_SUN_BLOCK_GS) and can_use(RG_BOOMERANG)))
     }
 }

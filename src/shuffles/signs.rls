@@ -37,6 +37,22 @@ extend region RR_SHADOW_TEMPLE_MQ_UPPER_STONE_UMBRELLA {
     }
 }
 
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_FOYER {
+    locations {
+        RC_SPIRIT_TEMPLE_LEFT_SNAKE_STATUE:  can_read()
+        RC_SPIRIT_TEMPLE_RIGHT_SNAKE_STATUE: can_read()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_FOYER {
+    locations {
+        RC_SPIRIT_TEMPLE_LEFT_SNAKE_STATUE:  can_read()
+        RC_SPIRIT_TEMPLE_RIGHT_SNAKE_STATUE: can_read()
+    }
+}
+
 # overworld/castle_grounds
 
 extend region RR_HC_PAST_GATE {

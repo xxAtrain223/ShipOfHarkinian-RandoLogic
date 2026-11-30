@@ -160,7 +160,7 @@ region RR_SHADOW_TEMPLE_LOWER_HUGE_PIT {
     exits {
         RR_SHADOW_TEMPLE_UPPER_HUGE_PIT:            is_adult() or can_jumpslash() or can_use(RG_HOVER_BOOTS) or bunny_hood()
         RR_SHADOW_TEMPLE_LOWER_HUGE_PIT_DOOR_LEDGE: (trick(RT_LENS_SHADOW_PLATFORM) and trick(RT_LENS_SHADOW)) or can_use(RG_LENS_OF_TRUTH)
-        RR_SHADOW_TEMPLE_STONE_UMBRELLA:            has(RG_SHADOW_SILVER_PIT)
+        RR_SHADOW_TEMPLE_STONE_UMBRELLA:            silver_puzzle_complete(RG_SHADOW_SILVER_PIT)
     }
 }
 
@@ -248,7 +248,7 @@ region RR_SHADOW_TEMPLE_FLOOR_SPIKES_W_DOOR {
     scene: SCENE_SHADOW_TEMPLE
 
     exits {
-        RR_SHADOW_TEMPLE_SKULL_JAR:         has(RG_SHADOW_SILVER_SPIKES)
+        RR_SHADOW_TEMPLE_SKULL_JAR:         silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES)
         RR_SHADOW_TEMPLE_FLOOR_SPIKES_ROOM: trick(RT_LENS_SHADOW) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
                                             can_use(RG_GORON_TUNIC) or take_damage()
     }

@@ -976,7 +976,7 @@ extend region RR_SHADOW_TEMPLE_COMPASS_ROOM {
 
 extend region RR_SHADOW_TEMPLE_SPINNING_BLADES {
     locations {
-        RC_SHADOW_TEMPLE_EARLY_SILVER_RUPEE_CHEST: has(RG_SHADOW_SILVER_BLADES) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_EARLY_SILVER_RUPEE_CHEST: silver_puzzle_complete(RG_SHADOW_SILVER_BLADES) and has(RG_OPEN_CHEST)
     }
 }
 
@@ -1057,7 +1057,7 @@ extend region RR_SHADOW_TEMPLE_MQ_B2_GIBDO_ROOM {
 
 extend region RR_SHADOW_TEMPLE_MQ_B2_SPINNING_BLADE_ROOM {
     locations {
-        RC_SHADOW_TEMPLE_MQ_MAP_CHEST: can_pass(RE_BIG_SKULLTULA) and has(RG_SHADOW_SILVER_BLADES) and can_open_large_chest()
+        RC_SHADOW_TEMPLE_MQ_MAP_CHEST: can_pass(RE_BIG_SKULLTULA) and silver_puzzle_complete(RG_SHADOW_SILVER_BLADES) and can_open_large_chest()
     }
 }
 
@@ -1072,15 +1072,15 @@ extend region RR_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_ROOM {
         # RT_SHADOW_MQ_INVISIBLE_BLADES does not work with NL as like-likes will not swallow you, likewise like-likes will not spit you with a fairy revive
         # you take half a heart from a spit out
         # Child is too small to get hit by the blades doesn't need the trick or lens for dodging them
-        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_VISIBLE_CHEST:   has(RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES) and has(RG_OPEN_CHEST)
-        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_INVISIBLE_CHEST: has(RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES) and
+        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_VISIBLE_CHEST:   silver_puzzle_complete(RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_MQ_INVISIBLE_BLADES_INVISIBLE_CHEST: silver_puzzle_complete(RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES) and
                                                               (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and has(RG_OPEN_CHEST)
     }
 }
 
 extend region RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT {
     locations {
-        RC_SHADOW_TEMPLE_MQ_BEAMOS_SILVER_RUPEES_CHEST: has(RG_SHADOW_SILVER_PIT) and has(RG_OPEN_CHEST)
+        RC_SHADOW_TEMPLE_MQ_BEAMOS_SILVER_RUPEES_CHEST: silver_puzzle_complete(RG_SHADOW_SILVER_PIT) and has(RG_OPEN_CHEST)
     }
 }
 
@@ -1163,7 +1163,9 @@ extend region RR_SPIRIT_TEMPLE_SUN_ON_FLOOR_2F {
 
 extend region RR_SPIRIT_TEMPLE_SAND_PIT {
     locations {
-        RC_SPIRIT_TEMPLE_COMPASS_CHEST: can_use(RG_ZELDAS_LULLABY) and (can_use(RG_HOOKSHOT) or (trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_HOVER_BOOTS) and can_use(RG_MEGATON_HAMMER))) and has(RG_OPEN_CHEST)
+        # bunnyhovers works as adult if you run against the wall, but it's unintuitive
+        RC_SPIRIT_TEMPLE_COMPASS_CHEST: can_use(RG_ZELDAS_LULLABY) and can_open_large_chest() and
+                                        (can_use(RG_HOOKSHOT) or can_hammer_or_bomb_recoil_hover() or can_megajump(true))
     }
 }
 
@@ -1184,48 +1186,53 @@ extend region RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD {
     locations {
         # Assumes RR_SPIRIT_TEMPLE_STATUE_ROOM access
         RC_SPIRIT_TEMPLE_MAP_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, has_fire_source_with_torch() or (trick(RT_SPIRIT_MAP_CHEST) and can_use(RG_FAIRY_BOW)), false,
-                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM, has_fire_source()) and has(RG_OPEN_CHEST)
+                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM_ADULT, has_fire_source_with_torch(),
+                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM, has_fire_source()) and
+                                    can_open_large_chest()
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_STATUE_ROOM {
     locations {
         RC_SPIRIT_TEMPLE_MAP_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_STATUE_ROOM, has_fire_source(), false,
-                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, has_fire_source_with_torch() or (trick(RT_SPIRIT_MAP_CHEST) and can_use(RG_FAIRY_BOW))) and has(RG_OPEN_CHEST)
+                                                  RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD, has_fire_source_with_torch() or (trick(RT_SPIRIT_MAP_CHEST) and can_use(RG_FAIRY_BOW))) and
+                                    can_open_large_chest()
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE {
     locations {
-        RC_SPIRIT_TEMPLE_SUN_BLOCK_ROOM_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE,
-                                                             has_fire_source() or
-                                                             (flag(LOGIC_SPIRIT_SUN_BLOCK_TORCH) and
-                                                              (can_use(RG_STICKS) or (trick(RT_SPIRIT_SUN_CHEST) and can_use(RG_FAIRY_BOW))))) and has(RG_OPEN_CHEST)
+        # Spawning the chest to get here is accounted for in movement logic, so we only need to confirm it can be spawned here
+        RC_SPIRIT_TEMPLE_SUN_BLOCK_ROOM_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE, has_fire_source() or
+                                                                                                     (silver_puzzle_complete(RG_SPIRIT_SILVER_SUN) and
+                                                                                                      (can_use(RG_STICKS) or (trick(RT_SPIRIT_SUN_CHEST) and can_use(RG_FAIRY_BOW))))) and
+                                               has(RG_OPEN_CHEST)
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND {
     locations {
-        RC_SPIRIT_TEMPLE_SILVER_GAUNTLETS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND, has(RG_OPEN_CHEST))
+        RC_SPIRIT_TEMPLE_SILVER_GAUNTLETS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_OUTER_RIGHT_HAND, can_open_large_chest())
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_INNER_LEFT_HAND {
     locations {
         # Assumes RR_SPIRIT_TEMPLE_INNER_WEST_HAND access via RR_SPIRIT_TEMPLE_STATUE_ROOM_CHILD and RR_SPIRIT_TEMPLE_STATUE_ROOM.
-        RC_SPIRIT_TEMPLE_STATUE_ROOM_HAND_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_INNER_LEFT_HAND, can_use(RG_ZELDAS_LULLABY) and (has(RG_CLIMB) or can_use(RG_HOOKSHOT)) and has(RG_OPEN_CHEST))
-    }
-}
-
-extend region RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH {
-    locations {
-        RC_SPIRIT_TEMPLE_STATUE_ROOM_NORTHEAST_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_SHORTCUT_SWITCH, can_use(RG_ZELDAS_LULLABY) and has(RG_OPEN_CHEST))
-    }
-}
-
-extend region RR_SPIRIT_TEMPLE_4_ARMOS {
-    locations {
-        RC_SPIRIT_TEMPLE_NEAR_FOUR_ARMOS_CHEST: (can_use(RG_MIRROR_SHIELD) or sunlight_arrows()) and has_explosives() and has(RG_OPEN_CHEST)
+        # If entering via the statue's head, there's a scenario where RC_SPIRIT_TEMPLE_STATUE_ROOM_HAND_CHEST can be reached without being able to go from 1 hand to the other
+        # This involves using limited means to reach the left hand, playing ZL, dying, then on respawn jumping to the other hand for the chest
+        # Both reloading a save and using FW reload the temp flags and despawn the chest.
+        # In addition to being obtuse however there is no reliable, itemless way to die in this room, as the only enemies that can be reached with no items are pots that do 1 hit, break and likely give you a heart to replace it
+        # because of all of this, it would be a trick
+        RC_SPIRIT_TEMPLE_STATUE_ROOM_HAND_CHEST:      spirit_shared(RR_SPIRIT_TEMPLE_INNER_LEFT_HAND, can_use(RG_ZELDAS_LULLABY) and
+                                                                    has(RG_OPEN_CHEST) and
+                                                                    (has(RG_CLIMB) or can_use(RG_HOOKSHOT) or can_bunny_mega_jumpslash() or
+                                                                     can_recoil_hover_from_actor(ARECOIL_SHORT) or
+                                                                     (can_bomb_recoil_hover() and can_jumpslash())))
+        RC_SPIRIT_TEMPLE_STATUE_ROOM_NORTHEAST_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_INNER_LEFT_HAND, can_use(RG_ZELDAS_LULLABY) and
+                                                                    has(RG_OPEN_CHEST) and
+                                                                    ((is_adult() and (trick(RT_SPIRIT_STATUE_JUMP) or bunny_hood())) or
+                                                                     can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS)))
     }
 }
 
@@ -1244,15 +1251,15 @@ extend region RR_SPIRIT_TEMPLE_CHEST_STAIRS {
 
 extend region RR_SPIRIT_TEMPLE_OUTER_LEFT_HAND {
     locations {
-        RC_SPIRIT_TEMPLE_MIRROR_SHIELD_CHEST: has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MIRROR_SHIELD_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_FAKE_DOORS_ROOM {
     locations {
         RC_SPIRIT_TEMPLE_BOSS_KEY_CHEST: ((take_damage() and trick(RT_FIRE_RINGS)) or
-                                          (any_age(can_hit_eye_targets() and can_avoid(RE_TORCH_SLUG, true, 4)) and can_use(RG_HOOKSHOT))) and
-                                         has(RG_OPEN_CHEST)
+                                          (any_age(can_hit_eye_targets() and can_avoid(RE_TORCH_SLUG, true, 4)) and
+                                           can_use(RG_HOOKSHOT))) and can_open_large_chest()
     }
 }
 
@@ -1265,9 +1272,12 @@ extend region RR_SPIRIT_TEMPLE_BIG_MIRROR_CAVE {
 extend region RR_SPIRIT_TEMPLE_MQ_FOYER {
     locations {
         RC_SPIRIT_TEMPLE_MQ_ENTRANCE_FRONT_LEFT_CHEST:  has(RG_OPEN_CHEST)
-        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_BACK_LEFT_CHEST:   any_age(blast_or_smash()) and can_hit_eye_targets() and has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_BACK_LEFT_CHEST:   has(RG_OPEN_CHEST) and
+                                                        ((any_age(blast_or_smash()) and can_hit_eye_targets()) or
+                                                         (trick(RT_BOULDER_COLLISION) and is_child() ? can_hit_eye_targets() :
+                                                          can_use(RG_FAIRY_SLINGSHOT)))
         RC_SPIRIT_TEMPLE_MQ_ENTRANCE_BACK_RIGHT_CHEST:  can_hit_switch(ED_BOOMERANG) and has(RG_OPEN_CHEST)
-        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_FRONT_RIGHT_CHEST: flag(LOGIC_SPIRIT_1F_SILVER_RUPEES) and has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MQ_ENTRANCE_FRONT_RIGHT_CHEST: silver_puzzle_complete(RG_SPIRIT_MQ_SILVER_LOBBY) and has(RG_OPEN_CHEST)
     }
 }
 
@@ -1285,13 +1295,13 @@ extend region RR_SPIRIT_TEMPLE_MQ_ANUBIS_BRIDGE_GRAVE {
 
 extend region RR_SPIRIT_TEMPLE_MQ_ANUBIS_BRIDGE_CHEST {
     locations {
-        RC_SPIRIT_TEMPLE_MQ_MAP_CHEST: has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MQ_MAP_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR {
     locations {
-        # implies can_kill(RE_LIKE_LIKE)
+        # Implies CanKillEnemy(RE_LIKE_LIKE)
         RC_SPIRIT_TEMPLE_MQ_CHILD_CLIMB_NORTH_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR, can_kill(RE_BEAMOS) and has(RG_OPEN_CHEST))
         # Sunlights only temp spawn this chest, which is unintuitive/a bug.
         RC_SPIRIT_TEMPLE_MQ_CHILD_CLIMB_SOUTH_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR, (has_explosives() or sunlight_arrows()) and can_use(RG_HOOKSHOT) and has(RG_OPEN_CHEST))
@@ -1300,7 +1310,8 @@ extend region RR_SPIRIT_TEMPLE_MQ_SUN_ON_FLOOR {
 
 extend region RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM {
     locations {
-        RC_SPIRIT_TEMPLE_MQ_COMPASS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM, can_hit_eye_targets() and has(RG_OPEN_CHEST))
+        RC_SPIRIT_TEMPLE_MQ_COMPASS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_STATUE_ROOM, can_hit_eye_targets() and
+                                                         can_open_large_chest())
     }
 }
 
@@ -1312,7 +1323,7 @@ extend region RR_SPIRIT_TEMPLE_MQ_SUN_BLOCK_ROOM {
 
 extend region RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND {
     locations {
-        RC_SPIRIT_TEMPLE_SILVER_GAUNTLETS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND, has(RG_OPEN_CHEST))
+        RC_SPIRIT_TEMPLE_SILVER_GAUNTLETS_CHEST: spirit_shared(RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND, can_open_large_chest())
     }
 }
 
@@ -1338,7 +1349,9 @@ extend region RR_SPIRIT_TEMPLE_MQ_CHEST_LEDGE {
 
 extend region RR_SPIRIT_TEMPLE_MQ_SAND_PIT {
     locations {
-        RC_SPIRIT_TEMPLE_MQ_LEEVER_ROOM_CHEST: can_kill(RE_PURPLE_LEEVER) and (can_use(RG_HOOKSHOT) or (trick(RT_HOVER_BOOST_SIMPLE) and can_use(RG_HOVER_BOOTS) and can_use(RG_MEGATON_HAMMER))) and has(RG_OPEN_CHEST)
+        # bunnyhovers works as adult if you run against the wall, but it's unintuitive
+        RC_SPIRIT_TEMPLE_MQ_LEEVER_ROOM_CHEST: can_kill(RE_PURPLE_LEEVER) and has(RG_OPEN_CHEST) and
+                                               (can_use(RG_HOOKSHOT) or can_hammer_or_bomb_recoil_hover() or can_megajump(true))
     }
 }
 
@@ -1362,13 +1375,13 @@ extend region RR_SPIRIT_TEMPLE_MQ_SOT_SUN_ROOM {
 
 extend region RR_SPIRIT_TEMPLE_MQ_OUTER_LEFT_HAND {
     locations {
-        RC_SPIRIT_TEMPLE_MIRROR_SHIELD_CHEST: has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MIRROR_SHIELD_CHEST: can_open_large_chest()
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_MQ_3F_GIBDO_ROOM {
     locations {
-        RC_SPIRIT_TEMPLE_MQ_BOSS_KEY_CHEST: has(RG_OPEN_CHEST)
+        RC_SPIRIT_TEMPLE_MQ_BOSS_KEY_CHEST: can_open_large_chest()
     }
 }
 

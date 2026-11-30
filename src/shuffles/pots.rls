@@ -996,19 +996,16 @@ extend region RR_SPIRIT_TEMPLE_MQ_UNDER_LIKE_LIKE {
 
 extend region RR_SPIRIT_TEMPLE_MQ_POT_LEDGE {
     locations {
-        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_EAST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots(), false,
-                                                              RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG))
-        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_WEST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots(), false,
-                                                              RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, trick(RT_SPIRIT_WEST_LEDGE) and can_use(RG_BOOMERANG))
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_EAST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots(), false, RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG))
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_WEST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots(), false, RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, trick(RT_SPIRIT_WEST_LEDGE) and can_use(RG_BOOMERANG))
     }
 }
 
 extend region RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND {
     locations {
-        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_EAST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG), false,
-                                                              RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots())
-        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_WEST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG) and trick(RT_SPIRIT_WEST_LEDGE), false,
-                                                              RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots())
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_EAST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG), false, RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots())
+        RC_SPIRIT_TEMPLE_MQ_STATUE_3F_WEST_POT: spirit_shared(RR_SPIRIT_TEMPLE_MQ_INNER_RIGHT_HAND, can_use(RG_BOOMERANG) and
+                                                              trick(RT_SPIRIT_WEST_LEDGE), false, RR_SPIRIT_TEMPLE_MQ_POT_LEDGE, can_break_pots())
     }
 }
 

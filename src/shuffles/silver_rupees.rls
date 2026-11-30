@@ -186,3 +186,80 @@ extend region RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM {
         RC_SHADOW_MQ_E_AIRBORNE_SPIKES_SILVER:     can_use(RG_HOVER_BOOTS) or can_jumpslash() or bunny_hood()
     }
 }
+
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_RUPEE_BRIDGE_NORTH {
+    locations {
+        RC_SPIRIT_W_HIGH_CHILD_SILVER: has(RG_CLIMB) or can_use(RG_HOOKSHOT)
+        RC_SPIRIT_W_LOW_CHILD_SILVER:  always
+        RC_SPIRIT_E_LOW_CHILD_SILVER:  always
+        RC_SPIRIT_E_HIGH_CHILD_SILVER: has(RG_CLIMB) or can_use(RG_HOOKSHOT)
+        RC_SPIRIT_TORCH_CHILD_SILVER:  always
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_ABOVE_BOULDERS {
+    locations {
+        RC_SPIRIT_AIRBORNE_BOULDER_SILVER: can_use(RG_HOVER_BOOTS) or can_jumpslash() or can_use(RG_LONGSHOT) or bunny_hood()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_BOULDERS {
+    locations {
+        RC_SPIRIT_NW_BOULDER_SILVER: always
+        RC_SPIRIT_SW_BOULDER_SILVER: always
+        RC_SPIRIT_SE_BOULDER_SILVER: always
+        RC_SPIRIT_NE_BOULDER_SILVER: always
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SUN_BLOCK_ROOM {
+    locations {
+        RC_SPIRIT_NEAR_LIGHT_SUN_SILVER:   always
+        RC_SPIRIT_AIRBORNE_SUN_SILVER:     always
+        RC_SPIRIT_MID_PLATFORM_SUN_SILVER: always
+        RC_SPIRIT_NEAR_DOOR_SUN_SILVER:    always
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE {
+    locations {
+        RC_SPIRIT_NEAR_CHEST_SUN_SILVER: spirit_shared(RR_SPIRIT_TEMPLE_SUN_BLOCK_CHEST_LEDGE, true, true)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_FOYER {
+    locations {
+        RC_SPIRIT_MQ_E_BOULDER_LOBBY_SILVER: blast_or_smash()
+        RC_SPIRIT_MQ_W_BOULDER_LOBBY_SILVER: blast_or_smash()
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BEHIND_GEYSER {
+    locations {
+        RC_SPIRIT_MQ_STAIRS_LOBBY_SILVER: always
+        RC_SPIRIT_MQ_CORNER_LOBBY_SILVER: always
+        RC_SPIRIT_MQ_JET_LOBBY_SILVER:    can_use(RG_MEGATON_HAMMER)
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BIG_WALL_BASE {
+    locations {
+        RC_SPIRIT_MQ_LOWEST_WALL_SILVER:   can_use(RG_HOOKSHOT) or has(RG_CLIMB)
+        RC_SPIRIT_MQ_MID_LOW_WALL_SILVER:  can_use(RG_HOOKSHOT) or has(RG_CLIMB)
+        RC_SPIRIT_MQ_MID_HIGH_WALL_SILVER: can_use(RG_HOOKSHOT) or has(RG_CLIMB)
+        RC_SPIRIT_MQ_HIGHEST_WALL_SILVER:  can_use(RG_LONGSHOT) or (has(RG_CLIMB) and (can_kill(RE_KEESE) or can_use(RG_SKULL_MASK)))
+        RC_SPIRIT_MQ_MIDDLE_WALL_SILVER:   can_use(RG_LONGSHOT) or (has(RG_CLIMB) and (can_kill(RE_KEESE) or can_use(RG_SKULL_MASK)))
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_BIG_WALL_UPPER {
+    locations {
+        RC_SPIRIT_MQ_LOWEST_WALL_SILVER:   always
+        RC_SPIRIT_MQ_MID_LOW_WALL_SILVER:  always
+        RC_SPIRIT_MQ_MID_HIGH_WALL_SILVER: always
+        RC_SPIRIT_MQ_HIGHEST_WALL_SILVER:  always
+        RC_SPIRIT_MQ_MIDDLE_WALL_SILVER:   always
+    }
+}

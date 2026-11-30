@@ -152,6 +152,15 @@ extend region RR_SHADOW_TEMPLE_MQ_THREE_SKULL_JARS {
     }
 }
 
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_MQ_SOT_SUN_ROOM {
+    locations {
+        RC_SPIRIT_TEMPLE_MQ_WONDER_CHEST_HAMMER: can_use(RG_MEGATON_HAMMER)
+        RC_SPIRIT_TEMPLE_MQ_WONDER_CHEST_SLASH:  can_jumpslash_except_hammer()
+    }
+}
+
 # dungeons/water_temple
 
 extend region RR_WATER_TEMPLE_MQ_BOSS_DOOR_RAMP {

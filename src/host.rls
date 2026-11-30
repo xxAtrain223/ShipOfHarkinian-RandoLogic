@@ -35,6 +35,14 @@ enum HasProjectileAge {
     Either
 }
 
+enum ActorRecoilRequirements {
+    ARECOIL_SHORT,
+    ARECOIL_MASTER,
+    ARECOIL_LONG,
+    ARECOIL_LONG_AND_SHIELD,
+    ARECOIL_MAX
+}
+
 extern define setting(key: Setting) -> Int
 extern define has(item: Item) -> Bool
 extern define item_use_allowed(item: Item) -> Bool

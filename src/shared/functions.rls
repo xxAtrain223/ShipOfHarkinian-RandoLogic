@@ -121,6 +121,16 @@ define can_sword_and_shield_recoil_hover():
 	can_hammer_or_bomb_recoil_hover() or
 	(can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and can_jumpslash() and can_standing_shield())
 
+define can_recoil_hover_from_actor(req: ActorRecoilRequirements):
+	can_use(RG_HOVER_BOOTS) and trick(RT_HOVER_BOOST_SIMPLE) and
+	match req {
+		ARECOIL_SHORT:           can_use(RG_MEGATON_HAMMER) or can_use(RG_KOKIRI_SWORD) or
+		ARECOIL_MASTER:          can_use(RG_MASTER_SWORD) or
+		ARECOIL_LONG:            can_use(RG_STICKS) or can_use(RG_BIGGORON_SWORD)
+		ARECOIL_LONG_AND_SHIELD: (can_use(RG_STICKS) or can_use(RG_BIGGORON_SWORD)) and can_standing_shield()
+		ARECOIL_MAX:             never
+	}
+
 define water_3f_central_to_high_emblem():
 	(is_adult() and can_use(RG_HOVER_BOOTS)) or can_middair_ground_jump() or can_megajump() or
 	((is_adult() or bunny_hood()) and trick(RT_WATER_HIGH_EMBLEM_JUMP)) or
@@ -431,25 +441,54 @@ define gv_collect_octorok_grotto_rupee(needsHovers: Bool):
 define spirit_explosive_key_logic():
 	(has_explosives() and small_keys(SCENE_SPIRIT_TEMPLE, 1)) or small_keys(SCENE_SPIRIT_TEMPLE, 2)
 
+# AP event identifiers do not share Shipwright's native enum offsets.
+define silver_puzzle_complete(item: Item):
+	(setting(RSK_SHUFFLE_SILVER) is RO_SHUFFLE_SILVER_OFF) ? match item {
+		RG_SHADOW_SILVER_BLADES:               flag(LOGIC_SHADOW_SILVER_BLADES)
+		RG_SHADOW_SILVER_PIT:                  flag(LOGIC_SHADOW_SILVER_PIT)
+		RG_SHADOW_SILVER_SPIKES:               flag(LOGIC_SHADOW_SILVER_SPIKES)
+		RG_SPIRIT_SILVER_CHILD:                flag(LOGIC_SPIRIT_SILVER_CHILD)
+		RG_SPIRIT_SILVER_SUN:                  flag(LOGIC_SPIRIT_SILVER_SUN)
+		RG_SPIRIT_SILVER_BOULDERS:             flag(LOGIC_SPIRIT_SILVER_BOULDERS)
+		RG_BOTW_SILVER:                        flag(LOGIC_BOTW_SILVER)
+		RG_ICE_CAVERN_SILVER_BLADES:           flag(LOGIC_ICE_CAVERN_SILVER_BLADES)
+		RG_ICE_CAVERN_SILVER_BLOCK:            flag(LOGIC_ICE_CAVERN_SILVER_BLOCK)
+		RG_GTG_SILVER_SLOPE:                   flag(LOGIC_GTG_SILVER_SLOPE)
+		RG_GTG_SILVER_LAVA:                    flag(LOGIC_GTG_SILVER_LAVA)
+		RG_GTG_SILVER_WATER:                   flag(LOGIC_GTG_SILVER_WATER)
+		RG_GANONS_CASTLE_SILVER_LIGHT:         flag(LOGIC_GANONS_CASTLE_SILVER_LIGHT)
+		RG_GANONS_CASTLE_SILVER_FOREST:        flag(LOGIC_GANONS_CASTLE_SILVER_FOREST)
+		RG_GANONS_CASTLE_SILVER_FIRE:          flag(LOGIC_GANONS_CASTLE_SILVER_FIRE)
+		RG_GANONS_CASTLE_SILVER_SPIRIT:        flag(LOGIC_GANONS_CASTLE_SILVER_SPIRIT)
+		RG_DODONGOS_CAVERN_MQ_SILVER:          flag(LOGIC_DODONGOS_CAVERN_MQ_SILVER)
+		RG_SHADOW_MQ_SILVER_INVISIBLE_BLADES:  flag(LOGIC_SHADOW_MQ_SILVER_INVISIBLE_BLADES)
+		RG_SPIRIT_MQ_SILVER_LOBBY:             flag(LOGIC_SPIRIT_MQ_SILVER_LOBBY)
+		RG_SPIRIT_MQ_SILVER_BIG_WALL:          flag(LOGIC_SPIRIT_MQ_SILVER_BIG_WALL)
+		RG_GANONS_CASTLE_MQ_SILVER_WATER:      flag(LOGIC_GANONS_CASTLE_MQ_SILVER_WATER)
+		RG_GANONS_CASTLE_MQ_SILVER_SHADOW:     flag(LOGIC_GANONS_CASTLE_MQ_SILVER_SHADOW)
+	} :
+	(setting(RSK_SHUFFLE_SILVER) is RO_SHUFFLE_SILVER_STARTWITH) ? always : has(item)
+
 define spirit_west_to_skull():
 	(is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or reach_scarecrow()
 
 define spirit_sun_block_south_ledge():
-	has(RG_POWER_BRACELET) or is_adult() or can_kill(RE_BEAMOS) or
+	has(RG_POWER_BRACELET) or is_adult() or can_kill(RE_BEAMOS) or bunny_hovers() or
 	(can_use(RG_HOOKSHOT) and
 	(has_fire_source() or
 	(flag(LOGIC_SPIRIT_SUN_BLOCK_TORCH) and
 	(can_use(RG_STICKS) or (trick(RT_SPIRIT_SUN_CHEST) and can_use(RG_FAIRY_BOW))))))
 
 define spirit_east_to_switch():
-	(is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or
-	(can_use(RG_ZELDAS_LULLABY) and can_use(RG_HOOKSHOT))
+	(is_adult() and (trick(RT_SPIRIT_STATUE_JUMP) or bunny_hood())) or can_use(RG_HOVER_BOOTS) or
+	(can_use(RG_ZELDAS_LULLABY) and can_use(RG_HOOKSHOT)) or can_megajump()
 
 define mq_spirit_west_to_pots():
 	(is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or can_use(RG_SONG_OF_TIME)
 
 define mq_spirit_statue_to_sun_block():
-	(is_adult() or trick(RT_SPIRIT_MQ_SUN_BLOCK_SOT) or can_use(RG_SONG_OF_TIME)) and has(RG_POWER_BRACELET)
+	(is_adult() or trick(RT_SPIRIT_MQ_SUN_BLOCK_SOT) or can_use(RG_SONG_OF_TIME) or
+	 can_use(RG_HOVER_BOOTS) or bunny_hood()) and has(RG_POWER_BRACELET)
 
 define mq_spirit_statue_south_door():
 	has_fire_source() or (trick(RT_SPIRIT_MQ_FROZEN_EYE) and can_use(RG_FAIRY_BOW) and

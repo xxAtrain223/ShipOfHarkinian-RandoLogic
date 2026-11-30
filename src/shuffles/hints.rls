@@ -62,6 +62,20 @@ extend region RR_SHADOW_TEMPLE_MQ_BOSS_DOOR {
     }
 }
 
+# dungeons/spirit_temple
+
+extend region RR_SPIRIT_TEMPLE_STATUE_HEAD {
+    locations {
+        RC_SPIRIT_BOSS_KEY_HINT: always
+    }
+}
+
+extend region RR_SPIRIT_TEMPLE_MQ_STATUE_HEAD {
+    locations {
+        RC_SPIRIT_BOSS_KEY_HINT: always
+    }
+}
+
 # dungeons/water_temple
 
 extend region RR_WATER_TEMPLE_TRAPPED_SLOPE {

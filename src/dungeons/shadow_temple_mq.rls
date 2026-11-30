@@ -114,7 +114,7 @@ region RR_SHADOW_TEMPLE_MQ_B2_SPINNING_BLADE_ROOM {
     }
 
     exits {
-        RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS:  has(RG_SHADOW_SILVER_BLADES)
+        RR_SHADOW_TEMPLE_MQ_FIRST_BEAMOS:  silver_puzzle_complete(RG_SHADOW_SILVER_BLADES)
         RR_SHADOW_TEMPLE_MQ_SHORTCUT_PATH: can_pass(RE_BIG_SKULLTULA)
     }
 }
@@ -255,7 +255,7 @@ region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_S_DOOR {
         RR_SHADOW_TEMPLE_MQ_LOWER_HUGE_PIT:         small_keys(SCENE_SHADOW_TEMPLE, 3)
         RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:      trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
                                                     can_use(RG_GORON_TUNIC) or take_damage()
-        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: has(RG_SHADOW_SILVER_SPIKES) and
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and
                                                     (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and can_use(RG_LONGSHOT)
     }
 }
@@ -281,7 +281,7 @@ region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM {
         RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
                                                     (can_use(RG_HOOKSHOT) or (is_adult() and can_middair_ground_jump()))
         # if we have silvers, we can just hookshot (as adult) or longshot onto the platforms...
-        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: (has(RG_SHADOW_SILVER_SPIKES) and can_use(is_adult() ? RG_HOOKSHOT : RG_LONGSHOT))
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: (silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and can_use(is_adult() ? RG_HOOKSHOT : RG_LONGSHOT))
         # otherwise we have to use the hidden target and if we don't have longshot, spawn the chest. even if the glass platforms have spawned, this logic includes the above logic
         RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM:   (((trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
                                                       can_use(is_adult() and any_age(can_kill(RE_REDEAD)) ? RG_HOOKSHOT : RG_LONGSHOT)) and
@@ -298,8 +298,8 @@ region RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_W_DOOR {
     exits {
         RR_SHADOW_TEMPLE_MQ_FLOOR_SPIKES_ROOM:      trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH) or can_use(RG_HOVER_BOOTS) or
                                                     can_use(RG_GORON_TUNIC) or take_damage()
-        RR_SHADOW_TEMPLE_MQ_STALFOS_ROOM:           has(RG_SHADOW_SILVER_SPIKES)
-        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: has(RG_SHADOW_SILVER_SPIKES) and can_use(RG_LONGSHOT)
+        RR_SHADOW_TEMPLE_MQ_STALFOS_ROOM:           silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES)
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and can_use(RG_LONGSHOT)
     }
 }
 
@@ -343,7 +343,7 @@ region RR_SHADOW_TEMPLE_MQ_SPIKES_DOOR_PLATFORM {
                                                     can_use(RG_GORON_TUNIC) or take_damage()
         RR_SHADOW_TEMPLE_MQ_SPIKES_CORNER_PLATFORM: (trick(RT_LENS_SHADOW_MQ) or can_use(RG_LENS_OF_TRUTH)) and
                                                     (can_use(RG_HOVER_BOOTS) or can_megajump())
-        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: has(RG_SHADOW_SILVER_SPIKES) and
+        RR_SHADOW_TEMPLE_MQ_SPIKES_GLASS_PLATFORMS: silver_puzzle_complete(RG_SHADOW_SILVER_SPIKES) and
                                                     (can_use(RG_HOOKSHOT) or can_use(RG_HOVER_BOOTS) or bunny_hood())
         RR_SHADOW_TEMPLE_MQ_UPPER_WIND_TUNNEL:      small_keys(SCENE_SHADOW_TEMPLE, 4)
     }
