@@ -38,7 +38,7 @@ region RR_GV_UPPER_STREAM {
     scene: SCENE_GERUDO_VALLEY
     
     events {
-        LOGIC_PLANT_GERUDO_VALLEY_BEAN: can_plant_bean_here(RG_GERUDO_VALLEY_BEAN_SOUL)
+        LOGIC_PLANT_GERUDO_VALLEY_BEAN: can_plant_bean(RG_GERUDO_VALLEY_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:             call_gossip_fairy() or gv_bean_sprout_fairy()
     }
     

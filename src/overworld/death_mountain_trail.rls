@@ -7,7 +7,7 @@ region RR_DEATH_MOUNTAIN_TRAIL {
     scene: SCENE_DEATH_MOUNTAIN_TRAIL
 
     events {
-        LOGIC_PLANT_DEATH_MOUNTAIN_TRAIL_BEAN: can_plant_bean_here(RG_DEATH_MOUNTAIN_TRAIL_BEAN_SOUL) and
+        LOGIC_PLANT_DEATH_MOUNTAIN_TRAIL_BEAN: can_plant_bean(RG_DEATH_MOUNTAIN_TRAIL_BEAN_SOUL) and
                                                (has_explosives() or has(RG_GORONS_BRACELET))
         LOGIC_FAIRY_ACCESS:                    can_call_dmt_bean_fairies()
     }

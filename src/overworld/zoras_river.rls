@@ -27,7 +27,7 @@ region RR_ZORAS_RIVER {
     scene: SCENE_ZORAS_RIVER
 
     events {
-        LOGIC_PLANT_ZORAS_RIVER_BEAN: can_plant_bean_here(RG_ZORAS_RIVER_BEAN_SOUL)
+        LOGIC_PLANT_ZORAS_RIVER_BEAN: can_plant_bean(RG_ZORAS_RIVER_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:           call_gossip_fairy() or (is_child() and can_use(RG_STICKS)) or zr_bean_sprout_fairy()
     }
 

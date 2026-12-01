@@ -392,7 +392,7 @@ region RR_DMC_CENTRAL {
     scene: SCENE_DEATH_MOUNTAIN_CRATER
 
     events {
-        LOGIC_PLANT_DEATH_MOUNTAIN_CRATER_BEAN: can_plant_bean_here(RG_DEATH_MOUNTAIN_CRATER_BEAN_SOUL)
+        LOGIC_PLANT_DEATH_MOUNTAIN_CRATER_BEAN: can_plant_bean(RG_DEATH_MOUNTAIN_CRATER_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:                     dmc_bean_sprout_fairy()
     }
 }

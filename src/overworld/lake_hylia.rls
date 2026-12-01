@@ -6,7 +6,7 @@ region RR_LAKE_HYLIA {
     scene: SCENE_LAKE_HYLIA
 
     events {
-        LOGIC_PLANT_LAKE_HYLIA_BEAN: can_plant_bean_here(RG_LAKE_HYLIA_BEAN_SOUL)
+        LOGIC_PLANT_LAKE_HYLIA_BEAN: can_plant_bean(RG_LAKE_HYLIA_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:          call_gossip_fairy() or can_use(RG_STICKS) or lh_bean_sprout_fairy()
         LOGIC_BUG_ACCESS:            is_child() and can_cut_shrubs()
         LOGIC_CHILD_SCARECROW:       is_child() and has(RG_FAIRY_OCARINA) and ocarina_buttons() >= 2

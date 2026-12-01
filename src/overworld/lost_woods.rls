@@ -15,7 +15,7 @@ region RR_THE_LOST_WOODS {
     scene: SCENE_LOST_WOODS
 
     events {
-        LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN: can_plant_bean_here(RG_LOST_WOODS_BRIDGE_BEAN_SOUL)
+        LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN: can_plant_bean(RG_LOST_WOODS_BRIDGE_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:                 lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_BRIDGE_BEAN)
         LOGIC_BUG_ACCESS:                   is_child() and can_cut_shrubs()
         LOGIC_SOLD_SKULL_MASK:              is_child() and has(RG_SKULL_MASK) and can_use(RG_SARIAS_SONG) and has(RG_CHILD_WALLET) and has(RG_SPEAK_KOKIRI) and has(RG_SPEAK_HYLIAN)
@@ -58,7 +58,7 @@ region RR_LW_BEYOND_MIDO {
     scene: SCENE_LOST_WOODS
 
     events {
-        LOGIC_PLANT_LOST_WOODS_THEATER_BEAN: can_plant_bean_here(RG_LOST_WOODS_BEAN_SOUL)
+        LOGIC_PLANT_LOST_WOODS_THEATER_BEAN: can_plant_bean(RG_LOST_WOODS_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:                  can_use(RG_STICKS) or lw_bean_sprout_fairy(LOGIC_PLANT_LOST_WOODS_THEATER_BEAN)
     }
 

@@ -3,7 +3,7 @@ region RR_THE_GRAVEYARD {
     scene: SCENE_GRAVEYARD
 
     events {
-        LOGIC_PLANT_GRAVEYARD_BEAN: can_plant_bean_here(RG_GRAVEYARD_BEAN_SOUL)
+        LOGIC_PLANT_GRAVEYARD_BEAN: can_plant_bean(RG_GRAVEYARD_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:         (at_day() and can_use(RG_STICKS)) or
                                     (is_child() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN) and can_use(RG_SONG_OF_STORMS))
         LOGIC_BUG_ACCESS:           has(RG_POWER_BRACELET)

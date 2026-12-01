@@ -6,7 +6,7 @@ region RR_KOKIRI_FOREST {
     scene: SCENE_KOKIRI_FOREST
 
     events {
-        LOGIC_PLANT_KOKIRI_FOREST_BEAN:     can_plant_bean_here(RG_KOKIRI_FOREST_BEAN_SOUL)
+        LOGIC_PLANT_KOKIRI_FOREST_BEAN:     can_plant_bean(RG_KOKIRI_FOREST_BEAN_SOUL)
         LOGIC_FAIRY_ACCESS:                 kf_bean_sprout_fairy()
         LOGIC_SHOWED_MIDO_SWORD_AND_SHIELD: is_child() and has(RG_SPEAK_KOKIRI) and can_use(RG_KOKIRI_SWORD) and can_use(RG_DEKU_SHIELD)
     }
