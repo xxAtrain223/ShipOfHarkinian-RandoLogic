@@ -21,7 +21,7 @@ region RR_GANONS_CASTLE_MAIN {
         RR_GANONS_CASTLE_SPIRIT_TRIAL_BEAMOS_ROOM:   (setting(RSK_MEDALLION_LOCKED_TRIALS) is 0) or has(RG_SPIRIT_MEDALLION)
         RR_GANONS_CASTLE_LIGHT_TRIAL_CHESTS_ROOM:    ((setting(RSK_MEDALLION_LOCKED_TRIALS) is 0) or has(RG_LIGHT_MEDALLION)) and
                                                      can_use(RG_GOLDEN_GAUNTLETS)
-        RR_GANONS_TOWER_ENTRYWAY:                    ganons_castle_trials_complete()
+        RR_GANONS_TOWER_ENTRYWAY:                    always
         RR_GANONS_CASTLE_DEKU_SCRUBS:                trick(RT_LENS_GANON) or can_use(RG_LENS_OF_TRUTH)
     }
 }
@@ -256,7 +256,7 @@ region RR_GANONS_CASTLE_SHADOW_TRIAL_TORCH {
     exits {
         RR_GANONS_CASTLE_SHADOW_TRIAL_START:          can_use(RG_LONGSHOT) or (has_fire_source() and can_use(RG_HOVER_BOOTS))
         RR_GANONS_CASTLE_SHADOW_TRIAL_POTS_PLATFORM:  can_use(RG_LONGSHOT) or (has_fire_source() and can_use(RG_HOVER_BOOTS))
-        RR_GANONS_CASTLE_SHADOW_TRIAL_CHEST_PLATFORM: can_use(RG_LONGSHOT) or (has_fire_source() and can_use(RG_HOVER_BOOTS))
+        RR_GANONS_CASTLE_SHADOW_TRIAL_CHEST_PLATFORM: can_use(RG_LONGSHOT) and has_fire_source() # Other routes go through the pots platform.
     }
 }
 

@@ -46,7 +46,6 @@ region RR_TH_DOUBLE_CELL {
     }
 
     exits {
-        RR_GF_OUTSKIRTS:          always
         RR_GF_ABOVE_GTG:          always
         RR_GF_TOP_OF_LOWER_VINES: always
     }

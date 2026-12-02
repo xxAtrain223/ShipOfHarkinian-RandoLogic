@@ -24,7 +24,7 @@ region RR_GANONS_TOWER_ENTRYWAY {
     exits {
         RR_GANONS_CASTLE_LOBBY:   is_vanilla()
         RR_GANONS_CASTLE_MQ_MAIN: is_mq()
-        RR_GANONS_TOWER_STAIRS_1: always
+        RR_GANONS_TOWER_STAIRS_1: ganons_castle_trials_complete()
     }
 }
 
