@@ -1,5 +1,6 @@
 define mq_spirit_west_to_pots():
-    (is_adult() and trick(RT_SPIRIT_STATUE_JUMP)) or can_use(RG_HOVER_BOOTS) or can_use(RG_SONG_OF_TIME)
+    (is_adult() and (trick(RT_SPIRIT_STATUE_JUMP) or bunny_hood())) or can_use(RG_HOVER_BOOTS) or
+    can_use(RG_SONG_OF_TIME)
 
 define mq_spirit_statue_to_sun_block():
     (is_adult() or trick(RT_SPIRIT_MQ_SUN_BLOCK_SOT) or can_use(RG_SONG_OF_TIME) or
@@ -342,8 +343,7 @@ region RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND {
         # If it is ever relevant for 1 age to spawn the mirror shield chest for the other can longshot across, it needs an eventAccess
         RR_SPIRIT_TEMPLE_MQ_RIGHT_HAND_EXIT:    always
         RR_DESERT_COLOSSUS:                     spirit_certain_access(RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND)
-        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: (can_jumpslash() and can_megajump(true) and effective_health() > 24) or
-                                                can_bunny_mega_jumpslash()
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: can_jump_from_spirit_hand_to_arch()
     }
 }
 
@@ -585,8 +585,7 @@ region RR_SPIRIT_TEMPLE_MQ_OUTER_LEFT_HAND {
         RR_SPIRIT_TEMPLE_MQ_OUTER_RIGHT_HAND:   can_use(RG_LONGSHOT)
         RR_SPIRIT_TEMPLE_MQ_ADULT_THRONE:       always
         RR_DESERT_COLOSSUS:                     always
-        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: (can_jumpslash() and can_megajump(true) and effective_health() > 24) or
-                                                can_bunny_mega_jumpslash()
+        RR_DESERT_COLOSSUS_ARCH_FROM_SPIRIT_MQ: can_jump_from_spirit_hand_to_arch()
     }
 }
 

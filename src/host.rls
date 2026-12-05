@@ -87,9 +87,7 @@ extern define ocarina_buttons() -> Int
 extern define bombchus_enabled() -> Bool
 extern define effective_health() -> Int
 extern define hearts() -> Int
-extern define dungeon_count() -> Int
 extern define stone_count() -> Int
-extern define medallion_count() -> Int
 extern define fire_timer() -> Int
 extern define water_timer() -> Int
 extern define get_gs_count() -> Int
