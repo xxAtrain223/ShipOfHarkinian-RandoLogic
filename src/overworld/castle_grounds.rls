@@ -1,3 +1,10 @@
+define can_collect_castle_moat_torch():
+    can_use(RG_FAIRY_SLINGSHOT) and
+    (has(RG_BRONZE_SCALE) or can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and can_void()))
+
+define can_collect_castle_moat_rupee():
+    has(RG_BRONZE_SCALE) or can_use(RG_IRON_BOOTS) or (trick(RT_VOIDOUT_COLLECTION) and can_void())
+
 region RR_CASTLE_GROUNDS {
     name: "Castle Grounds"
     scene: SCENE_OUTSIDE_GANONS_CASTLE
@@ -30,6 +37,7 @@ region RR_HC_GATE {
     events {
         LOGIC_FAIRY_ACCESS: call_gossip_fairy() or can_use(RG_STICKS)
         LOGIC_BUG_ACCESS:   has(RG_POWER_BRACELET)
+        LOGIC_MALON_RETURNED_FROM_CASTLE: flag(LOGIC_TALON_RETURNED_FROM_CASTLE) and has(RG_SPEAK_HYLIAN)
     }
 
     locations {
@@ -88,14 +96,18 @@ region RR_HC_ABOVE_CLIMBABLE_ROCKS {
 }
 
 region RR_HC_MOAT {
-    name: "Hyrule Castle Grounds"
+    name: "Hyrule Castle Moat"
     scene: SCENE_HYRULE_CASTLE
+
+    events {
+        LOGIC_TALON_RETURNED_FROM_CASTLE: can_use(RG_WEIRD_EGG) and has(RG_SPEAK_HYLIAN)
+    }
 
     exits {
         RR_HC_GATE:          always
         RR_HC_STORMS_GROTTO: can_open_storms_grotto()
-        RR_HC_DRAIN_LEDGE:   (can_use(RG_WEIRD_EGG) and has(RG_POWER_BRACELET) and has(RG_SPEAK_HYLIAN)) or
-                             (trick(RT_DAMAGE_BOOST_SIMPLE) and take_damage() and has_explosives() and can_jumpslash())
+        RR_HC_DRAIN_LEDGE:   (flag(LOGIC_TALON_RETURNED_FROM_CASTLE) and has(RG_POWER_BRACELET)) or
+                             can_use(RG_HOVER_BOOTS) or can_megajump() or can_midair_damage_boost()
     }
 }
 
@@ -113,8 +125,12 @@ region RR_HC_GARDEN {
     name: "HC Garden"
     scene: SCENE_CASTLE_COURTYARD_ZELDA
 
+    events {
+        LOGIC_MET_ZELDA: has(RG_SPEAK_HYLIAN)
+    }
+
     locations {
-        RC_HC_ZELDAS_LETTER: has(RG_SPEAK_HYLIAN)
+        RC_HC_ZELDAS_LETTER: flag(LOGIC_MET_ZELDA)
     }
 
     exits {
@@ -216,7 +232,7 @@ region RR_GANONS_CASTLE_LEDGE {
     scene: SCENE_OUTSIDE_GANONS_CASTLE
 
     exits {
-        RR_GANONS_CASTLE_GROUNDS:  flag(LOGIC_BUILD_RAINBOW_BRIDGE)
+        RR_GANONS_CASTLE_GROUNDS:  flag(LOGIC_BUILD_RAINBOW_BRIDGE) or can_bunny_mega_jumpslash()
         RR_GANONS_CASTLE_ENTRYWAY: is_adult()
     }
 }

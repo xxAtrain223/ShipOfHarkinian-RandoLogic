@@ -35,8 +35,31 @@ enum HasProjectileAge {
     Either
 }
 
+enum RecoilRequirements {
+    RECOIL_SWORD,
+    RECOIL_SWORD_AND_SHIELD,
+    RECOIL_HAMMER,
+    RECOIL_HAMMER_AND_SHIELD,
+    RECOIL_MAX
+}
+
+enum ActorRecoilRequirements {
+    ARECOIL_SHORT,
+    ARECOIL_MASTER,
+    ARECOIL_LONG,
+    ARECOIL_LONG_AND_SHIELD,
+    ARECOIL_MAX
+}
+
+enum DamageAllowance {
+    DAMAGE_ANY,
+    DAMAGE_NO_FAIRY,
+    DAMAGE_MAX
+}
+
 extern define setting(key: Setting) -> Int
 extern define has(item: Item) -> Bool
+extern define item_use_allowed(item: Item) -> Bool
 extern define flag(key: Event) -> Bool
 extern define trick(key: Trick) -> Bool
 
@@ -56,15 +79,15 @@ extern define spirit_shared(
     third_region: Region = RR_NONE, third_condition: Condition = false) -> Bool
 extern define spirit_certain_access(reg: Region) -> Bool
 
-extern define can_plant_bean(reg: Region, bean: Item) -> Bool
+extern define can_plant_bean(bean: Item) -> Bool
+extern define bean_planted(event: Event) -> Bool
+extern define can_void() -> Bool
 extern define bottle_count() -> Int
 extern define ocarina_buttons() -> Int
 extern define bombchus_enabled() -> Bool
 extern define effective_health() -> Int
 extern define hearts() -> Int
-extern define dungeon_count() -> Int
 extern define stone_count() -> Int
-extern define medallion_count() -> Int
 extern define fire_timer() -> Int
 extern define water_timer() -> Int
 extern define get_gs_count() -> Int
@@ -74,8 +97,9 @@ extern define check_price(check: Location = RC_UNKNOWN_CHECK) -> Int
 extern define trial_skipped(trial: Trial) -> Bool
 
 extern define can_build_rainbow_bridge() -> Bool
-extern define can_trigger_lacs() -> Bool
+extern define can_trigger_gbk() -> Bool
+extern define can_trigger_ganons_soul() -> Bool
+extern define can_trigger_wincon() -> Bool
 extern define small_keys(scene: Scene, requiredAmount: Int) -> Bool
-
-extern define required_triforce_pieces() -> Int
-extern define collected_triforce_pieces() -> Int
+# Large chests require the second Open Chest upgrade when shuffled progressively.
+extern define can_open_large_chest() -> Bool

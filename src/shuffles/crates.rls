@@ -17,8 +17,8 @@ extend region RR_DEKU_TREE_MQ_SLINGSHOT_ROOM {
 
 extend region RR_DODONGOS_CAVERN_MQ_STAIRS_LOWER {
     locations {
-        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_1: can_break_crates()
-        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_2: can_break_crates()
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_1: can_break_crates() or has(RG_GORONS_BRACELET)
+        RC_DODONGOS_CAVERN_MQ_STAIRCASE_LOWER_CRATE_2: can_break_crates() or has(RG_GORONS_BRACELET)
     }
 }
 
@@ -62,6 +62,13 @@ extend region RR_DODONGOS_CAVERN_MQ_POES_ROOM {
     }
 }
 
+extend region RR_DODONGOS_CAVERN_MQ_TWO_FIRES_FLOWER {
+    locations {
+        RC_DODONGOS_CAVERN_MQ_TWO_FLAMES_CRATE_1: has(RG_GORONS_BRACELET)
+        RC_DODONGOS_CAVERN_MQ_TWO_FLAMES_CRATE_2: has(RG_GORONS_BRACELET)
+    }
+}
+
 # dungeons/fire_temple
 
 extend region RR_FIRE_TEMPLE_TOP_OF_COLLAPSING_STAIRS {
@@ -85,7 +92,6 @@ extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_TARGET {
     }
 }
 
-#This region assumes tunic logic is handled on entry.
 extend region RR_FIRE_TEMPLE_MQ_NEAR_BOSS_ROOM_UPPER {
     locations {
         RC_FIRE_TEMPLE_MQ_OUTSIDE_BOSS_CRATE_3: can_break_crates()
@@ -361,7 +367,7 @@ extend region RR_WATER_TEMPLE_MQ_DRAGON_ROOM_ALCOVE {
         RC_WATER_TEMPLE_MQ_DRAGON_ROOM_TORCHES_SMALL_CRATE_1: can_break_small_crates()
         RC_WATER_TEMPLE_MQ_DRAGON_ROOM_TORCHES_SMALL_CRATE_2: can_break_small_crates()
         RC_WATER_TEMPLE_MQ_DRAGON_ROOM_TORCHES_SMALL_CRATE_3: can_break_small_crates()
-    } 
+    }
 }
 
 extend region RR_WATER_TEMPLE_MQ_DRAGON_ROOM_DOOR {
@@ -389,9 +395,9 @@ extend region RR_WATER_TEMPLE_MQ_BOSS_KEY_ROOM_PIT {
 extend region RR_WATER_TEMPLE_MQ_TRIANGLE_TORCH_ROOM {
     locations {
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_1: (can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()) or
-                                                                        (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
+                                                                (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_2: (can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()) or
-                                                                        (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
+                                                                (can_use(RG_BOMBCHU_5) and can_use(RG_BOOMERANG))
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_3: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_4: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
         RC_WATER_TEMPLE_MQ_TRIPLE_TORCH_ROOM_SUBMERGED_CRATE_5: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
@@ -420,12 +426,39 @@ extend region RR_WATER_TEMPLE_MQ_CRATE_VORTEX_ROOM {
     locations {
         RC_WATER_TEMPLE_MQ_WHIRLPOOL_FRONT_CRATE_1:     can_break_crates()
         RC_WATER_TEMPLE_MQ_WHIRLPOOL_FRONT_CRATE_2:     can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_1: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_2: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_3: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_4: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_5: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
-        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_6: can_use(RG_IRON_BOOTS) and water_timer() >= 16 and can_break_crates()
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_1: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE) or
+                                                         can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and is_adult() and bunny_hood()))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_2: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
+                                                          (is_adult() or can_use(RG_HOOKSHOT))) or has(RG_BRONZE_SCALE))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_3: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
+                                                          (is_adult() or can_use(RG_HOOKSHOT))) or has(RG_BRONZE_SCALE))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_4: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8 and
+                                                          (is_adult() or can_use(RG_HOOKSHOT))) or has(RG_BRONZE_SCALE))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_5: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE) or
+                                                         can_use(RG_BOOMERANG) or (trick(RT_VOIDOUT_COLLECTION) and is_adult() and bunny_hood()))
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_6: can_use(RG_BOMBCHU_5) and
+                                                        ((can_use(RG_IRON_BOOTS) and water_timer() >= 8) or has(RG_BRONZE_SCALE))
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_CRATE_VORTEX_BED_S {
+    locations {
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_1: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_5: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_6: always
+    }
+}
+
+extend region RR_WATER_TEMPLE_MQ_CRATE_VORTEX_BED_N {
+    locations {
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_2: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_3: always
+        RC_WATER_TEMPLE_MQ_WHIRLPOOL_SUBMERGED_CRATE_4: always
     }
 }
 
@@ -441,8 +474,8 @@ extend region RR_WATER_TEMPLE_MQ_FREESTANDING_ROOM {
 
 extend region RR_WATER_TEMPLE_MQ_DODONGO_ROOM {
     locations {
-        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_UPPER_CRATE: can_break_crates()
-        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_HALL_CRATE: can_break_crates()
+        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_UPPER_CRATE:   can_break_crates()
+        RC_WATER_TEMPLE_MQ_DODONGO_ROOM_HALL_CRATE:    can_break_crates()
         RC_WATER_TEMPLE_MQ_DODONGO_ROOM_LOWER_CRATE_1: can_break_crates()
         RC_WATER_TEMPLE_MQ_DODONGO_ROOM_LOWER_CRATE_2: can_break_crates()
         RC_WATER_TEMPLE_MQ_DODONGO_ROOM_LOWER_CRATE_3: can_break_crates()
@@ -509,7 +542,7 @@ extend region RR_GF_NEAR_GROTTO {
 
 extend region RR_GF_ABOVE_JAIL {
     locations {
-        RC_GF_ABOVE_JAIL_CRATE: always
+        RC_GF_ABOVE_JAIL_CRATE: is_adult()
     }
 }
 
@@ -532,6 +565,14 @@ extend region RR_GF_HBA_RANGE {
     }
 }
 
+extend region RR_GF_OUTSIDE_GATE {
+    locations {
+        # Decoy crates are intentionally out of logic for both ages.
+        RC_GF_FAR_AWAY_CRATE_CHILD: never
+        RC_GF_FAR_AWAY_CRATE_ADULT: never
+    }
+}
+
 # overworld/goron_city
 
 extend region RR_GORON_CITY {
@@ -544,7 +585,7 @@ extend region RR_GORON_CITY {
 
 extend region RR_THE_GRAVEYARD {
     locations {
-        RC_GRAVEYARD_CRATE: ((is_adult() and can_plant_bean(RR_THE_GRAVEYARD, RG_GRAVEYARD_BEAN_SOUL)) or can_use(RG_LONGSHOT)) and can_break_crates()
+        RC_GRAVEYARD_CRATE: ((is_adult() and bean_planted(LOGIC_PLANT_GRAVEYARD_BEAN)) or can_use(RG_LONGSHOT)) and can_break_crates()
     }
 }
 
@@ -597,9 +638,9 @@ extend region RR_KAKARIKO_VILLAGE {
 
 # overworld/lake_hylia
 
-extend region RR_LH_LAB {
+extend region RR_LH_LAB_UNDERWATER {
     locations {
-        RC_LH_LAB_CRATE: can_use(RG_IRON_BOOTS) and can_break_crates()
+        RC_LH_LAB_CRATE: can_break_crates()
     }
 }
 

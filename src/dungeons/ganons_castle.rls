@@ -1,3 +1,11 @@
+define ganons_castle_trials_complete():
+    (flag(LOGIC_FOREST_TRIAL_CLEAR) or trial_skipped(TK_FOREST_TRIAL)) and
+    (flag(LOGIC_FIRE_TRIAL_CLEAR) or trial_skipped(TK_FIRE_TRIAL)) and
+    (flag(LOGIC_WATER_TRIAL_CLEAR) or trial_skipped(TK_WATER_TRIAL)) and
+    (flag(LOGIC_SHADOW_TRIAL_CLEAR) or trial_skipped(TK_SHADOW_TRIAL)) and
+    (flag(LOGIC_SPIRIT_TRIAL_CLEAR) or trial_skipped(TK_SPIRIT_TRIAL)) and
+    (flag(LOGIC_LIGHT_TRIAL_CLEAR) or trial_skipped(TK_LIGHT_TRIAL))
+
 region RR_GANONS_CASTLE_ENTRYWAY {
     name: "Ganon's Castle Entryway"
     scene: SCENE_INSIDE_GANONS_CASTLE
@@ -16,7 +24,7 @@ region RR_GANONS_TOWER_ENTRYWAY {
     exits {
         RR_GANONS_CASTLE_LOBBY:   is_vanilla()
         RR_GANONS_CASTLE_MQ_MAIN: is_mq()
-        RR_GANONS_TOWER_STAIRS_1: always
+        RR_GANONS_TOWER_STAIRS_1: ganons_castle_trials_complete()
     }
 }
 
@@ -31,7 +39,7 @@ region RR_GANONS_TOWER_STAIRS_1 {
     }
 }
 
-region RR_GANONS_TOWER_FLOOR_1{
+region RR_GANONS_TOWER_FLOOR_1 {
     name: "Ganon's Tower Floor 1"
     scene: SCENE_GANONS_TOWER
 
@@ -86,7 +94,17 @@ region RR_GANONS_TOWER_STAIRS_4 {
     scene: SCENE_GANONS_TOWER
 
     exits {
-        RR_GANONS_TOWER_FLOOR_3:               always
+        RR_GANONS_TOWER_FLOOR_3:  always
+        RR_GANONS_TOWER_POT_ROOM: always
+    }
+}
+
+region RR_GANONS_TOWER_POT_ROOM {
+    name: "Ganon's Tower Pot Room"
+    scene: SCENE_GANONS_TOWER
+
+    exits {
+        RR_GANONS_TOWER_STAIRS_4:              always
         RR_GANONS_TOWER_BEFORE_GANONDORF_LAIR: always
     }
 }
@@ -96,7 +114,7 @@ region RR_GANONS_TOWER_BEFORE_GANONDORF_LAIR {
     scene: SCENE_GANONS_TOWER
 
     exits {
-        RR_GANONS_TOWER_FLOOR_3:        any_age(always)
+        RR_GANONS_TOWER_POT_ROOM:       never
         RR_GANONS_TOWER_GANONDORF_LAIR: any_age(has(RG_GANONS_CASTLE_BOSS_KEY))
     }
 }
@@ -115,6 +133,8 @@ region RR_GANONS_CASTLE_ESCAPE {
     scene: SCENE_GANONS_TOWER_COLLAPSE_EXTERIOR
 
     exits {
+        # 10 pots
+        # RANDOTODO hook potsanity pots up to escape.
         RR_GANONS_CASTLE_GANON_ARENA: always
     }
 }
