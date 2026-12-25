@@ -65,19 +65,20 @@ extern define trick(key: Trick) -> Bool
 
 extern define is_child() -> Bool
 extern define is_adult() -> Bool
-
 extern define at_day() -> Bool
 extern define at_night() -> Bool
 
+extern define as_age(child: Bool, adult: Bool, condition: Condition) -> Bool
+
 extern define is_vanilla() -> Bool
 extern define is_mq() -> Bool
+extern define dungeon_is_vanilla(scene: Scene) -> Bool
+extern define dungeon_is_mq(scene: Scene) -> Bool
 
 extern define any_age(condition: Condition) -> Bool
-extern define spirit_shared(
-    first_region: Region, first_condition: Condition, any_age: Bool = false,
-    second_region: Region = RR_NONE, second_condition: Condition = false,
-    third_region: Region = RR_NONE, third_condition: Condition = false) -> Bool
-extern define spirit_certain_access(reg: Region) -> Bool
+extern define region_any_age(reg: Region, condition: Condition) -> Bool
+extern define region_reachable_as_child(reg: Region) -> Bool
+extern define region_reachable_as_adult(reg: Region) -> Bool
 
 extern define can_plant_bean(bean: Item) -> Bool
 extern define bean_planted(event: Event) -> Bool
